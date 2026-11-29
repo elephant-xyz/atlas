@@ -47,8 +47,15 @@ is not publishable, whatever the upload logs say.
    has nothing left. See `schema/entry.schema.json` for every field.
 4. Check locally before pushing. `verify` needs `elephant-cli` on your PATH (or `ELEPHANT_CLI`)
    and only checks groups your branch changed since it left `origin/main`; `--all` rechecks
-   everything. Use at least the build the gate pins in `.github/workflows/validate.yml`: an
-   older CLI rejects a packed archive with `unexpected property 'entities'`.
+   everything. For every new or schema-updated archive, `verify` fetches the live lexicon manifest
+   (`ELEPHANT_SCHEMA_MANIFEST_URL`, default `https://lexicon.elephant.xyz/api/manifest`) and
+   requires the group's `schema` CID and every property's embedded `data_groups` schemas (including
+   `Seed`) across all shards to match the latest published data-group schemas and labels. Backfills
+   (`car` or `tables` updates) and manual rollbacks for an exact `{cid, schema}` that was already
+   published in `index.json` on `origin/main` (and `--all`) skip the latest-schema check; archives
+   merged to a county page whose transfer has not yet reached `index.json` remain subject to the
+   latest-schema check. Use at least the build the gate pins in `.github/workflows/validate.yml`:
+   an older CLI rejects a packed archive with `unexpected property 'entities'`.
 
    ```bash
    npm test

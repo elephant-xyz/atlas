@@ -2,14 +2,21 @@
 // The pull-request gate for every group whose cid, schema, or tables changed relative to
 // where the branch left origin/main (or every group with --all). Nothing is resolved by path: public gateways do not
 // resolve paths reliably for content they do not pin.
+//   0. For every changed group unless `--all` is passed or that exact `{cid, schema}` was already
+//      published in `index.json` on `origin/main`, the group key must not be `seed` and its
+//      `schema` CID must match the latest data-group schema in the live lexicon manifest
+//      (ELEPHANT_SCHEMA_MANIFEST_URL, default https://lexicon.elephant.xyz/api/manifest), failing
+//      fast before downloading the archive.
 //   1. The archive is downloaded by root (`/ipfs/<cid>?format=car`) from the first gateway that
 //      answers with a CAR whose root block is the cid and hashes to it (an empty or root-less
 //      2xx counts as that gateway failing), streamed to disk, and `elephant-cli validate` runs on it: every block must hash
 //      to its CID and all six checks (integrity, root, index, graph, lexicon, orphans) must be
 //      clean. The error CSV is left at ATLAS_VALIDATION_CSV for the workflow to upload.
-//   2. From that local CAR: the root block hashes to the cid and is a CountyIndex with shards,
-//      shard 0 has properties, property 0 decodes with a label, and the page's schema CID is a
-//      key of property 0's data_groups.
+//   2. From that local CAR: the root block hashes to the cid and is a CountyIndex with shards;
+//      every shard and every property carries the page's `schema` CID in `data_groups`; when
+//      latest-schema enforcement is active, every property's `data_groups` keys are restricted to
+//      `{schema, Seed}` (rejecting any stale or unrelated schema CID across all shards), and
+//      embedded group root blocks are checked so each root's `label` matches its schema key.
 //   3. The schema block is fetched by CID, hashed, and must be a data-group JSON Schema.
 //   4. The tables block is fetched by CID, hashed, must be a CountyTables whose county_root is
 //      the cid, and every part of every table must serve its root block by its own CID (`?format=raw`, hashed).
@@ -40,13 +47,139 @@ import { CID } from 'multiformats/cid';
 import { sha256 } from 'multiformats/hashes/sha2';
 import { openCar } from './car-file.mjs';
 import { DOWNLOAD_ATTEMPTS, dropBackoffMs, gatewayClient, gatewayList, withGatewayToken } from './gateways.mjs';
-import { baseRef, changedGroups, pagesAt, readPages, sleep } from './lib.mjs';
+import { baseRef, changedGroups, git, indexAt, pagesAt, readPages, refExists, sleep } from './lib.mjs';
 
 const CLI = process.env.ELEPHANT_CLI ?? 'elephant-cli';
 const CSV = process.env.ATLAS_VALIDATION_CSV ?? 'validation-errors.csv';
 const DEADLINE_MS = Number(process.env.ATLAS_GATEWAY_DEADLINE_MINUTES ?? 20) * 60_000;
 const PARALLEL = Number(process.env.ATLAS_FETCH_PARALLEL ?? 32);
 const ROOT_PROBE_MS = 2 * 60_000;
+const MANIFEST_URL = process.env.ELEPHANT_SCHEMA_MANIFEST_URL || 'https://lexicon.elephant.xyz/api/manifest';
+const MANIFEST_ATTEMPTS = 4;
+const MAX_RETRY_AFTER_MS = 60_000;
+
+/** Normalize a data-group name or Atlas group key for case/punctuation-insensitive matching (e.g. `HOA_` <-> `hoa`). */
+export function normalizeGroupName(name) {
+  return String(name ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
+function parseRetryAfterMs(header, now = Date.now) {
+  if (!header) return null;
+  const trimmed = String(header).trim();
+  const seconds = Number(trimmed);
+  if (Number.isFinite(seconds) && seconds >= 0) return Math.min(Math.ceil(seconds * 1_000), MAX_RETRY_AFTER_MS);
+  const at = Date.parse(trimmed);
+  if (Number.isFinite(at)) return Math.min(Math.max(0, at - now()), MAX_RETRY_AFTER_MS);
+  return null;
+}
+
+/** Fetch and validate the live lexicon schema manifest with bounded retries for transient gateway errors. */
+export async function fetchSchemaManifest(
+  url = MANIFEST_URL,
+  { fetchFn = fetch, attempts = MANIFEST_ATTEMPTS, sleepFn = sleep, now = Date.now } = {},
+) {
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    let res;
+    let bodyText;
+    try {
+      res = await fetchFn(url, {
+        headers: { accept: 'application/json', 'cache-control': 'no-cache' },
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (!res.ok) {
+        const error = new Error(`lexicon manifest ${url}: HTTP ${res.status}`);
+        const retryable = res.status === 429 || res.status >= 500;
+        if (retryable && attempt < attempts) {
+          lastError = error;
+          const waitMs = parseRetryAfterMs(res.headers?.get?.('retry-after'), now) ?? 1_000 * 2 ** (attempt - 1);
+          await sleepFn(waitMs);
+          continue;
+        }
+        throw error;
+      }
+      // Read the body inside the transport retry block so mid-stream drops/timeouts are retried.
+      bodyText = await res.text();
+    } catch (e) {
+      if (e.message?.startsWith(`lexicon manifest ${url}: HTTP `)) throw e;
+      lastError = new Error(`lexicon manifest ${url}: ${e.message}`);
+      if (attempt < attempts) {
+        await sleepFn(1_000 * 2 ** (attempt - 1));
+        continue;
+      }
+      throw lastError;
+    }
+
+    let manifest;
+    try {
+      manifest = JSON.parse(bodyText);
+    } catch (e) {
+      throw new Error(`lexicon manifest ${url}: invalid JSON (${e.message})`);
+    }
+    if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) {
+      throw new Error(`lexicon manifest ${url}: invalid JSON shape`);
+    }
+    const entries = Object.values(manifest);
+    const valid =
+      entries.length > 0 &&
+      entries.every((e) => {
+        if (!e || typeof e !== 'object' || typeof e.ipfsCid !== 'string' || !e.ipfsCid.length) return false;
+        if (!['class', 'relationship', 'dataGroup'].includes(e.type)) return false;
+        try {
+          CID.parse(e.ipfsCid);
+          return true;
+        } catch {
+          return false;
+        }
+      });
+    if (!valid) throw new Error(`lexicon manifest ${url}: invalid entry shape`);
+    // Validate data-group invariants (non-empty, no normalized name collisions) immediately.
+    latestDataGroups(manifest);
+    return manifest;
+  }
+  throw lastError;
+}
+
+/** Index the latest data-group schemas from a lexicon manifest by normalized name and by CID. */
+export function latestDataGroups(manifest) {
+  const byName = new Map();
+  const byCid = new Map();
+  for (const [name, entry] of Object.entries(manifest)) {
+    if (entry?.type !== 'dataGroup') continue;
+    try {
+      CID.parse(entry.ipfsCid);
+    } catch {
+      throw new Error(`lexicon manifest dataGroup ${JSON.stringify(name)} has invalid CID ${JSON.stringify(entry.ipfsCid)}`);
+    }
+    const normalized = normalizeGroupName(name);
+    if (!normalized) throw new Error(`lexicon manifest dataGroup ${JSON.stringify(name)} normalizes to an empty key`);
+    const existing = byName.get(normalized);
+    if (existing && existing.cid !== entry.ipfsCid) {
+      throw new Error(
+        `lexicon manifest has conflicting dataGroup entries for ${JSON.stringify(normalized)}: ${existing.name} (${existing.cid}) vs ${name} (${entry.ipfsCid})`,
+      );
+    }
+    byName.set(normalized, { name, cid: entry.ipfsCid });
+    const names = byCid.get(entry.ipfsCid) ?? [];
+    names.push(name);
+    byCid.set(entry.ipfsCid, names);
+  }
+  if (byName.size === 0) throw new Error('lexicon manifest contains no dataGroup entries');
+  const seedCid = byName.get('seed')?.cid;
+  if (!seedCid) throw new Error('lexicon manifest is missing required Seed dataGroup entry');
+  for (const [normalized, entry] of byName) {
+    if (normalized !== 'seed' && entry.cid === seedCid) {
+      throw new Error(
+        `lexicon manifest maps non-Seed dataGroup ${JSON.stringify(entry.name)} to Seed CID ${seedCid}`,
+      );
+    }
+  }
+  return { byName, byCid, seedCid };
+}
 
 /** Run the CLI on a CAR; returns { ok, report } where report is the CLI's stdout/stderr. */
 export function validateCar(file, csv, cli = CLI, run = spawnSync) {
@@ -216,8 +349,139 @@ async function fetchBlock(gw, cid) {
   return { url, bytes: await verified(url, new Uint8Array(await res.arrayBuffer()), cid) };
 }
 
-export async function verifyGroup({ cid, schema, tables, car }, deps = {}) {
-  const d = { fetch: withGatewayToken(), gateways: gatewayList(), deadlineMs: DEADLINE_MS, validateCar: (file) => validateCar(file, CSV), csv: CSV, log: console.log, sleep: undefined, now: undefined, parallel: PARALLEL, ...deps };
+/**
+ * Whether `target` (`{ path, key, cid, schema }`) ever appeared in a published `index.json` on
+ * `base`'s first-parent history. Only an entry that reached `index.json` counts as published;
+ * a county PR that merged and was later withdrawn before entering `index.json` does not qualify.
+ */
+export function wasPublishedInIndex(root, { path, key, cid, schema }, base = 'origin/main') {
+  const matchesEntry = (text) => {
+    if (!text) return false;
+    let index;
+    try {
+      index = JSON.parse(text);
+    } catch {
+      return false;
+    }
+    const county = (index?.counties ?? []).find((c) => `counties/${c.state}/${c.county}.json` === path);
+    const g = county?.groups?.[key];
+    return Boolean(g && g.cid === cid && g.schema === schema);
+  };
+
+  if (matchesEntry(indexAt(base, root))) return true;
+
+  let shas;
+  try {
+    shas = git(root, 'log', '--first-parent', '--format=%H', `-S${cid}`, base, '--', 'index.json')
+      .split('\n')
+      .filter(Boolean);
+  } catch {
+    return false;
+  }
+  if (!shas.length) return false;
+
+  const checked = new Set();
+  for (const sha of shas) {
+    checked.add(sha);
+    if (matchesEntry(indexAt(sha, root))) return true;
+  }
+
+  // Also check any intervening index.json commits on `base` in case `schema` changed while `cid` stayed listed.
+  const allShas = git(root, 'log', '--first-parent', '--format=%H', base, '--', 'index.json')
+    .split('\n')
+    .filter(Boolean);
+  for (const sha of allShas) {
+    if (checked.has(sha)) continue;
+    if (matchesEntry(indexAt(sha, root))) return true;
+  }
+  return false;
+}
+
+/**
+ * Whether a changed group requires the latest published lexicon schema: enforced for every group
+ * unless `--all` is passed OR that exact `{ path, key, cid, schema }` has already been published
+ * in `index.json` on `origin/main` (covering both backfills on published archives and manual
+ * rollbacks, while never exempting merged-but-not-yet-indexed archives).
+ */
+export function requiresLatestSchema(target, basePages, { all = false, root, base = 'origin/main', wasPublished } = {}) {
+  if (all) return false;
+  if (!basePages) {
+    throw new Error('origin/main baseline is unavailable; run `git fetch origin main` or pass `--all`');
+  }
+  const published = wasPublished ? wasPublished(target) : root ? wasPublishedInIndex(root, target, base) : false;
+  return !published;
+}
+
+/** Parse a block out of the already CLI-verified local CAR as plain JSON without instantiating CID links. */
+async function readCarJson(reader, cid, what) {
+  const block = await reader.get(CID.parse(cid));
+  require_(block, what, `block ${cid} is not in the CAR`);
+  try {
+    return JSON.parse(Buffer.from(block.bytes).toString('utf8'));
+  } catch (e) {
+    throw new Error(`${what}: not JSON (${e.message})`);
+  }
+}
+
+/**
+ * Check every embedded data-group root block for a property entry so each root's `label` matches
+ * its indexed schema CID. Deduplication uses a compact 1-byte-per-block bitmask indexed by
+ * `reader.slotOf(rootCid)` so multi-million-property counties never allocate CID string Sets.
+ */
+async function checkEmbeddedLabels(reader, where, prop, expectedLabelByCid, verifiedMask) {
+  for (const [groupCid, target] of Object.entries(prop.data_groups ?? {})) {
+    const expected = expectedLabelByCid.get(groupCid);
+    if (!expected) continue;
+    const rootCid = target?.toString();
+    require_(rootCid, where, `data_groups.${groupCid} is missing a link`);
+    const slot = reader.slotOf(rootCid);
+    if (slot !== undefined && (verifiedMask[slot] & expected.bit) !== 0) continue;
+    const rootNode = await readCarJson(reader, rootCid, `${where} group ${groupCid}`);
+    require_(typeof rootNode?.label === 'string', `${where} group ${groupCid}`, 'missing `label`');
+    require_(
+      normalizeGroupName(rootNode.label) === expected.label,
+      `${where} group ${groupCid}`,
+      `embedded root label is ${JSON.stringify(rootNode.label)}, expected ${JSON.stringify(expected.label)}`,
+    );
+    if (slot !== undefined) verifiedMask[slot] |= expected.bit;
+  }
+}
+
+export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) {
+  const d = {
+    fetch: withGatewayToken(),
+    gateways: gatewayList(),
+    deadlineMs: DEADLINE_MS,
+    validateCar: (file) => validateCar(file, CSV),
+    csv: CSV,
+    log: console.log,
+    sleep: undefined,
+    now: undefined,
+    parallel: PARALLEL,
+    requireLatest: true,
+    ...deps,
+  };
+
+  let latest = null;
+  let expectedGroupName = null;
+  if (d.requireLatest) {
+    const manifest = d.manifest ?? (await fetchSchemaManifest(MANIFEST_URL, { fetchFn: d.fetch, sleepFn: d.sleep, now: d.now }));
+    latest = latestDataGroups(manifest);
+    require_(typeof key === 'string' && key.trim().length > 0, `schema ${schema}`, 'group key is required for latest-schema validation');
+    const normalizedKey = normalizeGroupName(key);
+    require_(normalizedKey !== 'seed', `group ${key}`, 'Seed rides inside every archive and cannot be registered as a top-level group');
+    const expected = latest.byName.get(normalizedKey);
+    require_(expected, `group ${key}`, 'no matching dataGroup in latest lexicon manifest');
+    expectedGroupName = normalizedKey;
+    if (schema !== expected.cid) {
+      const otherNames = latest.byCid.get(schema);
+      const detail = otherNames
+        ? `schema ${schema} belongs to ${otherNames.join('/')} rather than ${expected.name} (${expected.cid})`
+        : `schema ${schema} is outdated; latest lexicon manifest requires ${expected.cid} (${expected.name})`;
+      throw new Error(`group ${key}: ${detail}`);
+    }
+  }
+
   const gw = gatewayClient({ gateways: d.gateways, fetch: d.fetch, deadlineMs: d.deadlineMs, sleep: d.sleep, now: d.now, log: d.log });
   d.shardClient ??= () => gatewayClient({ gateways: d.gateways, fetch: d.fetch, deadlineMs: d.deadlineMs, sleep: d.sleep, now: d.now, log: d.log });
 
@@ -231,7 +495,7 @@ export async function verifyGroup({ cid, schema, tables, car }, deps = {}) {
     d.log(report);
     require_(ok, `archive ${cid}`, `elephant-cli validate failed; see ${d.csv}`);
 
-    // 2. Shape and schema claim, from the local CAR only.
+    // 2. Shape, schema claims, and embedded root labels across every shard in the local CAR.
     const reader = await openCar(file);
     try {
       const roots = (await reader.getRoots()).map(String);
@@ -239,14 +503,52 @@ export async function verifyGroup({ cid, schema, tables, car }, deps = {}) {
       const index = await carNode(reader, cid, `archive ${cid}`);
       require_(index.label === 'CountyIndex', `archive ${cid}`, `label is ${JSON.stringify(index.label)}, expected CountyIndex`);
       require_(Array.isArray(index.shards) && index.shards.length > 0, `archive ${cid}`, 'missing non-empty `shards`');
-      const shard = await carNode(reader, index.shards[0].toString(), `archive ${cid} shard 0`);
-      require_(Array.isArray(shard.properties) && shard.properties.length > 0, `archive ${cid} shard 0`, 'missing non-empty `properties`');
-      const first = shard.properties[0];
-      const property = await carNode(reader, first.property_cid?.toString(), `archive ${cid} property 0`);
-      require_(typeof property.label === 'string', `archive ${cid} property 0`, 'missing `label`');
-      const dataGroups = Object.keys(first.data_groups ?? {});
-      require_(dataGroups.includes(schema), `archive ${cid} property 0`, `data_groups keys are [${dataGroups.join(', ')}]; the page claims schema ${schema}`);
-      d.log(`archive ${cid}: CountyIndex, ${index.shards.length} shard(s), property 0 carries schema ${schema}`);
+
+      const allowedCids = latest ? new Set([schema, latest.seedCid]) : null;
+      const expectedLabelByCid = latest
+        ? new Map([
+            [schema, { label: expectedGroupName, bit: 1 }],
+            [latest.seedCid, { label: 'seed', bit: 2 }],
+          ])
+        : null;
+      const verifiedMask = latest ? new Uint8Array(reader.size) : null;
+
+      let totalProperties = 0;
+      for (let s = 0; s < index.shards.length; s++) {
+        const shard = await carNode(reader, index.shards[s].toString(), `archive ${cid} shard ${s}`);
+        require_(Array.isArray(shard.properties) && shard.properties.length > 0, `archive ${cid} shard ${s}`, 'missing non-empty `properties`');
+        for (let p = 0; p < shard.properties.length; p++) {
+          const prop = shard.properties[p];
+          const where = s === 0 && p === 0 ? `archive ${cid} property 0` : `archive ${cid} shard ${s} property ${p}`;
+          const propCid = prop.property_cid?.toString();
+          if (s === 0 && p === 0) {
+            const property = await carNode(reader, propCid, where);
+            require_(typeof property.label === 'string', where, 'missing `label`');
+          }
+          const dataGroups = Object.keys(prop.data_groups ?? {});
+          require_(dataGroups.includes(schema), where, `data_groups keys are [${dataGroups.join(', ')}]; the page claims schema ${schema}`);
+          if (allowedCids) {
+            const disallowed = dataGroups.filter((groupCid) => !allowedCids.has(groupCid));
+            if (disallowed.length > 0) {
+              const details = disallowed.map((groupCid) => {
+                const other = latest.byCid.get(groupCid);
+                return other ? `${groupCid} (unexpected group ${other.join('/')})` : `${groupCid} (outdated)`;
+              });
+              throw new Error(`${where}: data_groups carries disallowed schema CID(s) [${details.join(', ')}]`);
+            }
+            const seedTarget = prop.data_groups?.[latest.seedCid]?.toString();
+            require_(seedTarget, where, `data_groups is missing current Seed schema ${latest.seedCid}`);
+            require_(
+              seedTarget === propCid,
+              where,
+              `Seed data_groups.${latest.seedCid} (${seedTarget}) does not match property_cid (${propCid})`,
+            );
+            await checkEmbeddedLabels(reader, where, prop, expectedLabelByCid, verifiedMask);
+          }
+          totalProperties++;
+        }
+      }
+      d.log(`archive ${cid}: CountyIndex, ${index.shards.length} shard(s), ${totalProperties} property/properties carry schema ${schema}`);
     } finally {
       await reader.close();
     }
@@ -293,17 +595,46 @@ export async function verifyGroup({ cid, schema, tables, car }, deps = {}) {
   require_(!missing.length, `tables ${tables}`, `part(s) not available from any gateway: ${missing.join(', ')}`);
 }
 
+/** Resolve the publication-history ref once (`origin/main` when available, else `fallback`). */
+export function publicationBaseRef(root, fallback = 'origin/main') {
+  if (refExists(root, 'origin/main')) {
+    return git(root, 'rev-parse', 'origin/main').trim();
+  }
+  return fallback;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = process.cwd();
   const all = process.argv.includes('--all');
-  const targets = changedGroups(readPages(root), all ? null : pagesAt(baseRef(root), root));
+  const base = all ? null : baseRef(root);
+  const basePages = all ? null : pagesAt(base, root);
+  if (!all && !basePages) {
+    console.error('FAIL origin/main baseline is unavailable; run `git fetch origin main` or pass `--all`');
+    process.exit(1);
+  }
+  const publishBase = all ? null : publicationBaseRef(root, base);
+  const targets = changedGroups(readPages(root), basePages);
   if (!targets.length) console.log('no changed groups to verify');
   else console.log(`gateways, in order: ${gatewayList().join(', ')}`);
+
+  const needsManifest = targets.some((t) => requiresLatestSchema(t, basePages, { all, root, base: publishBase }));
+  let manifest = null;
+  if (needsManifest) {
+    try {
+      manifest = await fetchSchemaManifest();
+      console.log(`lexicon manifest: ${MANIFEST_URL} (${latestDataGroups(manifest).byName.size} dataGroup(s))`);
+    } catch (e) {
+      console.error(`FAIL lexicon manifest: ${e.message}`);
+      process.exit(1);
+    }
+  }
+
   let failed = 0;
   for (const t of targets) {
-    console.log(`verifying ${t.path} group ${t.key} cid ${t.cid} schema ${t.schema} tables ${t.tables}${t.car ? ` car ${t.car}` : ''}`);
+    const requireLatest = requiresLatestSchema(t, basePages, { all, root, base: publishBase });
+    console.log(`verifying ${t.path} group ${t.key} cid ${t.cid} schema ${t.schema} tables ${t.tables}${t.car ? ` car ${t.car}` : ''}${requireLatest ? '' : ' (backfill/rollback/all: latest-schema check skipped)'}`);
     try {
-      await verifyGroup(t);
+      await verifyGroup(t, { manifest, requireLatest });
       console.log(`ok ${t.path} group ${t.key}`);
     } catch (e) {
       failed++;
