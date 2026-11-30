@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_from": "292f632aa87cbdc9aa7fc65391af0ee7dec49b1f",
+  "generated_from": "5c5d4f74443d450709681db0acfda93b1fd5ef4b",
   "counties": [
     {
       "county": "maricopa",
@@ -649,10 +649,10 @@
           "published_at": "2026-11-27T06:08:18.000Z"
         },
         "property_improvement": {
-          "cid": "baguqeeram7s7zgf7osczskjc5arivzlhfrncdsh6aww3qdwvij6jajk52ekq",
-          "schema": "bafkreiajy3hvb7xmyxmgfh64ts4drkwqq6dix2qgc5325tkzl652vhvrlq",
-          "tables": "baguqeeraefvz6jg2vpkv2ji22m5pk7z2i67lgfwahamsfvj3m4v7dsgnhrpa",
-          "published_at": "2026-11-30T09:48:29.000Z"
+          "cid": "baguqeerasrjkkpsa7uo5wosxqppkc4r5rhxhhkhb46fbmlr3r5qtd3k54y3q",
+          "schema": "bafkreicyzywzwhmguojpi2otgrwsyi37le3u4lnavljbxu76cnrudxaxfu",
+          "tables": "baguqeerafbbpfly3yivi7vwlw3esq2p7lfmhosujlhsvys26xv5y2jq76ala",
+          "published_at": "2026-11-30T14:32:57.000Z"
         }
       }
     },
@@ -687,10 +687,10 @@
           "published_at": "2026-11-25T19:36:55.000Z"
         },
         "property_improvement": {
-          "cid": "baguqeeragjpvdsl6i4wnruvma64x2ix6eikme7qgjwpy3kdlsvlyo3btfnxa",
+          "cid": "baguqeeragkxdhfo2rumypq2n7oflzbfgbmxgwqbj24bkyy4hbjdi3htadm5a",
           "schema": "bafkreicyzywzwhmguojpi2otgrwsyi37le3u4lnavljbxu76cnrudxaxfu",
-          "tables": "baguqeeraxcrvijnxr3onxdiaa5lgqvxdrbruitqhxr3ql5a2q7hiwygxdj3q",
-          "published_at": "2026-11-28T20:34:21.000Z"
+          "tables": "baguqeeram5psrmb3czvd6owrh556mwla4kpnkhdxcjtqhvivnsbd4cuo7mwq",
+          "published_at": "2026-11-30T15:38:39.000Z"
         }
       }
     },
@@ -791,6 +791,19 @@
       }
     },
     {
+      "county": "clark",
+      "state": "NV",
+      "fips": "32003",
+      "groups": {
+        "county": {
+          "cid": "baguqeeracib3f2vvmnwzpquftouhbmfafy4qdfbhc525isvmf2fl4kyatblq",
+          "schema": "bafkreia6qna23xtzk4ytq5yss4hp6qzoztcpebfqynncc7r2ew4rynq36y",
+          "tables": "baguqeerakny5bidl6lv2ft45vs33z5zk6vxln5cwmappa57w5puafgo77sea",
+          "published_at": "2026-11-30T14:54:48.000Z"
+        }
+      }
+    },
+    {
       "county": "nassau",
       "state": "NY",
       "fips": "36059",
@@ -885,10 +898,10 @@
           "published_at": "2026-11-27T06:09:54.000Z"
         },
         "property_improvement": {
-          "cid": "baguqeeraa2eayvbsimf47yk5ye2mrxvdajulg4qcy3xkf6v6u7kjwurlsjga",
-          "schema": "bafkreiajy3hvb7xmyxmgfh64ts4drkwqq6dix2qgc5325tkzl652vhvrlq",
-          "tables": "baguqeera5webzqnnmwqcilgrgx4kuavzbybxxp6lwx6lddlajkrtaz6c6evq",
-          "published_at": "2026-11-30T12:08:46.000Z"
+          "cid": "baguqeerabsmtes2wwessyhwfqyxjao6nkrgczeqhvz7o3fdumhioleum27pa",
+          "schema": "bafkreicyzywzwhmguojpi2otgrwsyi37le3u4lnavljbxu76cnrudxaxfu",
+          "tables": "baguqeeraxl3nfh3iwrk6427gwmb6dljzdnnbtuvhw3nvmatigfb3akzv3iga",
+          "published_at": "2026-11-30T15:38:55.000Z"
         }
       }
     },
