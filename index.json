@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_from": "daea9b4fdc5a493734ad8a034b5bbf41d6d2eb09",
+  "generated_from": "90b431419f09d414460578e94241ff4b1952994c",
   "counties": [
     {
       "county": "maricopa",
@@ -917,16 +917,16 @@
       "fips": "48121",
       "groups": {
         "county": {
-          "cid": "baguqeera3ic3u6fbh43lcz7apf2wartwizij7rasxenbedjq2fvazcss5hsq",
-          "schema": "bafkreia6tjziby3upxmidymud5iusd32urrztslgrudkwysc7ydmxoekuq",
-          "tables": "baguqeeraq6oimykgto72s7eo7tvyxzs2hsldwzxpelc6ykystwngixgxtovq",
-          "published_at": "2026-11-27T18:11:27.000Z"
+          "cid": "baguqeerapwb7abvnmrdu4fvhvi2xtlzwe5vcvmuqqytd6nfldqkirat7ig4q",
+          "schema": "bafkreidtbnd4ldygaykwsaoles4u2nxqv6l7rhis7mox5uywvrrpzsjety",
+          "tables": "baguqeeraqcq42le4rlnkpyp6hrupphft6nuc3s6mekolsjaghw5cjqbgtcxa",
+          "published_at": "2026-11-30T20:55:39.000Z"
         },
         "property_improvement": {
-          "cid": "baguqeeraxkggnbwqro4ac6czfqzmgfiquq47utnk6pply4ixgowkwcvnpzsa",
-          "schema": "bafkreicyzywzwhmguojpi2otgrwsyi37le3u4lnavljbxu76cnrudxaxfu",
-          "tables": "baguqeeraimzlermeyvypfpa7wzashvyhoaqzchlrlvtzt4jm5coa2af3edxq",
-          "published_at": "2026-11-27T18:11:27.000Z"
+          "cid": "baguqeerauexqghj2ocgtu5csc64xca2sakipndcforlu2e2fzjo4h4dunl2a",
+          "schema": "bafkreicyzlp65yrmpe674iijzzpsyzfbo3rluo5ejxhv7yl36x4socq3uy",
+          "tables": "baguqeeraqty33p4wtg576m7opmprrbunkufklxwuohgrp3uwtdrlu4eua6yq",
+          "published_at": "2026-11-30T20:55:39.000Z"
         }
       }
     },
@@ -942,10 +942,10 @@
           "published_at": "2026-11-27T06:09:30.000Z"
         },
         "property_improvement": {
-          "cid": "baguqeerawo75vhei5tih3e56vvtmeggi4tslf7fgjyfdsp2afur23c5i2tua",
-          "schema": "bafkreicyzywzwhmguojpi2otgrwsyi37le3u4lnavljbxu76cnrudxaxfu",
-          "tables": "baguqeeralylbvegzqsbf4o62nupyuy4miwtjw3x642vzrnis3tyqfoldwi4a",
-          "published_at": "2026-11-28T15:07:56.000Z"
+          "cid": "baguqeeraf7s2lyz5wxvfi5763eiejn7ovnt7ty7xfabibigqkz267bx5zfpq",
+          "schema": "bafkreicyzlp65yrmpe674iijzzpsyzfbo3rluo5ejxhv7yl36x4socq3uy",
+          "tables": "baguqeerayelikagamgsbg755em5gtdmuwsbq2a3utosnbq6ub3ut6klp75aq",
+          "published_at": "2026-11-30T20:53:51.000Z"
         }
       }
     },
