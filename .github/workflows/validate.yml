@@ -28,8 +28,8 @@ jobs:
       # `validate` reads both that layout and the earlier one (a block per file) with no option.
       - name: Install elephant-cli
         env:
-          VERSION: build-70c1259e80c766bb9fef7107f93e777dcb30339c
-          SHA256: a353c8b551bf9a95114b4b2d9d7189ea4ba6198c3fb3f22e17bc6fe7717bf14a
+          VERSION: build-1f840cfc5ea8c44df3f3c3e4cc7e8a3e35627e3a
+          SHA256: 810f620e364599bfa233897a09d5e33ab082dbae80d6c5d9cd3c64b70570b1cd
         run: |
           mkdir -p ~/elephant-cli && cd ~/elephant-cli
           curl -fsSL --retry 3 -o cli.tar.gz "https://github.com/elephant-xyz/elephant-cli/releases/download/$VERSION/elephant-cli-x86_64-unknown-linux-gnu.tar.gz"
