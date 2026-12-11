@@ -26,10 +26,13 @@ jobs:
       # archive, so a new CLI reaches this gate only through a pull request here.
       # From this build on `hash` writes a data group of a property as one packed block, and
       # `validate` reads both that layout and the earlier one (a block per file) with no option.
+      # From build-b0647e9 on, `hash` splits a data-group root over 2 MiB into part blocks and `validate`
+      # joins them (elephant-cli#281). An older CLI reports a split root as invalid, so once one is on
+      # main this pin must not go back below build-b0647e9.
       - name: Install elephant-cli
         env:
-          VERSION: build-1f840cfc5ea8c44df3f3c3e4cc7e8a3e35627e3a
-          SHA256: 810f620e364599bfa233897a09d5e33ab082dbae80d6c5d9cd3c64b70570b1cd
+          VERSION: build-b0647e9252c2127b809368a8c9353f6d9e8a6248
+          SHA256: 92e9d5b6e87d34c212944900aaf0e2934a6ef88ba7d2d95ff1cb994c07c9b45e
         run: |
           mkdir -p ~/elephant-cli && cd ~/elephant-cli
           curl -fsSL --retry 3 -o cli.tar.gz "https://github.com/elephant-xyz/elephant-cli/releases/download/$VERSION/elephant-cli-x86_64-unknown-linux-gnu.tar.gz"
