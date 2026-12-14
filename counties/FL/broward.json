@@ -8,6 +8,12 @@
       "schema": "bafkreia6tjziby3upxmidymud5iusd32urrztslgrudkwysc7ydmxoekuq",
       "tables": "baguqeerax3xfuzyicaa6nl6djisjqpyajpm7ymhizkvi4qqznsry4ur6tlta",
       "car": "bafybeia52xurn5wfk27hyz77urok5vajxc53ip4imkuodjawhtsztks46q"
+    },
+    "property_improvement": {
+      "cid": "baguqeera4sm5lg6itrhjdb3at6sqa3cjrbgufaha5znikxvfb73dz6e3xizq",
+      "schema": "bafkreicyzywzwhmguojpi2otgrwsyi37le3u4lnavljbxu76cnrudxaxfu",
+      "tables": "baguqeerasrupgdnlvkcnbb5xq3o56fgdisffkp2tlhgltmheukty4lfmolka",
+      "car": "bafybeiaefdlymfwuyu6oct4xfb2hhw5yz5iyp7sprgjc55f67dt7jlih5e"
     }
   }
 }
