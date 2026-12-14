@@ -17,28 +17,27 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
       - run: npm run validate
 
       # Every changed group: the whole archive downloaded by root and validated with the Elephant
       # CLI, then schema, tables and every part by CID. Nothing is resolved by path.
       # The CLI is version 2 (one binary, no Node), pinned to one release and to the digest of its
       # archive, so a new CLI reaches this gate only through a pull request here.
-      # From this build on `hash` writes a data group of a property as one packed block, and
-      # `validate` reads both that layout and the earlier one (a block per file) with no option.
-      # From build-b0647e9 on, `hash` splits a data-group root over 2 MiB into part blocks and `validate`
-      # joins them (elephant-cli#281). An older CLI reports a split root as invalid, so once one is on
-      # main this pin must not go back below build-b0647e9.
+      # Keep split roots (#281) and strict IPLD link validation (#285) for every changed group.
+      # The real-binary test below exercises both Seed and County with a local source schema.
       - name: Install elephant-cli
         env:
-          VERSION: build-b0647e9252c2127b809368a8c9353f6d9e8a6248
-          SHA256: 92e9d5b6e87d34c212944900aaf0e2934a6ef88ba7d2d95ff1cb994c07c9b45e
+          VERSION: build-ef7901c9b6b6ef81484cb15b1f4435027feb6df1
+          SHA256: af05eb2c3660d10d1c79e59f8480d308f65aa7c060522c5fa87c89e76ccc05f5
         run: |
           mkdir -p ~/elephant-cli && cd ~/elephant-cli
           curl -fsSL --retry 3 -o cli.tar.gz "https://github.com/elephant-xyz/elephant-cli/releases/download/$VERSION/elephant-cli-x86_64-unknown-linux-gnu.tar.gz"
           echo "$SHA256  cli.tar.gz" | sha256sum -c -
           tar -xzf cli.tar.gz
           ./elephant-cli --version
+      - run: npm test
+        env:
+          ELEPHANT_CLI: /home/runner/elephant-cli/elephant-cli
       - name: Verify every changed group
         env:
           ELEPHANT_CLI: /home/runner/elephant-cli/elephant-cli
