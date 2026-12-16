@@ -1,0 +1,13 @@
+{
+  "county": "harnett",
+  "state": "NC",
+  "fips": "37085",
+  "groups": {
+    "hoa": {
+      "cid": "baguqeerabyjkby3hyp5g27zdvfos7ztpocar3lmodel4wfewejqyzzadcmfa",
+      "schema": "bafkreiajzizi3xgurkyzlze7nmvw736xfxop2fm4ejfqpiohf2dtimuntm",
+      "tables": "baguqeera3advi5f5ggtcz5337yocbawdzh7mptcwqnocd4gbvrrzpbsd5feq",
+      "car": "bafybeigat5fiqg4flywe22ozcfvqfatet3aofqbenwve6bjgdvuo3idk2q"
+    }
+  }
+}
