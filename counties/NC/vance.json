@@ -1,0 +1,12 @@
+{
+  "county": "vance",
+  "state": "NC",
+  "fips": "37181",
+  "groups": {
+    "mortgage": {
+      "cid": "baguqeerataev3bjsgmxgn4allqmaxptbrtarlh46dtrlnv5ix52iuexgoj7a",
+      "schema": "bafkreihbj5mr2safjkqig77gjbzftjdecsvwowu4c4fxthyn2gpg3nklb4",
+      "tables": "baguqeerap5hf3bzeykivqhdv4luzbixxc634zaelz6rrembozmwe5ft54zva"
+    }
+  }
+}
