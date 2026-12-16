@@ -1,0 +1,13 @@
+{
+  "county": "johnston",
+  "state": "NC",
+  "fips": "37101",
+  "groups": {
+    "hoa": {
+      "cid": "baguqeeraxixbh6xvut32ascigkbhoqbgkgm6mhvem5ogxejcrvyl4izqu6ga",
+      "schema": "bafkreiajzizi3xgurkyzlze7nmvw736xfxop2fm4ejfqpiohf2dtimuntm",
+      "tables": "baguqeerahuphif5emyeh4ic4ano6z6xxj27zb6fsyc2dgpldijyo3qbwtd7a",
+      "car": "bafybeiem6fpjb7jbv26nddngug7soxu5lgllzy5u6ealjnmay3inyb5ddq"
+    }
+  }
+}
