@@ -1,0 +1,13 @@
+{
+  "county": "gadsden",
+  "state": "FL",
+  "fips": "12039",
+  "groups": {
+    "hoa": {
+      "cid": "baguqeeraeickhcwyk3a4oatqccnljejg3uvet7fea66h4nc3d4va45qg4sxa",
+      "schema": "bafkreiajzizi3xgurkyzlze7nmvw736xfxop2fm4ejfqpiohf2dtimuntm",
+      "tables": "baguqeeralhjbgbscqf4re3l7ubszflojoecchsnnrzsv6rcmiy2mwbvabl4a",
+      "car": "bafkreibtv6dkkcdob43lqopcpamclhlms2jw2ls64yk6b2ra3vibaoheoa"
+    }
+  }
+}
