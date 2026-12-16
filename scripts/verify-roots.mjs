@@ -520,14 +520,39 @@ export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) 
         for (let p = 0; p < shard.properties.length; p++) {
           const prop = shard.properties[p];
           const where = s === 0 && p === 0 ? `archive ${cid} property 0` : `archive ${cid} shard ${s} property ${p}`;
+          // An entry is keyed by its property (Seed) or, for a Seedless Mortgage group, by the group itself.
           const propCid = prop.property_cid?.toString();
+          const seedless = propCid === undefined && prop.group_cid !== undefined;
+          const entryCid = (prop.property_cid ?? prop.group_cid)?.toString();
+          require_(entryCid, where, 'missing `property_cid` or `group_cid`');
           if (s === 0 && p === 0) {
-            const property = await carNode(reader, propCid, where);
+            const property = await carNode(reader, entryCid, where);
             require_(typeof property.label === 'string', where, 'missing `label`');
           }
           const dataGroups = Object.keys(prop.data_groups ?? {});
           require_(dataGroups.includes(schema), where, `data_groups keys are [${dataGroups.join(', ')}]; the page claims schema ${schema}`);
-          if (allowedCids) {
+          if (seedless) {
+            // Seedless: only a Mortgage group may stand without a Seed, and it is the entry's only group.
+            require_(
+              normalizeGroupName(key ?? '') === 'mortgage',
+              where,
+              `group_cid ${entryCid} without property_cid is allowed only for the Mortgage group, not ${JSON.stringify(key)}`,
+            );
+            require_(
+              dataGroups.length === 1,
+              where,
+              `a Seedless entry must carry exactly one data group (Mortgage, no Seed); data_groups keys are [${dataGroups.join(', ')}]`,
+            );
+            const groupTarget = prop.data_groups[schema]?.toString();
+            require_(
+              groupTarget === entryCid,
+              where,
+              `Mortgage data_groups.${schema} (${groupTarget}) does not match group_cid (${entryCid})`,
+            );
+          }
+          if (allowedCids && seedless) {
+            await checkEmbeddedLabels(reader, where, prop, expectedLabelByCid, verifiedMask);
+          } else if (allowedCids) {
             const disallowed = dataGroups.filter((groupCid) => !allowedCids.has(groupCid));
             if (disallowed.length > 0) {
               const details = disallowed.map((groupCid) => {

@@ -42,7 +42,8 @@ async function world(edit = () => {}) {
     Seed: { ipfsCid: w.seedSchema.cid.toString(), type: 'dataGroup' },
   };
   w.extraBlocks ??= [];
-  w.shard = await block({ properties: [{ property_cid: w.property.cid, data_groups: w.dataGroups }] });
+  w.entry ??= { property_cid: w.property.cid, data_groups: w.dataGroups };
+  w.shard = await block({ properties: [w.entry] });
   w.index = await block({ label: w.indexLabel, properties: 1, shards: [w.shard.cid], version: 1 });
   w.tables = await block({ label: 'CountyTables', county_root: w.tablesCountyRoot ?? w.index.cid, codec: 'zstd', tables: { address: { rows: 1, parts: [{ cid: w.partA.cid, bytes: 9, rows: 1 }] }, deed: { rows: 1, parts: [{ cid: w.partB.cid, bytes: 9, rows: 1 }] } } });
   const carBytes = await car(w.index.cid, [w.index, w.shard, w.property, w.groupRoot, ...w.extraBlocks]);
@@ -479,6 +480,43 @@ test('a property missing Seed in data_groups or whose Seed target disagrees with
     verifyGroup(wMismatchSeed.group, wMismatchSeed.deps),
     (e) => e.message.includes(`does not match property_cid (${wMismatchSeed.property.cid})`),
   );
+});
+
+test('a Seedless Mortgage entry keyed by group_cid passes: one Mortgage group equal to group_cid, no Seed', async () => {
+  const seedless = (edit = () => {}) =>
+    world(async (w) => {
+      w.schema = await block(new TextEncoder().encode(JSON.stringify({ ...SCHEMA_DOC, title: 'Mortgage' })), raw);
+      w.groupRoot = await block({ label: 'Mortgage', relationships: {} });
+      w.manifest = {
+        Mortgage: { ipfsCid: w.schema.cid.toString(), type: 'dataGroup' },
+        Seed: { ipfsCid: w.seedSchema.cid.toString(), type: 'dataGroup' },
+      };
+      w.entry = { group_cid: w.groupRoot.cid, data_groups: { [w.schema.cid.toString()]: w.groupRoot.cid } };
+      await edit(w);
+    });
+  const w = await seedless();
+  await verifyGroup({ ...w.group, key: 'mortgage' }, w.deps);
+  await verifyGroup({ ...w.group, key: 'mortgage' }, { ...w.deps, requireLatest: false });
+
+  // A Seed beside the Mortgage group, or a group_cid the Mortgage link disagrees with, fails.
+  const withSeed = await seedless((w) => {
+    w.entry.data_groups[w.seedSchema.cid.toString()] = w.property.cid;
+  });
+  await assert.rejects(verifyGroup({ ...withSeed.group, key: 'mortgage' }, withSeed.deps), /exactly one data group \(Mortgage, no Seed\)/);
+  const mismatch = await seedless(async (w) => {
+    const other = await block({ label: 'Mortgage', relationships: {}, other: true });
+    w.extraBlocks = [other];
+    w.entry.group_cid = other.cid;
+  });
+  await assert.rejects(verifyGroup({ ...mismatch.group, key: 'mortgage' }, mismatch.deps), /does not match group_cid/);
+});
+
+test('a group_cid entry for a non-Mortgage group fails: only Mortgage may be Seedless', async () => {
+  const w = await world((w) => {
+    w.entry = { group_cid: w.groupRoot.cid, data_groups: { [w.schema.cid.toString()]: w.groupRoot.cid } };
+  });
+  await assert.rejects(verifyGroup(w.group, w.deps), /without property_cid is allowed only for the Mortgage group, not "county"/);
+  await assert.rejects(verifyGroup(w.group, { ...w.deps, requireLatest: false }), /allowed only for the Mortgage group/);
 });
 
 test('manifest matching normalizes trailing underscores and spaces (e.g. HOA_ <-> hoa)', async () => {

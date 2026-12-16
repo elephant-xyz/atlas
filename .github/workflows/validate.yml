@@ -27,8 +27,8 @@ jobs:
       # The real-binary test below exercises both Seed and County with a local source schema.
       - name: Install elephant-cli
         env:
-          VERSION: build-ef7901c9b6b6ef81484cb15b1f4435027feb6df1
-          SHA256: af05eb2c3660d10d1c79e59f8480d308f65aa7c060522c5fa87c89e76ccc05f5
+          VERSION: build-f5da97136a0f9170eb2ac12aed90018b6822053c
+          SHA256: dc15a9c5cb4c6f097a2716eb15c77ded00cd1b71e0f4871a64e1d59941c208d6
         run: |
           mkdir -p ~/elephant-cli && cd ~/elephant-cli
           curl -fsSL --retry 3 -o cli.tar.gz "https://github.com/elephant-xyz/elephant-cli/releases/download/$VERSION/elephant-cli-x86_64-unknown-linux-gnu.tar.gz"
