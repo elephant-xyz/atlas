@@ -1,0 +1,13 @@
+{
+  "county": "flagler",
+  "state": "FL",
+  "fips": "12035",
+  "groups": {
+    "hoa": {
+      "cid": "baguqeerav3b4xbl3sj4f46sto4yol7m5szspcbuikgvdxwmbdrcqwkmdv6mq",
+      "schema": "bafkreiajzizi3xgurkyzlze7nmvw736xfxop2fm4ejfqpiohf2dtimuntm",
+      "tables": "baguqeerahcw2ne6afk3kyhzk5xnmavbbujzqldalnjutqhdefagztgnmilrq",
+      "car": "bafybeihivim2w6553m2typ4553excjqtyusa3npvzqnnrpp4mijs45e2jq"
+    }
+  }
+}
