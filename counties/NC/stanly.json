@@ -1,0 +1,13 @@
+{
+  "county": "stanly",
+  "state": "NC",
+  "fips": "37167",
+  "groups": {
+    "hoa": {
+      "cid": "baguqeerahuldjed5ekwav7alumaltqwu5dxym5yt7b2asg6jpwmnjvh7ovta",
+      "schema": "bafkreiajzizi3xgurkyzlze7nmvw736xfxop2fm4ejfqpiohf2dtimuntm",
+      "tables": "baguqeeraui7f3xsxasu7lyme6gsmr7xjtquztgx2f4l3mur76i2544ufmy5a",
+      "car": "bafkreigi2djkwzwsdtmdi3oejjljkt7jjduscvyzpwbzovk73shkyz5thu"
+    }
+  }
+}
