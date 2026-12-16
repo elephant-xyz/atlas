@@ -1,0 +1,13 @@
+{
+  "county": "escambia",
+  "state": "FL",
+  "fips": "12033",
+  "groups": {
+    "hoa": {
+      "cid": "baguqeerauubmzsrvwcrhqy2a6sxx7d7u6azxtprzlmctp2fgjvppu6zjpo4q",
+      "schema": "bafkreiajzizi3xgurkyzlze7nmvw736xfxop2fm4ejfqpiohf2dtimuntm",
+      "tables": "baguqeeramdqokyvse6xuikpto4lcwckhywcixcscq5iqphapg7uulei45w7q",
+      "car": "bafybeifolu27ztxcpzqfh6blzlfbdds47ih75lr73t6bzkc6x7urdzpcja"
+    }
+  }
+}
