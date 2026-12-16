@@ -1,0 +1,13 @@
+{
+  "county": "glades",
+  "state": "FL",
+  "fips": "12043",
+  "groups": {
+    "hoa": {
+      "cid": "baguqeerah6uogi3durpkh63wh5rwbwnkq3thckurhzv5nrdcjkkk6vbk7hvq",
+      "schema": "bafkreiajzizi3xgurkyzlze7nmvw736xfxop2fm4ejfqpiohf2dtimuntm",
+      "tables": "baguqeerazj6fn3c3gcw5wqono3lckec7goman7syqfhjgy7v6pggybymj6ea",
+      "car": "bafkreigzylbqrojfohziplop4csum4zh7w2xe2zm4n47gjern532fgo7ki"
+    }
+  }
+}
