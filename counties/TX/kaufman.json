@@ -1,0 +1,13 @@
+{
+  "county": "kaufman",
+  "state": "TX",
+  "fips": "48257",
+  "groups": {
+    "hoa": {
+      "cid": "baguqeeralblxzeuxxc6nwq764tv2y55jtyfzwvb7kkdwl6ba2qedbc5wsjqq",
+      "schema": "bafkreiajzizi3xgurkyzlze7nmvw736xfxop2fm4ejfqpiohf2dtimuntm",
+      "tables": "baguqeerawqahp7qkhcbn56eh6vjx6smmlgknzrqpnozeao23r6p6vr5qafvq",
+      "car": "bafybeiddwkpgcp23bnumltqfyxkw2fhvetd77rffg2n73bg6qdtmcnenwi"
+    }
+  }
+}
