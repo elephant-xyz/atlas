@@ -755,11 +755,16 @@ async function writePartCar(root, cid, file, d) {
     try {
       const seen = new Set();
       const links = [CID.parse(cid)];
-      const put = (block, bytes) => {
+      // A gateway may drop the stream before the header. Only a hash mismatch
+      // implicates the publication, so let read errors defer it after retries.
+      for await (const { cid: block, bytes } of await CarBlockIterator.fromIterable(res.body)) {
+        if (!(await blockHashes(block, bytes))) throw new TransferFailed(root, `part ${cid}: block ${block} does not hash to its CID`);
+        const key = cidKey(block);
+        if (seen.has(key)) continue;
+        seen.add(key);
         if (block.code === dagPb.code) for (const link of dagPb.decode(bytes).Links) links.push(link.Hash);
         writer.put(block, bytes);
-      };
-      await appendCar(root, `part ${cid}`, Readable.fromWeb(res.body), { put }, seen);
+      }
       for (const link of links) if (!seen.has(cidKey(link))) throw new Error(`part ${cid} is missing block ${link}`);
       return writer.blocks;
     } catch (e) {

@@ -460,6 +460,19 @@ test('raw tables defer an incomplete gateway export even when its UnixFS root ha
   assert.deepEqual(readdirSync(f.tmp), []);
 });
 
+test('raw tables defer a part export that ends before the CAR header', async () => {
+  const f = await fixture();
+  const { cid, pages, deps } = await rawFixture(f);
+  f.pinned.add(cid);
+  for (const response of [() => new Response(''), () => new Response(new ReadableStream({ start(c) { c.error(new Error('ECONNRESET')); } }))]) {
+    const fetch = async (url, init) => url.endsWith('?format=car') ? response() : deps.fetch(url, init);
+    const transfer = (target) => transferOne(target, { ...deps, via: 'rpc', fetch });
+    const held = await runTransfers(pages, null, {}, { ...quiet, down: async () => undefined, transfer });
+    assert.deepEqual(holds({ held }), ['deferred FL/lee county']);
+  }
+  assert.deepEqual(f.calls, []);
+});
+
 test('retry of raw tables skips only confirmed part pins after a failed S3 import', async (t) => {
   const second = await block(Buffer.from('second'), raw);
   let fail = true;
