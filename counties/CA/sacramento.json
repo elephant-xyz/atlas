@@ -1,0 +1,12 @@
+{
+  "county": "sacramento",
+  "state": "CA",
+  "fips": "06067",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerawkqwdnt3vdjhzo5spiqrnechd53wwghgamtubhgxv7ivdoxr5lyq",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreicsfzqbbdg5mr65hizegwi5mdxrti35lh3hco6ovntlxlkymx5l2e"
+    }
+  }
+}
