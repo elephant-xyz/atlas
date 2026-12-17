@@ -4,11 +4,11 @@ Atlas is the book of maps for Elephant data: one page per county, naming the arc
 for each of its data groups. One JSON file per county, written only through pull requests.
 A merge is the act of publication: it is what makes an archive discoverable to consumers.
 
-Status: scaffold. Nothing here is consumed yet. The repository is public; `main` is protected
-by a ruleset (changes only through a pull request with one approving code-owner review and a
-green `validate` check, no deletion or force-push; "Require branches to be up to date" must be
-off, see Merging county pull requests in CONTRIBUTING.md), and the publish workflow writes its commits
-through a deploy key registered as the only bypass.
+Status: scaffold. Nothing here is consumed yet. The repository is public. Pull requests to `main` need
+a green `validate` check and a review from Elephant-Team. Trusted county-only publications
+can merge automatically without review. The rulesets block deletion and force-pushes.
+Keep "Require branches to be up to date" off (see [Merging county pull requests](CONTRIBUTING.md#merging-county-pull-requests)).
+The publish workflow writes its own commits through a deploy key.
 
 ## What a page records
 
@@ -176,8 +176,9 @@ atlas/
 ├── docs/
 │   └── ipns-names-removed-2026-09-21.json
 ├── .github/
-│   ├── CODEOWNERS                  who must approve a publication
+│   ├── CODEOWNERS                  suggested reviewers for county pages
 │   └── workflows/
+│       ├── auto-merge.yml          squash-merge validated county changes from trusted authors
 │       ├── validate.yml            on pull request: validate-entry, verify-roots
 │       ├── publish.yml             on merge to main: transfer roots, build-index, commit, publish to IPNS, optional S3 copy
 │       └── publish-retry.yml       every three hours: start publish when main is ahead of what is published
@@ -201,7 +202,7 @@ atlas/
    lexicon schema; the archive must carry the page’s schema across all shards. The gate checks
    the schema block, the `CountyTables` block (pointing back at the archive),
    and every Parquet part by CID. Merging copies it to the org account.
-4. A code owner approves. Merging is publication.
+4. Elephant-Team approves or the trusted county workflow merges automatically. Merging is publication.
 5. The publish workflow transfers the roots, regenerates `index.json`, and points the IPNS
    name at it (see Publication).
 

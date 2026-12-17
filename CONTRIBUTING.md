@@ -80,22 +80,35 @@ is not publishable, whatever the upload logs say.
    lexicon, orphans, all six clean; the error CSV is attached to the run as the
    `validation-errors` artifact when they are not; then schema, tables, and every part by CID,
    the unavailable part CIDs listed on failure). `main` is
-   protected by a ruleset: a change lands only through a pull request with one approving
-   review from a code owner (`.github/CODEOWNERS`) and a green `validate`; nothing is deleted
-   or force-pushed. Merge once both are in place (see Merging county pull requests).
+   protected by two rulesets. Pull requests require a green `validate` and normally one
+   approving review from Elephant-Team. See Merging county pull requests below.
 8. The publish workflow transfers your roots into the registry's Filebase bucket (each root as
    one CAR file uploaded through Filebase's S3 endpoint with the metadata `import=car`, which
    pins it; your `car` file, when the group has one, is that CAR), regenerates
    `index.json`, commits it to `main`, and points the `elephant-atlas` IPNS name at it.
    Consumers read the index through that name (and, when `ATLAS_INDEX_S3_URI` is set, from a
    byte-identical copy in S3; see the README). The workflow's own commits (the index, a
-   withdrawal) are pushed through a deploy key, the ruleset's only bypass.
+   withdrawal) are pushed through a deploy key that can bypass both rulesets.
 
 ## Merging county pull requests
 
+Elephant Atlas Merge automatically squash-merges a non-draft PR to `main` when every
+changed path is under `counties/` and the current revision passes `validate`. Both the
+PR author and the actor who triggered validation must be trusted. A draft that has
+already passed can merge as soon as it is marked ready. Keep a PR in draft to hold it.
+Other PRs follow the manual review process below.
+
+Admins manage trust in the repository variable `AUTO_MERGE_AUTHORS`, a JSON object
+mapping exact GitHub logins to numeric user IDs. Check the pair with
+`gh api users/LOGIN --jq '{login,id}'`. Set the variable to `{}` to pause automation.
+The app can bypass only the Elephant-Team review rule, only through a PR. Its client ID
+(`AUTO_MERGE_CLIENT_ID`) and private key (secret `AUTO_MERGE_PRIVATE_KEY`) live in the
+`atlas-auto-merge` environment restricted to the `main` branch. A merge with the app
+token triggers the normal publish workflow.
+
 A green `validate` on a county pull request stays valid when other counties merge: it checked
 that archive by its content IDs, and nothing on `main` changes what those IDs hold. The steps
-below therefore need one setting on the `main` ruleset: "Require branches to be up to date
+below therefore need one setting on the `main` validation ruleset: "Require branches to be up to date
 before merging" must be off. Check it with
 
 ```bash
@@ -105,10 +118,10 @@ gh api repos/elephant-xyz/atlas/rulesets --jq '.[].id' | xargs -I{} gh api repos
 
 which must print `false`. If it prints `true`, or GitHub shows a green pull request as "out of
 date" after another one merged, a repository admin turns the setting off (Settings, Rules,
-Rulesets, the `main` ruleset, "Require status checks to pass"); do not work around it by
+Rulesets, the `main` validation ruleset, "Require status checks to pass"); do not work around it by
 updating branches. Everything else in the ruleset stays as it is.
 
-1. Check the pull request has a green `validate` and a code owner's approval.
+1. For a manual merge, check the pull request has a green `validate` and Elephant-Team approval.
 2. Merge it. Do not click "Update branch" and do not merge or rebase `main` into it first: any
    new commit on the pull request re-runs the full validation (hours for a large county) for
    no gain.

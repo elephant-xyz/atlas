@@ -1,0 +1,63 @@
+name: Auto-merge county publications
+
+on:
+  workflow_run:
+    workflows: [validate]
+    types: [completed]
+  # A draft can finish validation hours before its author marks it ready.
+  pull_request_target:
+    branches: [main]
+    types: [ready_for_review]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+concurrency: auto-merge-${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha }}
+
+jobs:
+  inspect:
+    if: >-
+      github.repository == 'elephant-xyz/atlas' &&
+      vars.AUTO_MERGE_AUTHORS != '' &&
+      (github.event_name == 'pull_request_target' ||
+       (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    outputs:
+      number: ${{ steps.policy.outputs.number }}
+      sha: ${{ steps.policy.outputs.sha }}
+    steps:
+      # Both triggers are privileged. Only run code from main, never PR code or artifacts.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+          sparse-checkout: scripts/auto-merge.mjs
+          sparse-checkout-cone-mode: false
+      - id: policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTO_MERGE_AUTHORS: ${{ vars.AUTO_MERGE_AUTHORS }}
+        run: node scripts/auto-merge.mjs
+
+  merge:
+    needs: inspect
+    if: needs.inspect.outputs.number
+    runs-on: ubuntu-latest
+    permissions: {}
+    environment: atlas-auto-merge
+    steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app
+        with:
+          client-id: ${{ vars.AUTO_MERGE_CLIENT_ID }}
+          private-key: ${{ secrets.AUTO_MERGE_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: read
+      - name: Squash the validated revision and trigger publication
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ needs.inspect.outputs.number }}
+          SHA: ${{ needs.inspect.outputs.sha }}
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f sha="$SHA" -f merge_method=squash
