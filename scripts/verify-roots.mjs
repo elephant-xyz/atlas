@@ -12,11 +12,8 @@
 //      2xx counts as that gateway failing), streamed to disk, and `elephant-cli validate` runs on it: every block must hash
 //      to its CID and all six checks (integrity, root, index, graph, lexicon, orphans) must be
 //      clean. The error CSV is left at ATLAS_VALIDATION_CSV for the workflow to upload.
-//   2. From that local CAR: the root block hashes to the cid and is a CountyIndex with shards;
-//      every shard and every property carries the page's `schema` CID in `data_groups`; when
-//      latest-schema enforcement is active, every property's `data_groups` keys are restricted to
-//      `{schema, Seed}` (rejecting any stale or unrelated schema CID across all shards), and
-//      embedded group root blocks are checked so each root's `label` matches its schema key.
+//   2. Every DataGroupIndex record is packed and uses the page schema. Legacy CountyIndex
+//      entries can stand alone or carry a Seed matching the property CID.
 //   3. The schema block is fetched by CID, hashed, and must be a data-group JSON Schema.
 //   4. The tables block is fetched by CID, hashed, must be a CountyTables whose county_root is
 //      the cid, and every part of every table must serve its root block by its own CID (`?format=raw`, hashed).
@@ -170,7 +167,6 @@ export function latestDataGroups(manifest) {
   }
   if (byName.size === 0) throw new Error('lexicon manifest contains no dataGroup entries');
   const seedCid = byName.get('seed')?.cid;
-  if (!seedCid) throw new Error('lexicon manifest is missing required Seed dataGroup entry');
   for (const [normalized, entry] of byName) {
     if (normalized !== 'seed' && entry.cid === seedCid) {
       throw new Error(
@@ -323,15 +319,15 @@ async function downloadByShard(gw, cid, index, file, d) {
 
 /**
  * The page's `car` file when it has one (one request; the CLI still hashes every block and checks
- * the DAG is complete), else shard by shard when the root is a CountyIndex with several shards and
+ * the DAG is complete), else shard by shard when the archive has several shards and
  * parallel fetches are enabled, else the whole CAR by root.
  */
 async function downloadArchive(gw, cid, file, d, car) {
   if (car) return downloadCar(gw, cid, file, d, car);
   if (d.parallel > 1) {
     const index = await rootIndex(cid, d);
-    if (index?.node?.label === 'CountyIndex' && Array.isArray(index.node.shards) && index.node.shards.length > 1) return downloadByShard(gw, cid, index, file, d);
-    d.log(index ? `archive ${cid}: root is not a multi-shard CountyIndex; downloading the whole CAR` : `archive ${cid}: root block not served within ${ROOT_PROBE_MS / 60_000} min; downloading the whole CAR`);
+    if (['CountyIndex', 'DataGroupIndex'].includes(index?.node?.label) && Array.isArray(index.node.shards) && index.node.shards.length > 1) return downloadByShard(gw, cid, index, file, d);
+    d.log(index ? `archive ${cid}: root has no multiple shards; downloading the whole CAR` : `archive ${cid}: root block not served within ${ROOT_PROBE_MS / 60_000} min; downloading the whole CAR`);
   }
   return downloadCar(gw, cid, file, d);
 }
@@ -469,7 +465,7 @@ export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) 
     latest = latestDataGroups(manifest);
     require_(typeof key === 'string' && key.trim().length > 0, `schema ${schema}`, 'group key is required for latest-schema validation');
     const normalizedKey = normalizeGroupName(key);
-    require_(normalizedKey !== 'seed', `group ${key}`, 'Seed rides inside every archive and cannot be registered as a top-level group');
+    require_(normalizedKey !== 'seed', `group ${key}`, 'Seed cannot be registered as a top-level group');
     const expected = latest.byName.get(normalizedKey);
     require_(expected, `group ${key}`, 'no matching dataGroup in latest lexicon manifest');
     expectedGroupName = normalizedKey;
@@ -501,7 +497,13 @@ export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) 
       const roots = (await reader.getRoots()).map(String);
       require_(roots.includes(cid), `archive ${cid}`, `CAR roots are [${roots.join(', ')}]`);
       const index = await carNode(reader, cid, `archive ${cid}`);
-      require_(index.label === 'CountyIndex', `archive ${cid}`, `label is ${JSON.stringify(index.label)}, expected CountyIndex`);
+      const single = index.label === 'DataGroupIndex';
+      if (single) {
+        require_(index.version === 2, `archive ${cid}`, 'expected DataGroupIndex version 2');
+        require_(index.schema === schema, `archive ${cid}`, `schema ${index.schema} disagrees with page schema ${schema}`);
+        require_(Number.isSafeInteger(index.count) && index.count > 0, `archive ${cid}`, 'invalid group count');
+      }
+      require_(single || index.label === 'CountyIndex', `archive ${cid}`, `label is ${JSON.stringify(index.label)}, expected CountyIndex or DataGroupIndex`);
       require_(Array.isArray(index.shards) && index.shards.length > 0, `archive ${cid}`, 'missing non-empty `shards`');
 
       const allowedCids = latest ? new Set([schema, latest.seedCid]) : null;
@@ -516,12 +518,30 @@ export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) 
       let totalProperties = 0;
       for (let s = 0; s < index.shards.length; s++) {
         const shard = await carNode(reader, index.shards[s].toString(), `archive ${cid} shard ${s}`);
+        if (single) {
+          const where = `archive ${cid} shard ${s}`;
+          require_(Array.isArray(shard.groups) && shard.groups.length > 0 && Object.keys(shard).length === 1, where, 'expected a nonempty groups array');
+          for (const [i, target] of shard.groups.entries()) {
+            const record = `${where} record ${i}`;
+            require_(CID.asCID(target), record, 'expected a group link');
+            const root = await readCarJson(reader, target.toString(), record);
+            require_(root?.entities && typeof root.entities === 'object' && !Array.isArray(root.entities), record, 'expected a packed group');
+            require_(typeof root.label === 'string', record, 'missing label');
+            if (expectedGroupName) {
+              require_(normalizeGroupName(root.label) === expectedGroupName, record,
+                `embedded root label is ${JSON.stringify(root.label)}, expected ${JSON.stringify(expectedGroupName)}`);
+            }
+          }
+          totalProperties += shard.groups.length;
+          continue;
+        }
         require_(Array.isArray(shard.properties) && shard.properties.length > 0, `archive ${cid} shard ${s}`, 'missing non-empty `properties`');
         for (let p = 0; p < shard.properties.length; p++) {
           const prop = shard.properties[p];
           const where = s === 0 && p === 0 ? `archive ${cid} property 0` : `archive ${cid} shard ${s} property ${p}`;
-          // An entry is keyed by its property (Seed) or, for a Seedless Mortgage group, by the group itself.
+          // An entry is keyed by its property (Seed) or, for a standalone group, by the group itself.
           const propCid = prop.property_cid?.toString();
+          require_(!(propCid && prop.group_cid), where, 'ambiguous legacy entry');
           const seedless = propCid === undefined && prop.group_cid !== undefined;
           const entryCid = (prop.property_cid ?? prop.group_cid)?.toString();
           require_(entryCid, where, 'missing `property_cid` or `group_cid`');
@@ -532,22 +552,16 @@ export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) 
           const dataGroups = Object.keys(prop.data_groups ?? {});
           require_(dataGroups.includes(schema), where, `data_groups keys are [${dataGroups.join(', ')}]; the page claims schema ${schema}`);
           if (seedless) {
-            // Seedless: only a Mortgage group may stand without a Seed, and it is the entry's only group.
-            require_(
-              normalizeGroupName(key ?? '') === 'mortgage',
-              where,
-              `group_cid ${entryCid} without property_cid is allowed only for the Mortgage group, not ${JSON.stringify(key)}`,
-            );
             require_(
               dataGroups.length === 1,
               where,
-              `a Seedless entry must carry exactly one data group (Mortgage, no Seed); data_groups keys are [${dataGroups.join(', ')}]`,
+              `a Seedless entry must carry exactly one data group; data_groups keys are [${dataGroups.join(', ')}]`,
             );
             const groupTarget = prop.data_groups[schema]?.toString();
             require_(
               groupTarget === entryCid,
               where,
-              `Mortgage data_groups.${schema} (${groupTarget}) does not match group_cid (${entryCid})`,
+              `data_groups.${schema} (${groupTarget}) does not match group_cid (${entryCid})`,
             );
           }
           if (allowedCids && seedless) {
@@ -573,7 +587,8 @@ export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) 
           totalProperties++;
         }
       }
-      d.log(`archive ${cid}: CountyIndex, ${index.shards.length} shard(s), ${totalProperties} property/properties carry schema ${schema}`);
+      if (single) require_(index.count === totalProperties, `archive ${cid}`, `count ${index.count} disagrees with ${totalProperties} records`);
+      d.log(`archive ${cid}: ${index.label}, ${index.shards.length} shard(s), ${totalProperties} ${single ? 'groups' : 'property/properties'} carry schema ${schema}`);
     } finally {
       await reader.close();
     }

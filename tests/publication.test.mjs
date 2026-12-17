@@ -646,10 +646,12 @@ test('poll returns the first truthy result or undefined at the limit', async () 
 
 // ---- transfer with a stubbed gateway and RPC
 
-async function fixture(rpcReply) {
-  const property = await block({ label: 'Seed', relationships: {} });
-  const shard = await block({ properties: [{ property_cid: property.cid, data_groups: {} }] });
-  const index = await block({ label: 'CountyIndex', properties: 1, shards: [shard.cid], version: 1 });
+async function fixture(rpcReply, v2 = false) {
+  const property = await block(v2 ? { label: 'County', entities: {}, relationships: {} } : { label: 'Seed', relationships: {} });
+  const shard = await block(v2 ? { groups: [property.cid] } : { properties: [{ property_cid: property.cid, data_groups: {} }] });
+  const index = await block(v2
+    ? { label: 'DataGroupIndex', version: 2, schema: String((await block({ title: 'County' })).cid), count: 1, shards: [shard.cid] }
+    : { label: 'CountyIndex', properties: 1, shards: [shard.cid], version: 1 });
   const part = await block(new TextEncoder().encode('parquet'), raw);
   const tables = await block({ label: 'CountyTables', county_root: index.cid, codec: 'zstd', tables: { address: { rows: 1, parts: [{ cid: part.cid, bytes: 7, rows: 1 }] } } });
   const G = 'https://gw.test';
@@ -691,6 +693,13 @@ async function fixture(rpcReply) {
   const deps = { fetch, rpc, gateways: [G], deadlineMs: 60_000, sleep: async (ms) => (t += ms), now: () => t, log() {}, tmp };
   return { index, shard, property, tables, part, fetched, calls, deps, tmp, G, G2, pinned };
 }
+
+test('transferArchive pins a DataGroupIndex and imports its packed shard', async () => {
+  const f = await fixture(undefined, true);
+  await transferArchive(f.index.cid.toString(), f.deps);
+  assert.ok(f.pinned.has(f.index.cid.toString()));
+  assert.ok(f.calls.includes(`dag/import?pin-roots=false&stats=true root=${f.shard.cid} blocks=3`));
+});
 
 test('transferArchive imports the root block, each shard, then the root block pinned, and verifies the pin', async () => {
   const f = await fixture();
@@ -774,7 +783,7 @@ test('a pinned import that returns no root (Filebase on an incomplete DAG) is a 
 
 test('a root that decodes but is not a CountyIndex is a TransferFailed', async () => {
   const f = await fixture();
-  await assert.rejects(transferArchive(f.tables.cid.toString(), f.deps), (e) => e instanceof TransferFailed && e.reason === 'not a CountyIndex block');
+  await assert.rejects(transferArchive(f.tables.cid.toString(), f.deps), (e) => e instanceof TransferFailed && e.reason === 'not a DataGroupIndex or CountyIndex block');
 });
 
 test('gatewayList reads ATLAS_GATEWAYS or the defaults', () => {

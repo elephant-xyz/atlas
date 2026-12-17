@@ -46,6 +46,19 @@ test('the pinned CLI resolves source links in both Seed and County', { skip: !pr
     assert.equal(result.status, error ? 1 : 0, result.stderr + csv);
     if (error) assert.match(csv, error);
   }
+  // Verify the binary accepts packed v2 in gateway order with no Seed in the CAR.
+  const group = await block({
+    label: 'County',
+    entities: { [request.cid]: { method: 'GET', url: 'https://county.example/parcel' }, [page.cid]: { content: 'parcel 12345' } },
+    relationships: { [key]: [{ from: String(request.cid), to: String(page.cid) }] },
+  });
+  const shard = await block({ groups: [group.cid] });
+  const index = await block({ label: 'DataGroupIndex', version: 2, count: 1, schema: manifest.County.ipfsCid, shards: [shard.cid] });
+  writeFileSync(join(dir, 'county.car'), await car(index.cid, [index, shard, group]));
+  const v2 = spawnSync(process.env.ELEPHANT_CLI, ['--offline', '--schema-cache', dir, 'validate', 'county.car', '--output-csv', 'errors.csv'], { cwd: dir, encoding: 'utf8' });
+  assert.ifError(v2.error);
+  assert.equal(v2.status, 0, v2.stderr + readFileSync(join(dir, 'errors.csv'), 'utf8'));
+
   const linked = { [key]: [edge.cid] };
   await check(linked, linked);
   await check({}, linked, /missing required property 'source_http_request_has_source_document'/);

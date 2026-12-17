@@ -9,7 +9,7 @@ A root reaching `index.json` means the registry fetched the whole archive from t
 network at review time and then transferred it to its own bucket. A pull request is validated
 by downloading the whole archive by root and running the CLI on it; nothing is resolved by
 path: `elephant-cli validate` checks every block, link, data-group root, and lexicon schema and
-every check must be clean; from that local CAR the `CountyIndex` shape and the schema claim are
+every check must be clean; from that local CAR the archive index shape and the schema claim are
 checked; the schema block, the `CountyTables` block (pointing back at the archive), and every
 Parquet part are fetched by their own CIDs. Merging copies it to the org account. The archive must be retrievable from the IPFS network by its root CID at
 review and at merge; any pinning provider or a publicly reachable node that keeps the pin until
@@ -20,7 +20,7 @@ is not publishable, whatever the upload logs say.
 
 1. Finish the archive with `elephant-cli`: `validate`, `hash --output-car`,
    `validate <county>.car`, `export-tables`, then `upload` the CAR and the tables directory.
-   The upload summaries carry the `CountyIndex` root (`cid`) and the `CountyTables` root
+   The upload summaries carry the archive root (`cid`) and the `CountyTables` root
    (`tables`). The `schema` is the data group's CID in the lexicon manifest
    (`https://lexicon.elephant.xyz/api/manifest`, e.g. `County` → `ipfsCid`), the same key the
    archive's properties carry in `data_groups`.
@@ -49,8 +49,9 @@ is not publishable, whatever the upload logs say.
    and only checks groups your branch changed since it left `origin/main`; `--all` rechecks
    everything. For every new or schema-updated archive, `verify` fetches the live lexicon manifest
    (`ELEPHANT_SCHEMA_MANIFEST_URL`, default `https://lexicon.elephant.xyz/api/manifest`) and
-   requires the group's `schema` CID and every property's embedded `data_groups` schemas (including
-   `Seed`) across all shards to match the latest published data-group schemas and labels. Backfills
+   requires the page's `schema` to match the current schema and every record label to match the
+   group. A `DataGroupIndex` v2 declares the schema once. No group requires a Seed. Legacy
+   `CountyIndex` entries with a property CID must still reference the matching Seed. Backfills
    (`car` or `tables` updates) and manual rollbacks for an exact `{cid, schema}` that was already
    published in `index.json` on `origin/main` (and `--all`) skip the latest-schema check; archives
    merged to a county page whose transfer has not yet reached `index.json` remain subject to the

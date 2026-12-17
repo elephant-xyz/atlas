@@ -102,6 +102,10 @@ export class TransferFailed extends Error {
   }
 }
 
+function isArchiveIndex(index) {
+  return (index.label === 'CountyIndex' || (index.label === 'DataGroupIndex' && index.version === 2)) && Array.isArray(index.shards);
+}
+
 /** The two roots of a group, archive first: [{ county: 'FL/lee', key: 'county.cid', kind: 'archive', cid, car? }, { ..., key: 'county.tables', kind: 'tables', cid }]. */
 const groupRoots = (county, key, g) => [
   { county, key: `${key}.cid`, kind: 'archive', cid: g.cid, ...(g.car ? { car: g.car } : {}) },
@@ -413,10 +417,10 @@ export async function transferArchive(root, deps = {}) {
   const d = { ...defaults(), ...deps };
   const bytes = await rawBlock(root, root, d);
   const index = decodeBlock(root, `root block ${root}`, bytes);
-  if (index.label !== 'CountyIndex' || !Array.isArray(index.shards)) throw new TransferFailed(root, 'not a CountyIndex block');
+  if (!isArchiveIndex(index)) throw new TransferFailed(root, 'not a DataGroupIndex or CountyIndex block');
   const block = await singleBlockCar(root, bytes);
   const tally = { seen: new Set([root]), bytes: bytes.length };
-  d.log(`archive ${root}: ${index.shards.length} shard(s), ${index.properties} properties, ${d.parallel} subtree(s) at a time`);
+  d.log(`archive ${root}: ${index.shards.length} shard(s), ${index.count ?? index.properties} records, ${d.parallel} subtree(s) at a time`);
   d.log(`imported ${root} (root block): ${await importCar(root, block, root, 1, false, d)}`);
   // One temp dir for every shard: the jobs get their own copy of the deps (for the pool's signal), so it is made first.
   d.tmp ??= await mkdtemp(join(tmpdir(), 'atlas-transfer-'));
@@ -529,13 +533,13 @@ export async function transferArchiveFromCar(root, car, deps = {}) {
     if (!rootBlock) throw new TransferFailed(root, `car file ${car} lacks the root block`);
     if (!(await hashesTo(rootBlock.bytes, root))) throw new TransferFailed(root, `car file ${car}: root block does not hash to the CID`);
     const index = decodeBlock(root, `root block of car file ${car}`, rootBlock.bytes);
-    if (index.label !== 'CountyIndex' || !Array.isArray(index.shards)) throw new TransferFailed(root, 'not a CountyIndex block');
+    if (!isArchiveIndex(index)) throw new TransferFailed(root, 'not a DataGroupIndex or CountyIndex block');
     const block = await singleBlockCar(root, rootBlock.bytes);
     // One flag per distinct block (a Set of 11M CID strings would double the index's memory).
     const tally = { blocks: 1, bytes: rootBlock.bytes.length };
     const sent = new Uint8Array(reader.size);
     sent[reader.slotOf(root)] = 1;
-    d.log(`archive ${root} from car file ${car}: ${index.shards.length} shard(s), ${index.properties} properties, ${d.parallel} shard(s) at a time, pieces up to ${d.pieceBytes} bytes`);
+    d.log(`archive ${root} from car file ${car}: ${index.shards.length} shard(s), ${index.count ?? index.properties} records, ${d.parallel} shard(s) at a time, pieces up to ${d.pieceBytes} bytes`);
     // A shard root Filebase holds means its whole subtree is there: an import that links a block
     // the bucket lacks never returns, so every block was stored only after everything it links to.
     // Checked 4 at a time before any upload (many at once time out; a miss only re-sends the shard).
@@ -1021,21 +1025,21 @@ async function appendExports(root, items, writer, seen, d, label) {
   );
 }
 
-/** Write archive `root` from the gateways into `writer`: its root block, then each shard's CAR export. Returns the CountyIndex. */
+/** Write archive `root` from the gateways into `writer`: its root block, then each shard's CAR export. Returns the archive index. */
 async function appendArchiveFromGateways(root, writer, seen, d) {
   const bytes = await rawBlock(root, root, d);
   const index = decodeBlock(root, `root block ${root}`, bytes);
-  if (index.label !== 'CountyIndex' || !Array.isArray(index.shards)) throw new TransferFailed(root, 'not a CountyIndex block');
+  if (!isArchiveIndex(index)) throw new TransferFailed(root, 'not a DataGroupIndex or CountyIndex block');
   const cid = CID.parse(root);
   if (!seen.has(cidKey(cid))) (seen.add(cidKey(cid)), writer.put(cid, bytes));
-  d.log(`archive ${root}: ${index.shards.length} shard(s), ${index.properties} properties, exporting ${d.parallel} at a time`);
+  d.log(`archive ${root}: ${index.shards.length} shard(s), ${index.count ?? index.properties} records, exporting ${d.parallel} at a time`);
   await appendExports(root, index.shards.map((s, i) => ({ path: `${root}/shards/${i}`, cid: s.toString() })), writer, seen, d, `archive ${root} shards`);
   return index;
 }
 
 /**
  * Prove the CAR `file` holds archive `root`'s whole DAG: `root` is one of its roots (unless
- * `asRoot` is false: a full tables CAR is rooted at the tables block) and is a CountyIndex, and
+ * `asRoot` is false: a full tables CAR is rooted at the tables block) and is an archive index, and
  * every block reachable from it is in the file and hashes to its CID. Anything else is the
  * publication's (or the gateways') fault: TransferFailed. Returns the number of blocks reached.
  */
@@ -1059,7 +1063,7 @@ async function checkArchiveCar(root, file, what, { asRoot = true } = {}) {
       if (!(await blockHashes(cid, bytes))) throw new TransferFailed(root, `${what}: block ${key} does not hash to its CID`);
       if (key === root) {
         const index = decodeBlock(root, `root block of ${what}`, bytes);
-        if (index.label !== 'CountyIndex' || !Array.isArray(index.shards)) throw new TransferFailed(root, 'not a CountyIndex block');
+        if (!isArchiveIndex(index)) throw new TransferFailed(root, 'not a DataGroupIndex or CountyIndex block');
       }
       if (cid.code === DAG_JSON) stack.push(...linksOf(decodeBlock(root, `block ${key} of ${what}`, bytes)));
       else if (cid.code !== RAW) throw new TransferFailed(root, `block ${key} has codec 0x${cid.code.toString(16)}, which the archive check does not walk`);

@@ -18,7 +18,7 @@ A page is the current state of one county, nothing else. History lives in git.
 |---|---|
 | `county`, `state`, `fips` | the county, keyed the same way everywhere (`lee`, `FL`, `12071`) |
 | `groups` | one entry per data group (`county`, `property_improvement`, `hoa`, ...) the county has an archive for; empty means nothing is published |
-| `groups.<key>.cid` | CID of the `CountyIndex` block that roots the archive; this is the archive's identity |
+| `groups.<key>.cid` | CID of the archive root (`DataGroupIndex` v2 or legacy `CountyIndex` v1) |
 | `groups.<key>.schema` | CID of the data-group schema from the lexicon manifest that the archive's properties carry |
 | `groups.<key>.tables` | CID of the `CountyTables` block that roots the archive's Parquet part set |
 | `groups.<key>.car` | optional: CID of the same archive as one CARv1 file (rooted at `cid`), added to IPFS as a file. `validate` and `publish` download it in one request instead of exporting the DAG block by block; every block is still hashed and the DAG checked complete. Not copied into `index.json` |
@@ -188,9 +188,9 @@ atlas/
 
 1. Oracle finishes a county for one data group: `validate`, `hash --output-car`,
    `validate <county>.car`, `export-tables`, `upload` of the CAR and of the tables directory.
-   The uploads report the `CountyIndex` root and the `CountyTables` root. An archive holds a
-   data group of a property as one packed block or, from `hash --linked` and from CLIs before
-   packing, as one block per file; the gate reads both.
+   The uploads report the archive root and the `CountyTables` root. A `DataGroupIndex` v2
+   declares one schema CID and a record count. Each shard lists independent packed records
+   under `groups`. No Seed is required. The gate also reads legacy `CountyIndex` archives.
 2. A generator writes the county's page and opens a pull request that touches exactly one
    file under `counties/`. One file per county is what lets many counties publish in parallel
    without conflicts.
@@ -198,9 +198,9 @@ atlas/
    withdraws a root that two merged pull requests both claim, since each can pass alone). Then a pull request
    is validated by downloading the whole archive by root and running the CLI on it; nothing is
    resolved by path: `elephant-cli validate` checks every block, link, data-group root, and
-   lexicon schema; the local CAR must show a `CountyIndex` whose first property carries the
-   claimed schema; the schema block, the `CountyTables` block (pointing back at the archive),
-   and every Parquet part are fetched by their own CIDs. Merging copies it to the org account.
+   lexicon schema; the archive must carry the page’s schema across all shards. The gate checks
+   the schema block, the `CountyTables` block (pointing back at the archive),
+   and every Parquet part by CID. Merging copies it to the org account.
 4. A code owner approves. Merging is publication.
 5. The publish workflow transfers the roots, regenerates `index.json`, and points the IPNS
    name at it (see Publication).

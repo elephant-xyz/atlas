@@ -43,8 +43,8 @@ async function world(edit = () => {}) {
   };
   w.extraBlocks ??= [];
   w.entry ??= { property_cid: w.property.cid, data_groups: w.dataGroups };
-  w.shard = await block({ properties: [w.entry] });
-  w.index = await block({ label: w.indexLabel, properties: 1, shards: [w.shard.cid], version: 1 });
+  w.shard = await block(w.v2 ? { groups: [w.groupRoot.cid] } : { properties: [w.entry] });
+  w.index = await block(w.v2 ? { label: 'DataGroupIndex', version: 2, schema: w.schema.cid.toString(), count: 1, shards: [w.shard.cid], ...w.v2 } : { label: w.indexLabel, properties: 1, shards: [w.shard.cid], version: 1 });
   w.tables = await block({ label: 'CountyTables', county_root: w.tablesCountyRoot ?? w.index.cid, codec: 'zstd', tables: { address: { rows: 1, parts: [{ cid: w.partA.cid, bytes: 9, rows: 1 }] }, deed: { rows: 1, parts: [{ cid: w.partB.cid, bytes: 9, rows: 1 }] } } });
   const carBytes = await car(w.index.cid, [w.index, w.shard, w.property, w.groupRoot, ...w.extraBlocks]);
   w.routes = {
@@ -115,7 +115,7 @@ test('a CLI failure stops the gate before the shape checks', async () => {
 
 test('a root that is not a CountyIndex fails from the local CAR', async () => {
   const w = await world((w) => { w.indexLabel = 'County'; });
-  await assert.rejects(verifyGroup(w.group, w.deps), { message: `archive ${w.index.cid}: label is "County", expected CountyIndex` });
+  await assert.rejects(verifyGroup(w.group, w.deps), { message: `archive ${w.index.cid}: label is "County", expected CountyIndex or DataGroupIndex` });
 });
 
 test('a schema the property does not carry fails from the local CAR', async () => {
@@ -367,7 +367,7 @@ test('Seed is rejected as a top-level registry group key and unknown group keys 
   const w = await world();
   await assert.rejects(
     verifyGroup({ ...w.group, key: 'seed', schema: w.seedSchema.cid.toString() }, w.deps),
-    /Seed rides inside every archive and cannot be registered as a top-level group/,
+    /Seed cannot be registered as a top-level group/,
   );
   await assert.rejects(
     verifyGroup({ ...w.group, key: 'unknown_group' }, w.deps),
@@ -502,7 +502,7 @@ test('a Seedless Mortgage entry keyed by group_cid passes: one Mortgage group eq
   const withSeed = await seedless((w) => {
     w.entry.data_groups[w.seedSchema.cid.toString()] = w.property.cid;
   });
-  await assert.rejects(verifyGroup({ ...withSeed.group, key: 'mortgage' }, withSeed.deps), /exactly one data group \(Mortgage, no Seed\)/);
+  await assert.rejects(verifyGroup({ ...withSeed.group, key: 'mortgage' }, withSeed.deps), /exactly one data group/);
   const mismatch = await seedless(async (w) => {
     const other = await block({ label: 'Mortgage', relationships: {}, other: true });
     w.extraBlocks = [other];
@@ -511,12 +511,31 @@ test('a Seedless Mortgage entry keyed by group_cid passes: one Mortgage group eq
   await assert.rejects(verifyGroup({ ...mismatch.group, key: 'mortgage' }, mismatch.deps), /does not match group_cid/);
 });
 
-test('a group_cid entry for a non-Mortgage group fails: only Mortgage may be Seedless', async () => {
+test('a standalone County entry needs no Seed', async () => {
   const w = await world((w) => {
     w.entry = { group_cid: w.groupRoot.cid, data_groups: { [w.schema.cid.toString()]: w.groupRoot.cid } };
   });
-  await assert.rejects(verifyGroup(w.group, w.deps), /without property_cid is allowed only for the Mortgage group, not "county"/);
-  await assert.rejects(verifyGroup(w.group, { ...w.deps, requireLatest: false }), /allowed only for the Mortgage group/);
+  await verifyGroup(w.group, w.deps);
+  await verifyGroup(w.group, { ...w.deps, requireLatest: false });
+});
+
+test('DataGroupIndex binds every record to one schema and verifies the count without Seed', async () => {
+  const make = (overrides, label = 'County') => world(async (w) => {
+    w.v2 = overrides;
+    w.manifest = { County: { ipfsCid: w.schema.cid.toString(), type: 'dataGroup' } };
+    w.groupRoot = await block({ label, relationships: {}, entities: {} });
+  });
+  const good = await make({});
+  await verifyGroup(good.group, good.deps);
+  for (const [overrides, label, error] of [
+    [{ schema: good.seedSchema.cid.toString() }, 'County', /schema/],
+    [{ count: 2 }, 'County', /count/],
+    [{ version: 1 }, 'County', /version/],
+    [{}, 'Mortgage', /embedded root label/],
+  ]) {
+    const bad = await make(overrides, label);
+    await assert.rejects(verifyGroup(bad.group, bad.deps), error);
+  }
 });
 
 test('manifest matching normalizes trailing underscores and spaces (e.g. HOA_ <-> hoa)', async () => {
@@ -567,7 +586,7 @@ test('car/tables-only backfills on published archives and --all skip latest-sche
   await verifyGroup(w.group, { ...w.deps, manifest: undefined, requireLatest: false });
 });
 
-test('fetchSchemaManifest retries transient 502/429 and dropped-body errors, rejects invalid CIDs/missing Seed/collisions', async () => {
+test('fetchSchemaManifest retries transient 502/429 and dropped-body errors, rejects invalid CIDs/collisions', async () => {
   const validCid1 = (await block(new TextEncoder().encode('1'), raw)).cid.toString();
   const validCid2 = (await block(new TextEncoder().encode('2'), raw)).cid.toString();
   const seedCid = (await block(new TextEncoder().encode('seed'), raw)).cid.toString();
@@ -613,7 +632,7 @@ test('fetchSchemaManifest retries transient 502/429 and dropped-body errors, rej
   );
   assert.equal(badCalls, 1);
 
-  // Invalid JSON, empty {}, invalid CID, no dataGroup entries, missing Seed, and normalized-key collisions fail
+  // Invalid JSON, empty {}, invalid CID, no dataGroup entries, and normalized-key collisions fail
   await assert.rejects(
     fetchSchemaManifest('https://lexicon.test/api/manifest', {
       fetchFn: async () => new Response('not-json', { status: 200 }),
@@ -638,11 +657,10 @@ test('fetchSchemaManifest retries transient 502/429 and dropped-body errors, rej
     }),
     /contains no dataGroup entries/,
   );
-  await assert.rejects(
+  await assert.doesNotReject(
     fetchSchemaManifest('https://lexicon.test/api/manifest', {
       fetchFn: async () => new Response(JSON.stringify({ County: { ipfsCid: validCid1, type: 'dataGroup' } }), { status: 200 }),
     }),
-    /missing required Seed dataGroup entry/,
   );
   await assert.rejects(
     fetchSchemaManifest('https://lexicon.test/api/manifest', {
