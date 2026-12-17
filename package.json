@@ -17,6 +17,7 @@
     "@ipld/car": "^5.4.7",
     "@ipld/dag-cbor": "^10.0.2",
     "@ipld/dag-json": "^11.0.1",
+    "@ipld/dag-pb": "^4.2.0",
     "ajv": "^8.20.0",
     "multiformats": "^14.0.5"
   }

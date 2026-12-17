@@ -42,6 +42,7 @@ import { CarBlockIterator, CarWriter } from '@ipld/car';
 import { decode } from '@ipld/dag-json';
 import { CID } from 'multiformats/cid';
 import { sha256 } from 'multiformats/hashes/sha2';
+import { tableParts } from './tables.mjs';
 import { openCar } from './car-file.mjs';
 import { DOWNLOAD_ATTEMPTS, dropBackoffMs, gatewayClient, gatewayList, withGatewayToken } from './gateways.mjs';
 import { baseRef, changedGroups, git, indexAt, pagesAt, readPages, refExists, sleep } from './lib.mjs';
@@ -610,25 +611,23 @@ export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) 
   // 4. The tables root and every part, by CID.
   const tablesBlock = await fetchBlock(gw, tables);
   const tablesNode = asNode(tablesBlock.url, tablesBlock.bytes);
-  require_(tablesNode.label === 'CountyTables', tablesBlock.url, `label is ${JSON.stringify(tablesNode.label)}, expected CountyTables`);
-  require_(tablesNode.county_root?.toString() === cid, tablesBlock.url, `county_root is ${tablesNode.county_root}, expected ${cid}`);
-  const names = Object.keys(tablesNode.tables ?? {}).sort();
-  require_(names.length > 0, tablesBlock.url, 'missing non-empty `tables`');
-  d.log(`fetched ${tablesBlock.url} (${tablesBlock.bytes.length} bytes): CountyTables for ${cid}, ${names.length} table(s)`);
+  let parts;
+  try {
+    parts = tableParts(tablesNode, tables, cid);
+  } catch (e) {
+    throw new Error(`${tablesBlock.url}: ${e.message}`);
+  }
+  d.log(`fetched ${tablesBlock.url} (${tablesBlock.bytes.length} bytes): CountyTables for ${cid}, ${Object.keys(tablesNode.tables).length} table(s)`);
   const missing = [];
   let checked = 0;
-  for (const name of names) {
-    for (const [i, part] of (tablesNode.tables[name].parts ?? []).entries()) {
-      const partCid = part.cid?.toString();
-      try {
-        // Trustless form: public gateways answer a plain /ipfs/<cid> with 429 (Retry-After 900)
-        // but serve ?format=raw. The part's root block, hashed; a raw-leaf part is the whole file.
-        await fetchBlock(gw, partCid);
-        checked++;
-      } catch (e) {
-        missing.push(`${name}/parts/${i} ${partCid}`);
-        d.log(`part ${name}/parts/${i} ${partCid}: ${e.message}`);
-      }
+  for (const { path, cid: partCid } of parts) {
+    try {
+      // Public gateways may refuse a plain file request but serve its hashed root block.
+      await fetchBlock(gw, partCid);
+      checked++;
+    } catch (e) {
+      missing.push(`${path} ${partCid}`);
+      d.log(`part ${path} ${partCid}: ${e.message}`);
     }
   }
   d.log(`checked ${checked} part(s) by CID${missing.length ? `, ${missing.length} unavailable` : ''}`);

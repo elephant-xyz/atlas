@@ -81,6 +81,27 @@ test('a consistent archive passes: CAR by root, CLI, local shape, schema and tab
   assert.ok(!w.fetched.some((u) => u.endsWith(`/ipfs/${w.partA.cid}`)), 'parts are never fetched in the plain form, which public gateways refuse');
 });
 
+test('raw tables require CID links even when the text of a part CID resolves', async () => {
+  const w = await world();
+  const node = JSON.parse(Buffer.from(w.tables.bytes));
+  node.tables.address.parts[0].cid = String(w.partA.cid);
+  const manifest = await block(Buffer.from(JSON.stringify(node)), raw);
+  w.routes[`${manifest.cid}?format=raw`] = () => new Response(manifest.bytes);
+  await assert.rejects(verifyGroup({ ...w.group, tables: String(manifest.cid) }, w.deps), /address\/parts\/0.*CID link/);
+});
+
+test('verification reads raw tables and checks each distinct part directly once', async () => {
+  const w = await world();
+  const node = JSON.parse(Buffer.from(w.tables.bytes));
+  node.tables.other = node.tables.address;
+  const manifest = await block(Buffer.from(JSON.stringify(node)), raw);
+  w.routes[`${manifest.cid}?format=raw`] = () => new Response(manifest.bytes);
+  await verifyGroup({ ...w.group, tables: String(manifest.cid) }, w.deps);
+  assert.deepEqual(w.fetched.filter((url) => url.includes(String(w.partA.cid)) || url.includes(String(w.partB.cid))), [
+    `${G}/ipfs/${w.partA.cid}?format=raw`, `${G}/ipfs/${w.partB.cid}?format=raw`,
+  ]);
+});
+
 test('an unserved root fails at the download with "not available from any gateway"', async () => {
   const w = await world();
   const fetch = async () => new Response('', { status: 504 });

@@ -63,11 +63,17 @@ root the registry cannot serve:
    into one CAR file per root (a group's `car` file is used as it is), checked to hold the
    root's whole DAG with every block hashing to its CID, and uploaded to the `elephant-atlas`
    Filebase bucket through Filebase's S3 endpoint (`s3.filebase.com`, multipart) with the object
-   metadata `import=car`, under `import/<ST>-<county>-<group>[-tables]-<root>.car`. Filebase
-   imports the CAR and pins its root; the pin is verified with `pin/ls`. A tables CAR carries
-   the tables block, its Parquet parts and the archive's blocks: Filebase pins a root only from a
-   CAR that holds every block reachable from it, and the tables block links to the archive
-   (`county_root`). The repository variable
+   metadata `import=car`, under `import/<ST>-<county>-<group>[-tables|-part]-<root>.car`. Filebase
+   imports the CAR and pins its root. Atlas verifies each pin with `pin/ls`.
+
+   For a raw `CountyTables` CID, read `/ipfs/<tables>?format=raw` to get the complete JSON.
+   Its `county_root` and part CIDs still use `{"/":"<CID>"}` link objects. IPFS treats a raw
+   block as opaque, so Atlas fetches each distinct Parquet file by its own CID and pins it
+   independently. The manifest CAR contains only the original JSON block. The archive is
+   transferred separately. Legacy DAG-JSON tables still use a CAR containing the tables block,
+   its parts and the linked archive.
+
+   The repository variable
    `ATLAS_PIN_VIA=rpc` goes back to the earlier path, `dag/import` bounded piece by piece (the
    root block, one shard or Parquet part at a time, then the root block with `pin-roots=true`),
    which on 2026-11-13 left roots with no pin at all. Pinning by CID (`pin/add`) is not used: Filebase does
@@ -91,8 +97,9 @@ root the registry cannot serve:
    What stays on `main` unpublished is tried again by the next run; `publish-retry` starts one
    within three hours when no merge does, and a publication still waiting after 12 hours gets a
    `Publication pending` issue.
-3. `index.json` is regenerated from every group whose roots Filebase lists as pinned (asked
-   at that moment, not taken from the transfer's own report) and committed, added to the bucket, and the IPNS name
+3. Before adding a group to `index.json`, Atlas checks Filebase for both root pins and, for
+   raw tables, every part pin, even if the transfer job failed or never ran.
+   The index is committed, added to the bucket, and the IPNS name
    `elephant-atlas` (`k51qzi5uqu5dhzmj1jtn06idud425ozwdjjjn4eu7q01g2t814h7rw4du0nd04`) is
    pointed at its CID. The job ends only when the name resolves to that CID and
    <https://ipfs.filebase.io/ipns/k51qzi5uqu5dhzmj1jtn06idud425ozwdjjjn4eu7q01g2t814h7rw4du0nd04>

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Regenerate index.json from every group on HEAD that is publishable: already listed, or with
-// both roots pinned in the bucket (asked of Filebase here, not taken from what the transfer step
+// both roots and any independent part pins confirmed by Filebase here (not taken from what the transfer step
 // reported, so a transfer that failed, crashed, or never ran cannot put a root in the index),
 // and not colliding with another group on a root. A group on main that is left out keeps its
 // previously published entry (or stays out when it never had one) and does not hold back the
@@ -22,6 +22,8 @@ import { pinStatus, poll, rpc } from './filebase.mjs';
 import { claimOrder, git, gitPublishedAt, groupsOf, holdBack, holdConflicts, holdOf, indexAt, isOwed, latestPublished, pool, publishedGroup, readPages } from './lib.mjs';
 import { openIssues, pendingIssues } from './withdraw.mjs';
 import { redactGateways } from './gateways.mjs';
+import { isRawTables } from './tables.mjs';
+import { rawTables } from './transfer-roots.mjs';
 
 const GATEWAY = (process.env.ATLAS_GATEWAY || 'https://ipfs.filebase.io').replace(/\/$/, '');
 const KEY = process.env.ATLAS_IPNS_KEY ?? 'elephant-atlas';
@@ -30,22 +32,29 @@ const IPNS_DEADLINE_MS = Number(process.env.ATLAS_IPNS_DEADLINE_MS ?? 600_000);
 
 /**
  * What the index may be written from: `pages` with every owed group put back to its published
- * version unless `pinned(cid)` resolves to { pinned: true } for both its roots, and likewise
+ * version unless `pinned(cid)` confirms both roots and every part of a raw table list, and likewise
  * every group that collides with another on a root (see holdConflicts; `claimed` orders them).
  * `left` lists the groups left out, each with the `reason`: they are on main and not published,
  * which the caller must not pass over in silence, least of all when Filebase only failed to
  * answer for a root that is in fact pinned. Four groups are asked about at a time.
  */
-export async function publishable(pages, index, { pinned, claimed }) {
+export async function publishable(pages, index, { pinned, claimed, ...deps }) {
   const published = publishedGroup(index);
   const owed = pages.flatMap((entry) => groupsOf(entry.page).filter(([key, g]) => isOwed(published(entry.path, key), g)).map(([key, g]) => ({ entry, key, g })));
   const held = new Array(owed.length);
   await pool(owed.map(({ entry, key, g }, i) => async () => {
-    for (const cid of new Set([g.cid, g.tables])) {
+    const check = async (cid) => {
       const status = await pinned(cid);
-      if (status.pinned) continue;
-      held[i] = holdOf(entry, key, 'deferred', cid, `Filebase does not list ${cid} as pinned (${status.why})`);
-      return;
+      if (!status.pinned) held[i] = holdOf(entry, key, 'deferred', cid, `Filebase does not list ${cid} as pinned (${status.why})`);
+      return status.pinned;
+    };
+    for (const cid of new Set([g.cid, g.tables])) if (!(await check(cid))) return;
+    try {
+      if (!isRawTables(g.tables)) return;
+      const { parts } = await rawTables(g.tables, g.cid, deps);
+      for (const cid of parts) if (!(await check(cid))) return;
+    } catch (e) {
+      held[i] = holdOf(entry, key, 'deferred', g.tables, e.message);
     }
   }), 4);
   const left = holdConflicts(pages, index, held.filter(Boolean), { claimed });

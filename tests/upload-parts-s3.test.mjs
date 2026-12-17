@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import * as dagJson from '@ipld/dag-json';
+import * as raw from 'multiformats/codecs/raw';
 import { CID } from 'multiformats/cid';
 import { gatewayClient } from '../scripts/gateways.mjs';
 import { CHUNK_BYTES, LINKS_PER_NODE, unixfsCid, unixfsHasher } from '../scripts/unixfs.mjs';
@@ -139,6 +140,22 @@ test('the Denton incident: every part of its two table lists is read, and only t
   assert.deepEqual([...new Set(gw.urls.filter((u) => !u.includes('?')).map((u) => u.split('/ipfs/')[1]))].sort(), missing.map((p) => p.cid).sort());
   assert.deepEqual(readdirSync(tmp), [], 'temporary files removed');
   rmSync(tmp, { recursive: true, force: true });
+});
+
+test('Persist caches a UnixFS part shared by raw and DAG-JSON tables once', async (t) => {
+  const file = bytesOf(CHUNK_BYTES + 1, 3);
+  const cid = unixfsCid(file);
+  const { index, blocks } = await indexWith([{ cid, bytes: file.length }]);
+  const { groups } = index.counties[0];
+  const manifest = await block(blocks[groups.county.tables], raw);
+  groups.other = { ...groups.county, tables: String(manifest.cid) };
+  const gw = gateway({ blocks: { ...blocks, [manifest.cid]: manifest.bytes }, files: { [cid]: file } });
+  const s3 = bucket();
+  const { d, tmp } = deps(gw, s3);
+  t.after(() => rmSync(tmp, { recursive: true, force: true }));
+  assert.deepEqual(await syncParts(index, d), { parts: 1, present: 0, uploaded: 1, failed: [] });
+  assert.ok(gw.urls.includes(`${PRIVATE}/ipfs/${manifest.cid}?format=raw`));
+  assert.equal(s3.puts[0].key, partKey(PREFIX, cid));
 });
 
 test('missing parts are streamed, held to their CID and size, uploaded once, and a re-run sends nothing', async () => {

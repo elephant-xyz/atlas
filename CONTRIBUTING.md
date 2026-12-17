@@ -133,8 +133,9 @@ updating branches. Everything else in the ruleset stays as it is.
    merge whose own run was cancelled as superseded is still published by the next one. A county
    is published when `index.json` lists it.
 5. A red run still publishes every county it could: the index lists a group once Filebase has
-   both its roots pinned, whatever else went wrong in the run, and the run is red whenever a
-   publication on `main` is not in the index. For the ones it could not publish:
+   both roots pinned and, for raw `CountyTables`, a recursive pin for every distinct part.
+   The run is red whenever a publication on `main` is missing from the index.
+   For the ones it could not publish:
    - A root no gateway could serve, or a root another group already holds: the bot took that
      group off `main` and opened a `Publication reverted` issue (see below). Nothing to do but
      wait for the author's new pull request. If the run says an issue was not opened, open it
@@ -178,11 +179,15 @@ that root is not uploaded again, and a pin Filebase was still working on when th
 picked up by watching `pin/ls`. So merging many very large counties at once only spreads them
 over several runs.
 
+For raw `CountyTables`, both transfer methods check each part by CID on every attempt,
+even when the manifest is already pinned. The tables CAR contains just the manifest.
+`ATLAS_TABLES_CAR` and `ATLAS_TABLES_PIN_MINUTES` apply only to legacy DAG-JSON tables.
+
 How a root is pinned (repository variables, all optional):
 
 | Variable | Default | |
 | --- | --- | --- |
-| `ATLAS_PIN_VIA` | `s3` | `s3`: one CAR per root, uploaded with `import=car` to `import/<ST>-<county>-<group>[-tables]-<root>.car`, then `pin/ls`. `rpc`: the earlier `dag/import` path (piece by piece, then a pinned import of the root block); its shard progress is what the Actions cache keeps |
+| `ATLAS_PIN_VIA` | `s3` | `s3` uploads one CAR per root with `import=car` to `import/<ST>-<county>-<group>[-tables\|-part]-<root>.car`, then checks `pin/ls`. `rpc` uses `dag/import`. The Actions cache keeps its shard progress. |
 | `ATLAS_TABLES_PIN_MINUTES` | `30` | with `ATLAS_TABLES_CAR=parts`: how long a tables CAR of the tables block and its parts may wait for its pin before it is sent again with the archive's blocks |
 | `ATLAS_TABLES_CAR` | `full` | `full` sends the tables CAR with the archive's blocks, which Filebase needs to pin the root (a CAR import pins only a root whose whole DAG is in the file); `parts` first sends the tables block and its parts alone |
 | `FILEBASE_S3_ENDPOINT` | `https://s3.filebase.com` | the S3 endpoint; the keys are the `ELEPHANT_FILEBASE_*` secrets the RPC uses |

@@ -7,13 +7,14 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { CarReader } from '@ipld/car';
 import * as dagJson from '@ipld/dag-json';
+import * as dagPb from '@ipld/dag-pb';
 import * as raw from 'multiformats/codecs/raw';
 import { pinStatus, pinnedBuckets, poll, token } from '../scripts/filebase.mjs';
 import { buildEntries, claimOrder, holdBack, holdConflicts, latestPublished, pool, publishedGroup } from '../scripts/lib.mjs';
 import { leftOutSummary, pinLookup, publishable, pushToMain, requireMainIndex } from '../scripts/publish-index.mjs';
 import { openIssues, pendingIssues, revertedIssue, withdraw } from '../scripts/withdraw.mjs';
 import { DEFAULT_GATEWAYS, fetchFromAny, gatewayList, redactGateways } from '../scripts/gateways.mjs';
-import { KeySet, TransferFailed, carKey, inChild, outage, planGroups, planTransfers, runTransfers, settleHolds, transferArchive, transferArchiveFromCar, transferArchiveViaS3, transferTables, transferTablesViaS3 } from '../scripts/transfer-roots.mjs';
+import { KeySet, TransferFailed, carKey, inChild, outage, planGroups, planTransfers, runTransfers, settleHolds, transferArchive, transferArchiveFromCar, transferArchiveViaS3, transferOne, transferTables, transferTablesViaS3 } from '../scripts/transfer-roots.mjs';
 import { s3Client } from '../scripts/s3.mjs';
 import { validateCar } from '../scripts/verify-roots.mjs';
 import { CID_A, CID_B, CID_C, CID_D, block, car, fakeS3, group, page, registry } from './helpers.mjs';
@@ -31,7 +32,7 @@ const holds = ({ held }) => held.map((h) => `${h.kind} ${h.county} ${h.key}`);
 test('a new page transfers its archive and tables roots, archive first', () => {
   assert.deepEqual(planTransfers([at(LEE, page())], null).targets, [
     { county: 'FL/lee', key: 'county.cid', kind: 'archive', cid: CID_A, path: LEE, group: 'county', owed: true, inScope: true },
-    { county: 'FL/lee', key: 'county.tables', kind: 'tables', cid: CID_B, path: LEE, group: 'county', owed: true, inScope: true },
+    { county: 'FL/lee', key: 'county.tables', kind: 'tables', cid: CID_B, countyRoot: CID_A, path: LEE, group: 'county', owed: true, inScope: true },
   ]);
 });
 
@@ -331,6 +332,184 @@ test('outage judges the service on the last published roots: a gateway serves th
   const lostPin = async (path) => (path.includes(cid) ? [{}] : pinnedAll(path));
   assert.equal(await outage([cid, cid2], { ...deps, rpc: lostPin }), undefined);
   assert.equal(await outage([cid, cid2], { ...deps, fetch: async (url) => (url.includes(cid2) ? good(url) : new Response('', { status: 404 })) }), undefined);
+});
+
+async function rawFixture(f, bytes = f.tables.bytes) {
+  const manifest = await block(bytes, raw);
+  const tables = String(manifest.cid);
+  const cid = String(f.index.cid);
+  const pages = [at(LEE, page({ groups: { county: group({ cid, tables }) } }))];
+  const url = `${f.G}/ipfs/${tables}?format=raw`;
+  const fetch = async (path, init) => path === url ? new Response(bytes) : f.deps.fetch(path, init);
+  const deps = { ...f.deps, fetch, deadlineMs: 0 };
+  return { cid, tables, pages, deps };
+}
+
+test('a pinned raw tables block cannot publish a group until every distinct part is pinned too', async () => {
+  const f = await fixture();
+  const { cid, tables, pages, deps } = await rawFixture(f);
+  const pins = new Set([cid, tables]);
+  const check = () => publishable(pages, indexOf(page()), {
+    ...deps,
+    pinned: async (root) => ({ pinned: pins.has(root), why: 'not listed' }),
+  });
+  const held = await check();
+  assert.equal(held.pages[0].page.groups.county.tables, CID_B, 'keep the published version');
+  assert.equal(held.left[0].root, String(f.part.cid));
+  pins.add(String(f.part.cid));
+  assert.deepEqual((await check()).left, []);
+});
+
+test('the index holds a raw tables block for another county even if every CID is pinned', async () => {
+  const f = await fixture();
+  const { pages, deps } = await rawFixture(f);
+  pages[0].page.groups.county.cid = CID_A;
+  const result = await publishable(pages, null, { ...deps, pinned: async () => ({ pinned: true }) });
+  assert.match(result.left[0]?.reason ?? '', /county_root/);
+});
+
+test('default S3 transfer repairs a missing part of already pinned raw tables by CID', async (t) => {
+  const f = await s3Fixture();
+  t.after(f.s3.close);
+  const { tables, pages, deps } = await rawFixture(f);
+  f.s3.pinned.add(tables);
+  await transferOne(planTransfers(pages, null).targets[1], deps);
+  assert.ok(f.s3.pinned.has(String(f.part.cid)));
+  assert.equal(f.s3.objects.size, 1);
+  assert.deepEqual(f.fetched, [`${f.G}/ipfs/${f.part.cid}?format=car`]);
+  assert.deepEqual(readdirSync(f.tmp), []);
+});
+
+test('S3 pins each distinct part then the exact raw tables bytes alone, without fetching the archive', async (t) => {
+  const f = await s3Fixture();
+  t.after(f.s3.close);
+  const node = dagJson.decode(f.tables.bytes);
+  node.tables.other = node.tables.address;
+  const bytes = Buffer.from(JSON.stringify(node) + '\n');
+  const { tables, pages, deps } = await rawFixture(f, bytes);
+  pages[0].page.groups.county.car = CID_C;
+  await transferOne(planTransfers(pages, null).targets[1], deps);
+  assert.deepEqual([...f.s3.pinned], [String(f.part.cid), tables]);
+  const last = [...f.s3.objects.values()].at(-1);
+  assert.deepEqual(await carOf(last.body), { roots: [tables], blocks: [tables] });
+  const reader = await CarReader.fromBytes(last.body);
+  assert.deepEqual(Buffer.from((await reader.get((await reader.getRoots())[0])).bytes), bytes);
+  assert.deepEqual(f.fetched, [`${f.G}/ipfs/${f.part.cid}?format=car`]);
+  assert.deepEqual(readdirSync(f.tmp), []);
+});
+
+test('RPC pins the part and raw tables as separate roots and checks their pins', async () => {
+  const f = await fixture();
+  const { tables, pages, deps } = await rawFixture(f);
+  await transferOne(planTransfers(pages, null).targets[1], { ...deps, via: 'rpc' });
+  assert.deepEqual([...f.pinned], [String(f.part.cid), tables]);
+  assert.deepEqual(f.fetched, [`${f.G}/ipfs/${f.part.cid}?format=car`]);
+});
+
+async function chunkedPart(f) {
+  const first = await block(Buffer.alloc(262144), raw);
+  const last = f.part;
+  const root = await block({
+    Links: [first, last].map(({ cid, bytes }) => ({ Hash: cid, Name: '', Tsize: bytes.length })),
+    // UnixFS File, size 262151, chunk sizes 262144 and 7.
+    Data: Uint8Array.of(8, 2, 24, 135, 128, 16, 32, 128, 128, 16, 32, 7),
+  }, dagPb);
+  const node = dagJson.decode(f.tables.bytes);
+  node.tables.address.parts = [{ cid: root.cid, bytes: 262151, rows: 1 }];
+  const manifest = await rawFixture(f, dagJson.encode(node));
+  const url = `${f.G}/ipfs/${root.cid}?format=car`;
+  const blocks = [root, first, last];
+  const fetch = manifest.deps.fetch;
+  manifest.deps.fetch = async (path, init) => path === url ? new Response(await car(root.cid, blocks)) : fetch(path, init);
+  return { ...manifest, blocks, part: String(root.cid) };
+}
+
+test('RPC retains a multi-block UnixFS Parquet part of raw tables under the file CID', async () => {
+  const f = await fixture();
+  const { tables, pages, deps, part } = await chunkedPart(f);
+  await transferOne(planTransfers(pages, null).targets[1], { ...deps, via: 'rpc' });
+  assert.deepEqual([...f.pinned], [part, tables]);
+});
+
+test('raw tables cannot import an incomplete part even when its UnixFS root hashes correctly', async (t) => {
+  const f = await s3Fixture();
+  t.after(f.s3.close);
+  const { pages, deps, blocks } = await chunkedPart(f);
+  const missing = blocks.pop();
+  await assert.rejects(transferOne(planTransfers(pages, null).targets[1], { ...deps, s3PartBytes: 1 << 20 }), (e) =>
+    e instanceof TransferFailed && e.message.includes(String(missing.cid)));
+  assert.equal(f.s3.objects.size, 0);
+  assert.deepEqual(readdirSync(f.tmp), []);
+});
+
+test('retry of raw tables skips only confirmed part pins after a failed S3 import', async (t) => {
+  const second = await block(Buffer.from('second'), raw);
+  let fail = true;
+  const f = await s3Fixture({ pins: (root) => fail && root === String(second.cid) ? 'failed' : 'pinned' });
+  t.after(f.s3.close);
+  const node = dagJson.decode(f.tables.bytes);
+  node.tables.address.parts.push({ cid: second.cid, bytes: 6, rows: 1 });
+  const { tables, pages, deps } = await rawFixture(f, dagJson.encode(node));
+  const [archive, target] = planTransfers(pages, null).targets;
+  f.s3.pinned.add(archive.cid);
+  const secondUrl = `${f.G}/ipfs/${second.cid}?format=car`;
+  const fetch = deps.fetch;
+  deps.fetch = async (url, init) => url === secondUrl ? new Response(await car(second.cid, [second])) : fetch(url, init);
+  await assert.rejects(transferOne(target, deps), /Pinning-Status: failed/);
+  assert.deepEqual([...f.s3.pinned], [archive.cid, String(f.part.cid)]);
+  fail = false;
+  await transferOne(target, deps);
+  assert.deepEqual([...f.s3.pinned], [archive.cid, String(f.part.cid), String(second.cid), tables]);
+  assert.deepEqual(f.fetched, [`${f.G}/ipfs/${f.part.cid}?format=car`], 'the first part was downloaded only once');
+});
+
+test('a corrupt part of pinned raw tables fails RPC transfer even with cached progress', async () => {
+  const f = await fixture();
+  const { tables, pages, deps, blocks } = await chunkedPart(f);
+  f.pinned.add(tables);
+  writeFileSync(join(f.tmp, `${tables}.json`), JSON.stringify([String(blocks[0].cid)]));
+  blocks[1].bytes[0] ^= 1;
+  await assert.rejects(transferOne(planTransfers(pages, null).targets[1], { ...deps, via: 'rpc', progressDir: f.tmp }), (e) =>
+    e instanceof TransferFailed && e.message.includes(String(blocks[1].cid)) && e.message.includes('does not hash'));
+  assert.deepEqual(f.calls, []);
+});
+
+test('malformed raw tables stay out of the index without blocking other groups', async () => {
+  const f = await fixture();
+  const node = dagJson.decode(f.tables.bytes);
+  node.tables.address.parts[0].cid = String(f.part.cid);
+  const { pages, deps } = await rawFixture(f, dagJson.encode(node));
+  const result = await publishable([...pages, at(FULTON, fulton())], null, { ...deps, pinned: async () => ({ pinned: true }) });
+  assert.deepEqual(buildEntries(result.pages, () => undefined).map((entry) => entry.county), ['fulton']);
+  assert.match(result.left[0].reason, /CID link/);
+});
+
+test('a pinned raw tables block with no part list cannot bypass retention checks', async () => {
+  const f = await fixture();
+  const node = dagJson.decode(f.tables.bytes);
+  for (const address of [{ rows: 1 }, { rows: 1, parts: [] }]) {
+    node.tables.address = address;
+    const { pages, tables, deps } = await rawFixture(f, dagJson.encode(node));
+    f.pinned.add(tables);
+    await assert.rejects(transferOne(planTransfers(pages, null).targets[1], { ...deps, via: 'rpc' }), /address.*parts/);
+  }
+});
+
+test('moving a group already in the index still schedules raw tables to repair any lost part pins', async () => {
+  const { pages, tables } = await rawFixture(await fixture());
+  const previous = indexOf(pages[0].page);
+  const moved = [at(FULTON, fulton(pages[0].page.groups))];
+  assert.deepEqual(cids(planTransfers(moved, previous)), [tables]);
+  assert.deepEqual(cids(planTransfers(pages, previous)), []);
+});
+
+test('raw tables reject an archive link masquerading as a Parquet part', async () => {
+  const f = await fixture();
+  const node = dagJson.decode(f.tables.bytes);
+  node.tables.address.parts[0].cid = f.index.cid;
+  const { pages, deps } = await rawFixture(f, dagJson.encode(node));
+  f.pinned.add(String(f.index.cid));
+  await assert.rejects(transferOne(planTransfers(pages, null).targets[1], { ...deps, via: 'rpc' }), /Parquet part/);
 });
 
 test('the index lists an owed group only when Filebase has both its roots pinned, and says which groups it left out and why', async () => {

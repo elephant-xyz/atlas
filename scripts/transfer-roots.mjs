@@ -63,7 +63,8 @@
 //                     `withdrawn=<n>` for withdraw.mjs
 // --all and --county mean the same in every mode.
 //
-// A run that ends early is cheap to repeat. A root pin/ls lists is skipped at once. With
+// A run that ends early is cheap to repeat. A root pin/ls lists is skipped. Raw CountyTables
+// still require a separate recursive pin for every distinct Parquet file they name. With
 // ATLAS_PROGRESS_DIR set, every shard (or Parquet part) Filebase confirmed is recorded in
 // <dir>/<root>.json and skipped by the next attempt (the workflow keeps the directory in the
 // Actions cache); if the pinned import then finds the DAG incomplete, the record is dropped and
@@ -86,10 +87,12 @@ import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { CarBlockIterator, CarReader, CarWriter } from '@ipld/car';
 import { decode } from '@ipld/dag-json';
+import * as dagPb from '@ipld/dag-pb';
 import { CID } from 'multiformats/cid';
 import { sha256 } from 'multiformats/hashes/sha2';
 import { createCarFile, openCar } from './car-file.mjs';
 import { pinStatus, rpc as filebaseRpc } from './filebase.mjs';
+import { isRawTables, tableParts } from './tables.mjs';
 import { S3Error, filebaseS3 } from './s3.mjs';
 import { DOWNLOAD_ATTEMPTS, dropBackoffMs, fetchFromAny, gatewayList, withGatewayToken } from './gateways.mjs';
 import { claimOrder, groupsOf, heldFor, holdConflicts, holdOf, indexAt, isOwed, latestPublished, pagesAt, pool, publishedGroup, rootsOf, sleep } from './lib.mjs';
@@ -110,7 +113,7 @@ function isArchiveIndex(index) {
 const groupRoots = (county, key, g) => [
   { county, key: `${key}.cid`, kind: 'archive', cid: g.cid, ...(g.car ? { car: g.car } : {}) },
   // archiveCar: the group's car file, for a tables CAR that must carry the archive's blocks too (see transferTablesViaS3).
-  { county, key: `${key}.tables`, kind: 'tables', cid: g.tables, ...(g.car ? { archiveCar: g.car } : {}) },
+  { county, key: `${key}.tables`, kind: 'tables', cid: g.tables, countyRoot: g.cid, ...(g.car ? { archiveCar: g.car } : {}) },
 ];
 
 const defaults = () => ({
@@ -304,7 +307,7 @@ const isDropped = (e) => /HTTP 50[0234]\b|ECONNRESET|socket hang up|EPIPE|ETIMED
  *     a slow pin is Filebase's load, not the publication's fault. The next attempt starts with
  *     pin/ls, so a pin that finishes in between costs it nothing.
  */
-async function pinRoot(root, block, d) {
+async function pinRoot(root, block, d, count = 1) {
   if ((await pinStatus(root, { call: d.rpc })).pinned) {
     d.log(`${root} is already pinned recursively; no pinned import needed`);
     return requirePinned(root, d);
@@ -320,7 +323,7 @@ async function pinRoot(root, block, d) {
   const send = () => {
     const sentAt = d.now();
     const call = { sentAt };
-    call.promise = importCar(root, block, root, 1, true, { ...d, signal: stop.signal, pinTimeoutMs: Math.max(1, until - sentAt) }).then(
+    call.promise = importCar(root, block, root, count, true, { ...d, signal: stop.signal, pinTimeoutMs: Math.max(1, until - sentAt) }).then(
       (summary) => Object.assign(call, { settled: true, ok: summary }),
       (error) => Object.assign(call, { settled: true, error }),
     );
@@ -336,7 +339,7 @@ async function pinRoot(root, block, d) {
         const { ok, error, sentAt } = inFlight;
         inFlight = undefined;
         if (ok) {
-          d.log(`imported ${root} (root block, pin-roots=true): ${ok}`);
+          d.log(`imported ${root} (pin-roots=true): ${ok}`);
           break;
         }
         // No root, a pin error, a short count: the DAG is incomplete, the publication's own fault.
@@ -565,7 +568,8 @@ export async function transferArchiveFromCar(root, car, deps = {}) {
  * is `owed` (the index does not list its cid and tables) and whether it is `inScope`, and `held`
  * the groups it will not transfer because they collide on a root (see holdConflicts in lib.mjs;
  * `claimed` gives the order the groups got their roots in). An owed group transfers the roots
- * the index lacks. `all` transfers every root. `only` (ST/name) transfers every root of that
+ * the index lacks and rechecks independent part pins for raw tables.
+ * `all` transfers every root. `only` (ST/name) transfers every root of that
  * county and leaves the others as they are, owed groups included: the run replaces theirs in
  * the queue, so it must publish them, but they are out of scope and a failed transfer never
  * withdraws them. `group` ('counties/FL/lee.json#county') keeps the targets of that one group:
@@ -582,7 +586,7 @@ export function planTransfers(pages, index, { all = false, only, claimed, group 
       const owed = isOwed(published(path, key), g);
       const roots = groupRoots(county, key, g).map((t) => ({ ...t, path, group: key, owed, inScope }));
       if (all || (only && inScope)) targets.push(...roots);
-      else if (owed) targets.push(...roots.filter((t) => !known.has(t.cid)));
+      else if (owed) targets.push(...roots.filter((t) => !known.has(t.cid) || (t.kind === 'tables' && isRawTables(t.cid))));
     }
   }
   const held = holdConflicts(pages, index, [], { claimed });
@@ -729,18 +733,67 @@ export async function runTransfers(pages, index, options, { transfer, down, log 
   return held;
 }
 
-/** Copy one target, unless it is already pinned: by an earlier run (a re-run after a later root failed), or in one of ATLAS_PINNED_BUCKETS. */
-async function transferOne(t, via = process.env.ATLAS_PIN_VIA || 's3') {
-  const pin = await pinStatus(t.cid);
+// A raw block has no IPFS links. Even when Filebase already pins the manifest, read and
+// hash it to find the independent pins the transfer and the index must both check.
+export async function rawTables(root, countyRoot, deps = {}) {
+  const bytes = await rawBlock(root, root, { ...defaults(), ...deps });
+  const node = decodeBlock(root, 'tables block', bytes);
+  try {
+    return { bytes, parts: tableParts(node, root, countyRoot).map((part) => part.cid) };
+  } catch (e) {
+    throw new TransferFailed(root, e.message);
+  }
+}
+
+async function appendPart(root, cid, writer, d) {
+  const seen = new Set();
+  const links = [];
+  // appendExports hashes each block. A CAR can end cleanly and still lack a UnixFS chunk.
+  const part = {
+    get blocks() { return writer.blocks; },
+    put(block, bytes) {
+      if (block.code === dagPb.code) for (const link of dagPb.decode(bytes).Links) links.push(link.Hash);
+      writer.put(block, bytes);
+    },
+  };
+  await appendExports(root, [{ path: cid, cid }], part, seen, d, 'Parquet part');
+  for (const link of links) if (!seen.has(cidKey(link))) throw new TransferFailed(root, `part ${cid} is missing block ${link}`);
+}
+
+async function transferRawTables(t, via, d) {
+  const { bytes, parts } = await rawTables(t.cid, t.countyRoot, d);
+  // Transfer one part at a time. Only recursive pins count as progress between attempts.
+  for (const cid of [...parts, t.cid]) {
+    if ((await pinStatus(cid, { call: d.rpc })).pinned) continue;
+    d.tmp ??= await mkdtemp(join(tmpdir(), 'atlas-transfer-'));
+    const file = join(d.tmp, `${cid}.car`);
+    try {
+      const writer = createCarFile(file, cid);
+      try {
+        if (cid === t.cid) writer.put(cid, bytes);
+        else await appendPart(t.cid, cid, writer, d);
+      } finally {
+        writer.close();
+      }
+      if (via === 'rpc') await pinRoot(cid, await openAsBlob(file), d, writer.blocks);
+      else await importCarViaS3(cid, file, carKey({ ...t, cid }, cid === t.cid ? '-tables' : '-part'), d);
+    } finally {
+      await unlink(file).catch(() => {});
+    }
+  }
+}
+
+/** Copy one target. Only a recursive DAG pin covers all the target's dependencies. */
+export async function transferOne(t, { via = process.env.ATLAS_PIN_VIA || 's3', ...deps } = {}) {
+  if (via !== 'rpc' && via !== 's3') throw new Error(`ATLAS_PIN_VIA must be s3 or rpc, not ${JSON.stringify(via)}`);
+  if (t.kind === 'tables' && isRawTables(t.cid)) return transferRawTables(t, via, { ...defaults(), ...deps });
+  const pin = await pinStatus(t.cid, { call: deps.rpc });
   if (pin.pinned) return console.log(`already pinned ${t.cid}${pin.bucket ? ` in ${pin.bucket}` : ''}; skipped`);
   if (via === 'rpc') {
-    if (t.kind === 'tables') await transferTables(t.cid);
-    else if (t.car) await transferArchiveFromCar(t.cid, t.car);
-    else await transferArchive(t.cid);
-  } else if (via === 's3') {
-    if (t.kind === 'tables') await transferTablesViaS3(t);
-    else await transferArchiveViaS3(t);
-  } else throw new Error(`ATLAS_PIN_VIA must be s3 or rpc, not ${JSON.stringify(via)}`);
+    if (t.kind === 'tables') return transferTables(t.cid, deps);
+    return t.car ? transferArchiveFromCar(t.cid, t.car, deps) : transferArchive(t.cid, deps);
+  }
+  return t.kind === 'tables' ? transferTablesViaS3(t, deps) : transferArchiveViaS3(t, deps);
 }
 
 /**
@@ -812,7 +865,7 @@ export async function transferTables(root, deps = {}) {
 //     every block hashed against its CID and written once;
 //   either way the file must hold the root's whole DAG before it is uploaded (every block linked
 //   from the root is in it and hashes to its CID), or the publication is at fault (TransferFailed);
-//   - tables: the tables block, each Parquet part's CAR export and the archive's blocks (from the
+//   - DAG-JSON tables: the tables block, each Parquet part's CAR export and the archive's blocks (from the
 //     group's car file, or shard by shard from the gateways), in one CAR rooted at the tables block,
 //     so the tables CAR is a complete DAG on its own. The tables block links to the archive
 //     (county_root), and Filebase pins a root only from a CAR that holds every block reachable from
