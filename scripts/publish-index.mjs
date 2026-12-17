@@ -51,8 +51,7 @@ export async function publishable(pages, index, { pinned, claimed, ...deps }) {
     for (const cid of new Set([g.cid, g.tables])) if (!(await check(cid))) return;
     try {
       if (!isRawTables(g.tables)) return;
-      const { parts } = await rawTables(g.tables, g.cid, deps);
-      for (const cid of parts) if (!(await check(cid))) return;
+      for (const cid of (await rawTables(g.tables, g.cid, deps)).parts) if (!(await check(cid))) return;
     } catch (e) {
       held[i] = holdOf(entry, key, 'deferred', g.tables, e.message);
     }

@@ -79,7 +79,7 @@
 // TODO: unpin roots of withdrawn groups; nothing is unpinned yet.
 import { spawn } from 'node:child_process';
 import { appendFileSync, createReadStream, createWriteStream, mkdirSync, openAsBlob, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { mkdtemp, rm, unlink } from 'node:fs/promises';
+import { mkdtemp, rm, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
@@ -745,19 +745,32 @@ export async function rawTables(root, countyRoot, deps = {}) {
   }
 }
 
-async function appendPart(root, cid, writer, d) {
-  const seen = new Set();
-  const links = [];
-  // appendExports hashes each block. A CAR can end cleanly and still lack a UnixFS chunk.
-  const part = {
-    get blocks() { return writer.blocks; },
-    put(block, bytes) {
-      if (block.code === dagPb.code) for (const link of dagPb.decode(bytes).Links) links.push(link.Hash);
-      writer.put(block, bytes);
-    },
-  };
-  await appendExports(root, [{ path: cid, cid }], part, seen, d, 'Parquet part');
-  for (const link of links) if (!seen.has(cidKey(link))) throw new TransferFailed(root, `part ${cid} is missing block ${link}`);
+// Check the complete UnixFS file before importing it. An export can end cleanly but
+// lack a chunk, so try the next gateway with a fresh CAR even in that case.
+async function writePartCar(root, cid, file, d) {
+  const gateways = [...d.gateways];
+  for (let attempt = 1; ; attempt++) {
+    const res = await gatewayGet(root, `${cid}?format=car`, 'application/vnd.ipld.car', { ...d, gateways });
+    const writer = createCarFile(file, cid);
+    try {
+      const seen = new Set();
+      const links = [CID.parse(cid)];
+      const put = (block, bytes) => {
+        if (block.code === dagPb.code) for (const link of dagPb.decode(bytes).Links) links.push(link.Hash);
+        writer.put(block, bytes);
+      };
+      await appendCar(root, `part ${cid}`, Readable.fromWeb(res.body), { put }, seen);
+      for (const link of links) if (!seen.has(cidKey(link))) throw new Error(`part ${cid} is missing block ${link}`);
+      return writer.blocks;
+    } catch (e) {
+      if (attempt >= DOWNLOAD_ATTEMPTS) throw e;
+      d.log(`part ${cid}: ${e.message}; retrying`);
+      gateways.push(gateways.shift());
+    } finally {
+      writer.close();
+    }
+    await d.sleep(dropBackoffMs(attempt));
+  }
 }
 
 async function transferRawTables(t, via, d) {
@@ -768,14 +781,10 @@ async function transferRawTables(t, via, d) {
     d.tmp ??= await mkdtemp(join(tmpdir(), 'atlas-transfer-'));
     const file = join(d.tmp, `${cid}.car`);
     try {
-      const writer = createCarFile(file, cid);
-      try {
-        if (cid === t.cid) writer.put(cid, bytes);
-        else await appendPart(t.cid, cid, writer, d);
-      } finally {
-        writer.close();
-      }
-      if (via === 'rpc') await pinRoot(cid, await openAsBlob(file), d, writer.blocks);
+      let count = 1;
+      if (cid === t.cid) await writeFile(file, (await singleBlockCar(cid, bytes)).stream());
+      else count = await writePartCar(t.cid, cid, file, d);
+      if (via === 'rpc') await pinRoot(cid, await openAsBlob(file), d, count);
       else await importCarViaS3(cid, file, carKey({ ...t, cid }, cid === t.cid ? '-tables' : '-part'), d);
     } finally {
       await unlink(file).catch(() => {});
@@ -865,6 +874,7 @@ export async function transferTables(root, deps = {}) {
 //     every block hashed against its CID and written once;
 //   either way the file must hold the root's whole DAG before it is uploaded (every block linked
 //   from the root is in it and hashes to its CID), or the publication is at fault (TransferFailed);
+//   - raw tables: a CAR per distinct Parquet CID, then the single manifest block in its own CAR;
 //   - DAG-JSON tables: the tables block, each Parquet part's CAR export and the archive's blocks (from the
 //     group's car file, or shard by shard from the gateways), in one CAR rooted at the tables block,
 //     so the tables CAR is a complete DAG on its own. The tables block links to the archive
@@ -872,7 +882,7 @@ export async function transferTables(root, deps = {}) {
 //     it: its import does not combine the upload with the archive already pinned in this bucket
 //     (Filebase support, 2026-11-13). ATLAS_TABLES_CAR=parts first sends the tables block and its
 //     parts alone, waits ATLAS_TABLES_PIN_MINUTES (default 30), then sends the complete one.
-// Objects are keyed import/<ST>-<county>-<group>[-tables[-full]]-<root>.car: deterministic, so a
+// Objects are keyed import/<ST>-<county>-<group>[-tables[-full]|-part]-<root>.car: deterministic, so a
 // re-run finds the object it uploaded, and never the key of another version of the same group
 // (overwriting that object could unpin a root the index still lists). The request that ends an
 // upload can take as long as Filebase takes to read the CAR (a 1.6 KB tables CAR took over a

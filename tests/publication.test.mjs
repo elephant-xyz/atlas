@@ -360,6 +360,14 @@ test('a pinned raw tables block cannot publish a group until every distinct part
   assert.deepEqual((await check()).left, []);
 });
 
+test('an opaque JSON codec cannot qualify for the legacy recursive tables pin shortcut', async () => {
+  const f = await fixture();
+  const json = await block(f.tables.bytes, { ...raw, code: 0x0200 });
+  const pages = [at(LEE, page({ groups: { county: group({ cid: String(f.index.cid), tables: String(json.cid) }) } }))];
+  const { left } = await publishable(pages, null, { pinned: async () => ({ pinned: true }) });
+  assert.match(left[0]?.reason ?? '', /unsupported tables codec/);
+});
+
 test('the index holds a raw tables block for another county even if every CID is pinned', async () => {
   const f = await fixture();
   const { pages, deps } = await rawFixture(f);
@@ -431,13 +439,23 @@ test('RPC retains a multi-block UnixFS Parquet part of raw tables under the file
   assert.deepEqual([...f.pinned], [part, tables]);
 });
 
-test('raw tables cannot import an incomplete part even when its UnixFS root hashes correctly', async (t) => {
+test('raw tables retry a cleanly truncated UnixFS part on the next gateway', async () => {
+  const f = await fixture();
+  const { tables, pages, deps, part, blocks } = await chunkedPart(f);
+  const fetch = async (url, init) => url === `${f.G}/ipfs/${part}?format=car`
+    ? new Response(await car(blocks[0].cid, blocks.slice(0, -1)))
+    : deps.fetch(url.replace(f.G2, f.G), init);
+  await transferOne(planTransfers(pages, null).targets[1], { ...deps, via: 'rpc', fetch, gateways: [f.G, f.G2] });
+  assert.deepEqual([...f.pinned], [part, tables]);
+});
+
+test('raw tables defer an incomplete gateway export even when its UnixFS root hashes correctly', async (t) => {
   const f = await s3Fixture();
   t.after(f.s3.close);
   const { pages, deps, blocks } = await chunkedPart(f);
   const missing = blocks.pop();
   await assert.rejects(transferOne(planTransfers(pages, null).targets[1], { ...deps, s3PartBytes: 1 << 20 }), (e) =>
-    e instanceof TransferFailed && e.message.includes(String(missing.cid)));
+    !(e instanceof TransferFailed) && e.message.includes(String(missing.cid)));
   assert.equal(f.s3.objects.size, 0);
   assert.deepEqual(readdirSync(f.tmp), []);
 });

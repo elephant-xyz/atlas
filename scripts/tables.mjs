@@ -1,8 +1,14 @@
+import * as dagJson from '@ipld/dag-json';
 import * as dagPb from '@ipld/dag-pb';
 import { CID } from 'multiformats/cid';
 import * as raw from 'multiformats/codecs/raw';
 
-export const isRawTables = (cid) => CID.parse(cid).code === raw.code;
+export function isRawTables(cid) {
+  const { code } = CID.parse(cid);
+  if (code === dagJson.code) return false;
+  if (code === raw.code) return true;
+  throw new Error(`unsupported tables codec 0x${code.toString(16)}`);
+}
 
 /** Both codecs carry the same JSON. Only a DAG-JSON pin follows its links. */
 export function tableParts(node, tables, countyRoot) {
