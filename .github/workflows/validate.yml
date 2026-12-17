@@ -19,34 +19,34 @@ jobs:
       - run: npm ci
       - run: npm run validate
 
-      # Every changed group: the whole archive downloaded by root and validated with the Elephant
-      # CLI, then schema, tables and every part by CID. Nothing is resolved by path.
-      # Pin the v2 reader by commit and source digest until its main binary is published.
-      - name: Cache the pinned validator
-        id: validator
-        uses: actions/cache@v4
-        with:
-          path: ~/elephant-cli/elephant-cli
-          key: elephant-cli-${{ runner.os }}-${{ runner.arch }}-d3589e8cdab633f23fbb731853e9e13278eb3738
-      - name: Build elephant-cli (DataGroupIndex v2 and legacy archives)
-        if: steps.validator.outputs.cache-hit != 'true'
+      - name: Install the latest stable elephant-cli
+        working-directory: ${{ runner.temp }}
         env:
-          COMMIT: d3589e8cdab633f23fbb731853e9e13278eb3738
-          SHA256: 02fd94646fe6149a4d0fa19fc676a58236edd7a8b7073b2d346cf4b45cdc6bdd
+          GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p ~/elephant-cli && cd ~/elephant-cli
-          curl -fsSL --retry 3 -o cli.tar.gz "https://codeload.github.com/elephant-xyz/elephant-cli/tar.gz/$COMMIT"
-          echo "$SHA256  cli.tar.gz" | sha256sum -c -
-          tar -xzf cli.tar.gz --strip-components=1
-          cargo build --locked --release
-          cp target/release/elephant-cli ./elephant-cli
-      - run: ~/elephant-cli/elephant-cli --version
+          repo=elephant-xyz/elephant-cli
+          asset=elephant-cli-x86_64-unknown-linux-gnu.tar.gz
+          # Resolve once so the download and digest always refer to the same release.
+          gh api "repos/$repo/releases/latest" > release.json
+          unset GH_TOKEN
+          tag=$(jq -er '
+            select(.draft == false and .prerelease == false) |
+            .tag_name | select(test("^v[0-9]+[.][0-9]+[.][0-9]+$"))
+          ' release.json)
+          digest=$(jq -er --arg asset "$asset" '
+            .assets[] | select(.name == $asset) |
+            .digest | select(test("^sha256:[a-f0-9]{64}$"))
+          ' release.json)
+          curl -fsSL --retry 3 -o "$asset" "https://github.com/$repo/releases/download/$tag/$asset"
+          echo "${digest#sha256:}  $asset" | sha256sum -c -
+          tar -xzf "$asset" elephant-cli
+          version=$(./elephant-cli --version)
+          echo "Downloaded $version for $tag"
+          test "$version" = "elephant-cli ${tag#v}"
+          echo "ELEPHANT_CLI=$RUNNER_TEMP/elephant-cli" >> "$GITHUB_ENV"
       - run: npm test
-        env:
-          ELEPHANT_CLI: /home/runner/elephant-cli/elephant-cli
       - name: Verify every changed group
         env:
-          ELEPHANT_CLI: /home/runner/elephant-cli/elephant-cli
           ATLAS_VALIDATION_CSV: ${{ runner.temp }}/validation-errors.csv
           # Optional private gateway(s) for archive downloads, and the token a restricted Filebase
           # dedicated gateway requires (sent only to ATLAS_GATEWAYS); masked in logs. Pull requests

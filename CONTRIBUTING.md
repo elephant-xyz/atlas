@@ -55,8 +55,9 @@ is not publishable, whatever the upload logs say.
    (`car` or `tables` updates) and manual rollbacks for an exact `{cid, schema}` that was already
    published in `index.json` on `origin/main` (and `--all`) skip the latest-schema check; archives
    merged to a county page whose transfer has not yet reached `index.json` remain subject to the
-   latest-schema check. Use at least the build the gate pins in `.github/workflows/validate.yml`:
-   an older CLI rejects a packed archive with `unexpected property 'entities'`.
+   latest-schema check. Use the [latest stable elephant-cli release](https://github.com/elephant-xyz/elephant-cli/releases/latest)
+   locally. Each validation run downloads that release, verifies the archive SHA-256 and binary
+   version, and uses the same binary for the tests and archive checks.
 
    ```bash
    npm test

@@ -9,7 +9,7 @@ import { block, car } from './helpers.mjs';
 
 // Run against the same binary as verify-roots, including on a workflow-only PR.
 // Minimal local schemas keep this check independent of the manifest publication date.
-test('the pinned CLI resolves source links in both Seed and County', { skip: !process.env.ELEPHANT_CLI }, async (t) => {
+test('the CLI resolves legacy source links and packed v2 source archives', { skip: !process.env.ELEPHANT_CLI }, async (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'atlas-sources-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const schema = async (value) => {
@@ -18,7 +18,8 @@ test('the pinned CLI resolves source links in both Seed and County', { skip: !pr
     return String(cid);
   };
   const key = 'source_http_request_has_source_document';
-  const request = await block({ method: 'GET', url: 'https://county.example/parcel' });
+  const http = { method: 'GET', url: 'https://county.example/parcel' };
+  const request = await block(http);
   const page = await block({ content: 'parcel 12345' });
   const edge = await block({ from: request.cid, to: page.cid });
   const link = (cid) => ({ type: 'object', cid, required: ['/'], properties: { '/': { type: 'string', format: 'cid' } } });
@@ -46,15 +47,18 @@ test('the pinned CLI resolves source links in both Seed and County', { skip: !pr
     assert.equal(result.status, error ? 1 : 0, result.stderr + csv);
     if (error) assert.match(csv, error);
   }
-  // Verify the binary accepts packed v2 in gateway order with no Seed in the CAR.
+  // A packed v2 group links to a tar.gz containing document.txt with the text "parcel 12345".
+  const archive = await block(Buffer.from('H4sIAAAAAAACE0vJTy7NTc0r0SupKGGgETAAAjMTEzANBOi0gYGhCYINEjc0MDY0Z1AwYKADKC0uSSwCWs8wMkFBYlFyao6CoZGxiSnDKBgFo2AUjIIRAwDz69fbAAgAAA==', 'base64'), raw);
+  const source = { scope: 'individual', name: 'parcel', content_type: 'text/plain', content_encoding: 'tar.gz', content: archive.cid };
+  const { cid: sourceCid } = await block(source);
   const group = await block({
     label: 'County',
-    entities: { [request.cid]: { method: 'GET', url: 'https://county.example/parcel' }, [page.cid]: { content: 'parcel 12345' } },
-    relationships: { [key]: [{ from: String(request.cid), to: String(page.cid) }] },
+    entities: { [request.cid]: http, [sourceCid]: source },
+    relationships: { [key]: [{ from: String(request.cid), to: String(sourceCid) }] },
   });
   const shard = await block({ groups: [group.cid] });
   const index = await block({ label: 'DataGroupIndex', version: 2, count: 1, schema: manifest.County.ipfsCid, shards: [shard.cid] });
-  writeFileSync(join(dir, 'county.car'), await car(index.cid, [index, shard, group]));
+  writeFileSync(join(dir, 'county.car'), await car(index.cid, [index, shard, group, archive]));
   const v2 = spawnSync(process.env.ELEPHANT_CLI, ['--offline', '--schema-cache', dir, 'validate', 'county.car', '--output-csv', 'errors.csv'], { cwd: dir, encoding: 'utf8' });
   assert.ifError(v2.error);
   assert.equal(v2.status, 0, v2.stderr + readFileSync(join(dir, 'errors.csv'), 'utf8'));
