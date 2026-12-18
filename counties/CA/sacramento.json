@@ -3,10 +3,10 @@
   "state": "CA",
   "fips": "06067",
   "groups": {
-    "sales_history": {
-      "cid": "baguqeerad6k5du45hh6m7fkm2dvmbfstxpmu44j7jwvtaxeb3uky35yzb6ra",
-      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreidtua35wtp32ssmycu7kitvvxlzxigv3zha55askzobp2pps6avaq"
+    "county": {
+      "cid": "baguqeeraoqcs6cdaq37uwtifc353ubbfgpbymzxx7gbsnr6rzoikgqwe6wmq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreih3o6zkpxkz2miabet5acwvlda3kijcdsgke7har4ib776tm5nk3y"
     },
     "tax": {
       "cid": "baguqeerakwqxgb56aoqdwy4ecaxqbmpdxns5ox3uiqpfuwlbiackn6rcdejq",
