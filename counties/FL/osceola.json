@@ -14,10 +14,10 @@
       "schema": "bafkreigqszh64fy5ra7lrkjytsaefr5iauv36fta2vkscniom4echf2v4y",
       "tables": "baguqeerasndxtxza4f35g7f5jxi2s6lcyyxn36hwpf7tkszsybeun7skoaca"
     },
-    "sales_history": {
-      "cid": "baguqeerarruw5zmazzso4emjlsude3p6mvxgjocnrqri2hyqgkxhpp4l7tya",
-      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreieo7qxctvl5xoxsuplpoyed2tkwox2i2owfwi55qwpvaq5eapabuq"
+    "tax": {
+      "cid": "baguqeera7zk4av4ru34722nvjcwehl5sziinxep7fiybj4m2xo3seztkg4iq",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreiew6cxllm6pw6dlr7p3qi4r6hmgpu62nzg2wnvfrhzyqez5mqdjhe"
     }
   }
 }
