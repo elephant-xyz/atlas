@@ -8,6 +8,11 @@
       "schema": "bafkreia6tjziby3upxmidymud5iusd32urrztslgrudkwysc7ydmxoekuq",
       "tables": "baguqeeramglwrgmzmsh7eb2x5n2fcjerpqidmjcagpwcbzjczru2wluw4b7a",
       "car": "bafybeigsfdbddi5lp7rnkubg7ebgjtw7qcqa2mqvh3yuzut7phznw3xjxq"
+    },
+    "tax": {
+      "cid": "baguqeera62dsu3jwttdjuyhcv4c3tnn5cbgpeun2shkpu6dzunyf3kl3yuqa",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreic56lfr2mvcnno5u3mbuvqh7l36t3combxgyqk3kpgrw6fcpo6x7i"
     }
   }
 }
