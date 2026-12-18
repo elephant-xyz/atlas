@@ -4,19 +4,19 @@
   "fips": "06067",
   "groups": {
     "county": {
-      "cid": "baguqeeradb7n7jpjmxpgb5qdolmf2hmdxyes6iwwcbhleked5iow23blgqdq",
+      "cid": "baguqeera242p2bngy6tdytlqn6f6r4wsb3tuppyghjtdl2obbgfhzzbayraq",
       "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
-      "tables": "bafkreibojqdnr7vxpyevwelsyjpsdbitfxajdd6wvrqzoso73pvqfuswrq"
+      "tables": "bafkreie5wanxq7jyi7kma2kgzjvh3apw2rnvkljt5x7zyj5ewpxu4srl74"
     },
     "sales_history": {
-      "cid": "baguqeerapvwcqhiphfl3vhzyuntmzmgxfazdz7ysi23fz3xgqg6xzzusitgq",
+      "cid": "baguqeeraucalhlqvcdz7nr46wmeppquxge2juov3jfkdvhiilx45ywzsdpiq",
       "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreigo5p3entznlil2z55x3xcxee2ugm3pxojhlqnuqqby44yt44njje"
+      "tables": "bafkreifbt4ofluh7huhfz4f44rimi7qbrswitrlvfis5qmdct4x3evmggi"
     },
     "tax": {
-      "cid": "baguqeerakwqxgb56aoqdwy4ecaxqbmpdxns5ox3uiqpfuwlbiackn6rcdejq",
+      "cid": "baguqeerajw6ko6pa47ntdt2v76leljgjethsenni46yga3d4aadamwn46egq",
       "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
-      "tables": "bafkreidhkwpreun6qykwot5dut6n2mmq6jz2wxqdermrcwvv5mpe5swx2a"
+      "tables": "bafkreie6qxo62x2rcna7h6a63uotkndhwcrjt6ldc53zugykwx4x5oej5m"
     }
   }
 }
