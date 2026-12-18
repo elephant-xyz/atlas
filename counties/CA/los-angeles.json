@@ -4,19 +4,20 @@
   "fips": "06037",
   "groups": {
     "county": {
-      "cid": "baguqeeraauek7c3ggtdrifhbsy4qclpc5deqt3nhchqioj2yuqi34nb23f5a",
+      "cid": "baguqeera35efmvtntsfeuvxhonwtqd2f5iomlhfzkytlznrjqincf2c7opea",
       "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
-      "tables": "bafkreibd2vyoh6idobsa7oo6uigccvm4ey2kmxlnj75gllz6ttcgc44274"
+      "tables": "bafkreibpaq3oxy57bccgtuib2br5n2dlzmzbpcs3e26zxo2doives4uyve"
     },
     "property_improvement": {
-      "cid": "baguqeera5hsbolc2yn7td2bkppkjti3ufwlddwclnmompqmunhw3zdk3f65q",
-      "schema": "bafkreievqlax2mtdyeqqyxmgm3zllj6w7oxshfpoenxjvyhr5ujo2fytwa",
-      "tables": "bafkreiadplsc7irlb77cm5ucurrj5zuhdu2ihugd52hsufrjnqojjtlqwq"
+      "cid": "baguqeerajpuqolf77ub74cd4ocb62rzppslpj6huw7q7ebr6xez3mfo3duia",
+      "schema": "bafkreignhkrlfiddnrre45uwoa2smondcsqny4rk55mk4mnwajwj6o2q24",
+      "tables": "baguqeera4nydfx5xehlr3lxlnc6226rfyyhsnwt43trtziabw24gcmquzwba",
+      "car": "bafybeifi4h2nibwabenxz55p3db2oaz44663negfgxudfw2x73iyemm4sy"
     },
     "sales_history": {
-      "cid": "baguqeeralihk4xlbdv73hopbxiaamd5vrzbkkvof27hhk6uy3b6xgqttemsq",
+      "cid": "baguqeerajmfb4vdfivzzasnjyinrpg4mhlwz4izi3j2kdwfwoqqogak6mkaq",
       "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreifdc6jjhlke36djlmxovbnkxgmdcqi3vvqtucpkmxopfgdcaqiqlm"
+      "tables": "bafkreid5ymzlf2726cyxfvtjyehagvzdtipe4xfswq3ui6fbpecgiqdzie"
     }
   }
 }
