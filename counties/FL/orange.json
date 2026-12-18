@@ -16,9 +16,14 @@
       "car": "bafybeihkxiirtidw665nt4rjiudm7ncvrs6r2ynaus54fq5s7muareokiq"
     },
     "sales_history": {
-      "cid": "baguqeeraphiczyf26zjdpnu6yszcvkw65bundp5bgd2vd2l4srava4rkj4qa",
+      "cid": "baguqeeras26ivqqwzgzs5fmpablin76bgcnbze7psxru6ceffejlffqwha7q",
       "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreiaj6nhv4am3bfjewy4nzaj4bw6lkhj2ri6dvckmc2sik7k4t5uskq"
+      "tables": "bafkreigwyroh5jj7rnvcvrptxmlz4iwra4oygcdxqrhhzmk7kpwkfutvhe"
+    },
+    "tax": {
+      "cid": "baguqeerawpwzhzp2ctlg3kqviqw2jcxd3sl2d3fp7bo3ity2kgthhup5aopa",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreibyeoa2xr7ekcyswdljnk34uiwtpryk2va3ej7nch2bkhmk42pz7a"
     }
   }
 }
