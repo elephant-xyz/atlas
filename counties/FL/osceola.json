@@ -14,6 +14,11 @@
       "schema": "bafkreigtjbcyrotxgkwtkmndvb5sw34g5xfoc5cputwpxp52prv2dsppxi",
       "tables": "bafkreidgq2jqhiqi2pbsgjeaunkxfip2fzxxzvw47pqkypfikvgiwcakyq"
     },
+    "property_improvement": {
+      "cid": "baguqeerat2q46rg7zcxyvzc7yobkuplcy6nq45n4ja6thk2q3dg5nerr5eyq",
+      "schema": "bafkreievqlax2mtdyeqqyxmgm3zllj6w7oxshfpoenxjvyhr5ujo2fytwa",
+      "tables": "bafkreige6d6qdtovowmyw6dijyvpldzkjlvxfzjvfobhoqnu4k3rvtma6i"
+    },
     "property_management": {
       "cid": "baguqeerar63ilmwjr6qyaggu34pctzyyf5xdzbxmtonfadxthbce43de5bqq",
       "schema": "bafkreigqszh64fy5ra7lrkjytsaefr5iauv36fta2vkscniom4echf2v4y",
@@ -25,9 +30,9 @@
       "tables": "bafkreiglpztd6ucryyy2nl7jchq3zdm3ufyzpvyiu6cls75khrzlz3fcyy"
     },
     "tax": {
-      "cid": "baguqeerajuinpzgz2wkhmz4fklkqsiittcl3nldeubczkcr45bf4mjrsu7xq",
+      "cid": "baguqeerawwkqq57jrib7rgsoa4hcfqynfy2eat6brmyy5nhnulzbnt5lubxq",
       "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
-      "tables": "bafkreihy3nxkfnft42uwjinsvg44slwizyxgnilhph6vsejyb6wntvea5y"
+      "tables": "bafkreihwdqhvgda32i2wyonpvrx5rscpeynpohf5xctzp5dwqbcybrxeei"
     }
   }
 }
