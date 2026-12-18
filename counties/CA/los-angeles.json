@@ -4,9 +4,9 @@
   "fips": "06037",
   "groups": {
     "county": {
-      "cid": "baguqeera6kwy74axzlsm74s5264iwnp4sfi6xzgsnp2mnrpparyvjofbzt5q",
+      "cid": "baguqeeradoa5vp7ukcthfl3gtuz2vfyqr5x7vqmalwhd7wse6u6iloqaiuva",
       "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
-      "tables": "bafkreict5y2z26lhdtnvl5fqrdvtccgvu6guoayxjrrzk2mjbqopjeqkce"
+      "tables": "bafkreicrlgacikuukblew7ubmciesdlbhwmvpvwlg33eltuyoa7a2f7r5q"
     },
     "property_improvement": {
       "cid": "baguqeera7gi2fn7pyr3qefxfdy2veixv6wvhxkkytzdajqcgzupa7nu5lbgq",
@@ -14,14 +14,14 @@
       "tables": "bafkreicvtjtezgjd2iofxanb3bnfyo33timtgngq7q6egau4j7ylgvzc7m"
     },
     "sales_history": {
-      "cid": "baguqeeraspbyvgvpa3lxbqhxm3b5ez3sh2ypfztah2d772nvqp2ia5vvkzfa",
+      "cid": "baguqeeragmh43m3srqw3uuphqf5icthijvu6m5lfv7xtpkwhbjq5fwqxy5qa",
       "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreicvkvmujkodoqxnphl7wfzaoud7lxip45t2s46ukcgmtzu3lfo6re"
+      "tables": "bafkreihwtsgraxggigtqswibh52v5zvohkpj43xfv67fec42xowdsmez4i"
     },
     "tax": {
-      "cid": "baguqeeraqyfoiqguimedlut2vdkcqmyc5an7nhdiey3qupyoluravp7efcra",
+      "cid": "baguqeeralpqmi4ugoq2nwhf44pbkzjoijzuvarpp7k6lt6lopa4piuotizya",
       "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
-      "tables": "bafkreihpvlypcchh4bb5qaxooulrukf247ks5c2ukkhyf4l5cwo2mo6wae"
+      "tables": "bafkreifnmb7zh6n5pfpzilo6tg7fhrsaxabi5q7czvric2z4konvbvespq"
     }
   }
 }
