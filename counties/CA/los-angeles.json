@@ -15,10 +15,10 @@
       "tables": "baguqeera4nydfx5xehlr3lxlnc6226rfyyhsnwt43trtziabw24gcmquzwba",
       "car": "bafybeifi4h2nibwabenxz55p3db2oaz44663negfgxudfw2x73iyemm4sy"
     },
-    "tax": {
-      "cid": "baguqeerawm6356hgbguedqdszsgcb6ukybp5s5stahbst67xbtyjt4n4rvdq",
-      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
-      "tables": "bafkreifphmfvllmew7qynkxjko37b4lvh22ctu25aizbgfj763b2l6i54e"
+    "sales_history": {
+      "cid": "baguqeeraxtb4afiuakno3efjwems6imtccheofgecyvovzmtfqnzs6u7bhra",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreic2gnh2u67s52j3tov656yp727zuco7flrq5tgpnwp3h6g7yqccgy"
     }
   }
 }
