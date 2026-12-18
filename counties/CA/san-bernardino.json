@@ -1,0 +1,12 @@
+{
+  "county": "san-bernardino",
+  "state": "CA",
+  "fips": "06071",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraffnmpcw6pos7lnl3sglicnuagylt5eghsrzl2qiqbybxlifi7jwq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreiantxy7rjloseexbx6ygfyzfs4lzff6ucqpld23qii5cyv6zfsfta"
+    }
+  }
+}
