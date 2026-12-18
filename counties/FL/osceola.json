@@ -4,14 +4,14 @@
   "fips": "12097",
   "groups": {
     "county": {
-      "cid": "baguqeeraymwevsqhfgpmln4yotxqemak4qdzdhrhe3jov4xjglea2dxjexwa",
+      "cid": "baguqeera63dwhvpn2ahqprrgicua2mwn3chygqwqoqq7hbci44a7v3z4fvaa",
       "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
-      "tables": "bafkreigrzgpdyw6bnvrlwbg2aaxvhq4st3vlvhorqa3abblrlmfo53i2ze"
+      "tables": "bafkreiaamua7s4kkymawacgct7xqgqht2vf65d6xnqhcc4nv6pvqamohem"
     },
     "mortgage": {
-      "cid": "baguqeeragacfrnkyur7xtmzodjnzsapkpztvewsycf4abj3opwq2jxvsk26q",
+      "cid": "baguqeera57cwbuc2qz77fkcpe4buyjl4xcfha5bsfiulmfb76aaaciv5cumq",
       "schema": "bafkreigtjbcyrotxgkwtkmndvb5sw34g5xfoc5cputwpxp52prv2dsppxi",
-      "tables": "bafkreihw6poiti2nqladsf42k6wn3l5il3x34lhkue7gk4pfmjiq6tuabq"
+      "tables": "bafkreib2bkqfwpkmmwrzp6iwvvgynnyrsur5gfbcb3j57xzhidm5am42se"
     },
     "property_improvement": {
       "cid": "baguqeerafujjv32xjsrnnhakbrejlo42xmghmkpsd75fjv5like52xdi3ega",
@@ -24,9 +24,9 @@
       "tables": "baguqeerasndxtxza4f35g7f5jxi2s6lcyyxn36hwpf7tkszsybeun7skoaca"
     },
     "sales_history": {
-      "cid": "baguqeerajnc3ryovazlbwws6inofewujlm6h7qeyg4u7hzj4ghttbrydjk6a",
+      "cid": "baguqeerau4e37hrfia6oox3mt2xlfv7soqzzjiqevou4tj7xp4kd7kgzjm3q",
       "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreifhsai6joqnhl3k7bc5olxbz2wnjvl4qicofb4w64avqx5nugy6ay"
+      "tables": "bafkreicwe233l4kttexbqthxtn5qps3rwfi4dwwboxk36uizogjuwktnni"
     },
     "tax": {
       "cid": "baguqeera5k5do7dikqavditc5sbkskegx65bzwbe2vgqf6dxwgfce4jy3bba",
