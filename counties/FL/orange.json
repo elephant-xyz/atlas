@@ -4,25 +4,25 @@
   "fips": "12095",
   "groups": {
     "county": {
-      "cid": "baguqeera2ls3dyh4nc6wighuhbe2bjtg6xixzx3sgmnv27zdbn4g46ex4hsa",
-      "schema": "bafkreia6tjziby3upxmidymud5iusd32urrztslgrudkwysc7ydmxoekuq",
-      "tables": "baguqeeraxwp6gdcphmixg4dklokipdth7zhvbbgzyzh32w32xmfhwxuhu6la",
-      "car": "bafybeidpet2cm2m2esxjqe2qmpweq3jcuy6uaxsb3yjr4panutmvrdr72e"
+      "cid": "baguqeeracgwdriscn5kjvwuvyxpmujefz6dljrtocobi5igltdwvhl4vdpea",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreiflnqubuk4dei76j7fhqvqubircja6mebg2qpbsguwsnvdcwdmahy"
     },
     "property_improvement": {
-      "cid": "baguqeeraorjod7pamuwn6kkz7yinvrher4nvdhpdk4b55dmhuqpzk4ncovya",
-      "schema": "bafkreievqlax2mtdyeqqyxmgm3zllj6w7oxshfpoenxjvyhr5ujo2fytwa",
-      "tables": "bafkreigdt65oxxpnrk4g4inj3dpzmltvdjbmzskhzxpur566qyn2bcpe6y"
+      "cid": "baguqeera7cztdwlyvz3eztn2zotm26ce2x5qefdg27h44n7juuwwbohxetqq",
+      "schema": "bafkreicyzywzwhmguojpi2otgrwsyi37le3u4lnavljbxu76cnrudxaxfu",
+      "tables": "baguqeerafgwtmqa2csytkzda2w4gnbbps4fzc7h3g5mscpfwfp22laa4kycq",
+      "car": "bafybeihkxiirtidw665nt4rjiudm7ncvrs6r2ynaus54fq5s7muareokiq"
     },
     "sales_history": {
-      "cid": "baguqeerat3xcexjsjpml2ihkd6rzht3l4s3upslab4oewlsz6jocrss3xeja",
+      "cid": "baguqeeray5zir26pfydlzrvqx6ahglpoijm2o4vbu7dh4g2o5obhkwbgihcq",
       "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreiaumndbjokya2dg5psuobsaaaz6mx5lnw5yfof7ynykmq2rzc77b4"
+      "tables": "bafkreigcnzimhmyficfgf4im6onbtmffwmdv6fzubf3mnn6qkk67rl6z4q"
     },
     "tax": {
-      "cid": "baguqeeratf2ywdtdpky3ohkghzqz6r6uvrnd7ncmo77fu2eq5col3mkqsmqa",
+      "cid": "baguqeeraoiljh365czmkvpljtnf53kebyznyjpjqy5km6jnx24vgh3imegcq",
       "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
-      "tables": "bafkreiaq6rs6guqedmcdqrygihxxx7tmgywwsyb6wemk5hts633ky4alee"
+      "tables": "bafkreidnrab3nprnmpbpfz34rogg5srgi5cb22nqsqvbt2yy6t276nqkra"
     }
   }
 }
