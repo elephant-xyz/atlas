@@ -9,11 +9,6 @@
       "tables": "baguqeerarwsqk43gz4jkb6imb3g32f4t2spirw5byjd2c5bewt4qsrjljusa",
       "car": "bafybeibsx57sfiefdkdvmulhicdxofef23ft25xgmrox6rqcdr6bsf6lam"
     },
-    "mortgage": {
-      "cid": "baguqeera4wqpop3nc6xydg2sjj2einc5l43huafphmxuwb7hepm5bmafxszq",
-      "schema": "bafkreigtjbcyrotxgkwtkmndvb5sw34g5xfoc5cputwpxp52prv2dsppxi",
-      "tables": "bafkreichglgnedgpvkby5rsrrm6iwmmtz2rrtoxjt4baxdemxddqcan5z4"
-    },
     "property_improvement": {
       "cid": "baguqeerazxzsvfmtpcz4on6jiimtagn6vswe37opywi6wxipb5sep5o6hcja",
       "schema": "bafkreicyzywzwhmguojpi2otgrwsyi37le3u4lnavljbxu76cnrudxaxfu",
@@ -21,9 +16,14 @@
       "car": "bafybeiehwg6ivnnlp5cxsbow3yzkkmu4nzaava4qrvtmzwpchspaqdjzn4"
     },
     "sales_history": {
-      "cid": "baguqeerao2nh3ny7wilalyjoxatm3rp4beqjwgt3cf76vzvzi2fb3xvb7jkq",
+      "cid": "baguqeera5dvkre7xrnlnkj3o2fn4xnocsrh2tfprxknkgyi5dxwkif6qmfdq",
       "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreihq622dqrdm5jgm2uksfmvhkil6vgy2spidrx74q6nwkwneqtg77q"
+      "tables": "bafkreid7ot2sgssxpsl5svniatkl4xn6lipeug7uibpmhcke4qjnhj3j5e"
+    },
+    "tax": {
+      "cid": "baguqeerapyuxyuebwfgtvio6nilz2trjnzwop77c2a4sfgvbwrkolzskjhhq",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreifkxmqgwxluwuxld7pe6dzrjwaa3jhlvjeawhbuxz26jmb347jeta"
     }
   }
 }
