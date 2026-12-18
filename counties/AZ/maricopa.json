@@ -16,21 +16,15 @@
       "car": "bafybeiehfgr5zp3q22bnsxurfxcihuh3bunintxj3362wsppwdfqquniue"
     },
     "mortgage": {
-      "cid": "baguqeeradh4yw7adpetod4q6cdsptsxn36zki7jsjxe7knviopqvf4qkjmka",
+      "cid": "baguqeera7gdrvecggeu427v5pxpmbkab3qb2242clexoo5qnjaafisqsaq5a",
       "schema": "bafkreigtjbcyrotxgkwtkmndvb5sw34g5xfoc5cputwpxp52prv2dsppxi",
-      "tables": "bafkreifjthmbolkh64aeflbimqwvj2dabj3fngjfiqvam2eav32ag3geai"
+      "tables": "bafkreiem3xtcusch3xrr26vt24llx7gn5k67w6txjey7k6oznzjbigckza"
     },
     "property_improvement": {
       "cid": "baguqeerapm3y5kstgry7pl35gzig5kxabz54totnxlc2uehqpm2uktz24fyq",
       "schema": "bafkreicyzlp65yrmpe674iijzzpsyzfbo3rluo5ejxhv7yl36x4socq3uy",
       "tables": "baguqeeraicskdx5wdxzeuisarbtuuuausz7xnsljjyvwkqdhzklumpctsd6q",
       "car": "bafybeigwehpb3udwbtt3qghxj4l6cagg26gf74jcspfggoiliaf3gok3vu"
-    },
-    "hoa": {
-      "cid": "baguqeera4q2gclmi4tnrsrhpmru5beimaldmlxwsuhhx4tficbrg34oaglbq",
-      "schema": "bafkreih47kh4knx5d7s5mweqqbdptkeb62ehuan5kpgd6amer2ulgsdypu",
-      "tables": "baguqeeraec36o7jhyurew3xpqmh6av5am77h7hpbv3d4kcgo3jpjd4utl4xq",
-      "car": "bafybeiehfgr5zp3q22bnsxurfxcihuh3bunintxj3362wsppwdfqquniue"
     }
   }
 }
