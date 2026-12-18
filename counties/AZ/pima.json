@@ -1,0 +1,12 @@
+{
+  "county": "pima",
+  "state": "AZ",
+  "fips": "04019",
+  "groups": {
+    "county": {
+      "cid": "baguqeerahrtoj327yzyfnxtlxzakkxzgn6bluknos4og3jqwj67v56vmjekq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreibc74yfjw4a3uwj7phzlbrf3hlxhhikn6n5x7tdaxskxsla5j4yym"
+    }
+  }
+}
