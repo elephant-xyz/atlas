@@ -1,0 +1,12 @@
+{
+  "county": "pinal",
+  "state": "AZ",
+  "fips": "04021",
+  "groups": {
+    "county": {
+      "cid": "baguqeerahnu7cixgl6d3fkczivjsrifrjm64wmm5l7rnbvv7fdwbapsgfocq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreidfqusepd5dgrfdooflxfk2tqa4jkbd4nqc3uiqjst7e2mlbkpt5m"
+    }
+  }
+}
