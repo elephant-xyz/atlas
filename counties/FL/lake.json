@@ -9,16 +9,16 @@
       "tables": "baguqeerarwsqk43gz4jkb6imb3g32f4t2spirw5byjd2c5bewt4qsrjljusa",
       "car": "bafybeibsx57sfiefdkdvmulhicdxofef23ft25xgmrox6rqcdr6bsf6lam"
     },
-    "mortgage": {
-      "cid": "baguqeeratzgle5mscfo5bhki5sjooniljl4d4napfbmkhi37wj2scvsxbouq",
-      "schema": "bafkreigtjbcyrotxgkwtkmndvb5sw34g5xfoc5cputwpxp52prv2dsppxi",
-      "tables": "bafkreiduk46wve3qzetcual5ieycqfnd4d5y3zjzbpey5tyd62bhrt6niy"
-    },
     "property_improvement": {
       "cid": "baguqeerazxzsvfmtpcz4on6jiimtagn6vswe37opywi6wxipb5sep5o6hcja",
       "schema": "bafkreicyzywzwhmguojpi2otgrwsyi37le3u4lnavljbxu76cnrudxaxfu",
       "tables": "baguqeeradhb4pdmod25ilroc5hqugf55abs3os5gmyfuiwshi7amxh4rxouq",
       "car": "bafybeiehwg6ivnnlp5cxsbow3yzkkmu4nzaava4qrvtmzwpchspaqdjzn4"
+    },
+    "tax": {
+      "cid": "baguqeerakesswtj4xpvvmzmmrlv6o7iyb7xgbcwpl52gx4v7iahtdnscyikq",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreicvhqxh4bnqx6gj7ehojpypkqwus7bcwir64f6fhggc2tollmfaey"
     }
   }
 }
