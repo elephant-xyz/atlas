@@ -10,14 +10,19 @@
       "car": "bafybeieilubdypds5av36yf7zuf6fiat4vpbrquj7bcm4qhpwjipcp7nbi"
     },
     "mortgage": {
-      "cid": "baguqeeravxrhgooarxhu6p54k5jkr26fwnob64zhegvxp5rldaurorkkmuwq",
+      "cid": "baguqeeraylpwlw2vthjxq5qckfw3kkcifudxh3am474bffrmu5ryc6365m6q",
       "schema": "bafkreigtjbcyrotxgkwtkmndvb5sw34g5xfoc5cputwpxp52prv2dsppxi",
-      "tables": "bafkreigavijvbgdf27rkc2ancls3n3ftjvz2fnediov5r7kvccrafnduje"
+      "tables": "bafkreibdtc3nhmucehk4rlfenmcpirk5dbsu6r6e4gilmiwxwnlg6kmgsi"
     },
     "property_management": {
       "cid": "baguqeerar63ilmwjr6qyaggu34pctzyyf5xdzbxmtonfadxthbce43de5bqq",
       "schema": "bafkreigqszh64fy5ra7lrkjytsaefr5iauv36fta2vkscniom4echf2v4y",
       "tables": "baguqeerasndxtxza4f35g7f5jxi2s6lcyyxn36hwpf7tkszsybeun7skoaca"
+    },
+    "sales_history": {
+      "cid": "baguqeerafflhehfnxlgjbzokz22wzxmefwite6jlq5fdj6e7zyrkvtoyl5aq",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreiglpztd6ucryyy2nl7jchq3zdm3ufyzpvyiu6cls75khrzlz3fcyy"
     }
   }
 }
