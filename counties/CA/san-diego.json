@@ -4,19 +4,19 @@
   "fips": "06073",
   "groups": {
     "county": {
-      "cid": "baguqeera5swaoaqo7biyqyoak4cbaaxydhwwbcos7yv42zkev4hq2grjn47q",
+      "cid": "baguqeerahe6ijnsgaifntockpjzfkostgna7w35dnjonfx5c4zlc24qq4msq",
       "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
-      "tables": "bafkreiah5jub2pjolgie2dgltnxbuwg7gkulh6a3q2nhnysq3eo6mtmnmm"
+      "tables": "bafkreid2ep4mdkxwi6db4nfstgum6mhv65prcrio6vyxz7hezbnkhzhemy"
     },
     "property_improvement": {
-      "cid": "baguqeerag2iibzwejs7s7fx5wxsnaiqdbl5fjynkq6xe5u7ahi74hnorjo6a",
+      "cid": "baguqeeraxw2yibofoyjqxmutzfzrsg3dejfc5w45q63rcmldofw7efitiiqa",
       "schema": "bafkreievqlax2mtdyeqqyxmgm3zllj6w7oxshfpoenxjvyhr5ujo2fytwa",
-      "tables": "bafkreif3vd7kbfane2tc3tgzvc5ipmz35nraevc5sa46qzoc3rheigowhi"
+      "tables": "bafkreidxrd422c7md3tni2usvrdrxplwgj36vumfmedf5uaki5bseg3awy"
     },
     "sales_history": {
-      "cid": "baguqeeralg5c7hqwp4yg35w6oq6k5ky2jzikqimajev2aa5w5g2un3r343hq",
+      "cid": "baguqeeraztndu7dl3kih5ci7xhxwitor6mtkltfk7gchgb22ztc2yskdja7a",
       "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreia6rhqewq57bm55xdluxbkmxeyin4vvarbv6jm3oe7zr36teg2ypi"
+      "tables": "bafkreicrozk2xmbxcnbc22jnwh3wbbl45t2hr426odizf5favuj7pje4qq"
     }
   }
 }
