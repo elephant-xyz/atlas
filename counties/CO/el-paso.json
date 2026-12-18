@@ -1,0 +1,12 @@
+{
+  "county": "el-paso",
+  "state": "CO",
+  "fips": "08041",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraq5xasg3ckhsvtguoteloo3pf4aj5k4jsl5gm6vmskkd37huvvzrq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreia4omd7ieolo267lwav7pkrnyeqct2thvpfd6sjcaoz6xryqwxbra"
+    }
+  }
+}
