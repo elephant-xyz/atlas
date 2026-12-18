@@ -4,9 +4,9 @@
   "fips": "12097",
   "groups": {
     "county": {
-      "cid": "baguqeeraws6n3jqghlaodtljqrntuxuuhv3f3vqx5v4hwylabcierxrhrz4q",
+      "cid": "baguqeerauvwafnpt4bez3ihmbzvthqth67w3bucy2klptauaby3yh77texfq",
       "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
-      "tables": "bafkreihwviwzddsmujkdgkh3icrehcm7arerwbcbj33ztxfvyrgfdyhhoe"
+      "tables": "bafkreib2bdjzzyqt6vjkoq53q5xaf3yp2urvtocyilsal4oaw6lyqdo33u"
     },
     "mortgage": {
       "cid": "baguqeerawswnozochb5u4saflvfwtm4xxfrhtxvcfq7kfj7p6tz5cyol5tnq",
@@ -14,9 +14,9 @@
       "tables": "bafkreiefpj4ahvxna7r7xstpqqk2am4sjdqlqqywawwvxrkfgbzlmewdbq"
     },
     "property_improvement": {
-      "cid": "baguqeerafujjv32xjsrnnhakbrejlo42xmghmkpsd75fjv5like52xdi3ega",
+      "cid": "baguqeera3a3svcqpvfkhi2fmdmr2xwzcjmfydsbo4u7yyqtn3uzgjhqqblva",
       "schema": "bafkreievqlax2mtdyeqqyxmgm3zllj6w7oxshfpoenxjvyhr5ujo2fytwa",
-      "tables": "bafkreidwd2sfsnxk7ru77z555jjj4uwefkm4nclanrfoyrrqwwhtcml53e"
+      "tables": "bafkreiarce2juet5mdmidozvlcivzutlophnom6hhpm36ndr6sco5jstde"
     },
     "property_management": {
       "cid": "baguqeerar63ilmwjr6qyaggu34pctzyyf5xdzbxmtonfadxthbce43de5bqq",
@@ -24,14 +24,14 @@
       "tables": "baguqeerasndxtxza4f35g7f5jxi2s6lcyyxn36hwpf7tkszsybeun7skoaca"
     },
     "sales_history": {
-      "cid": "baguqeeralk46gqw7uegnc6hwb24as7jqxaf5tu45fw2hdr2ryckbvaol3mta",
+      "cid": "baguqeeraguretj3xbjc6txgcz23pd6hjirwyazzl25ue53vt4k6qwrii75ba",
       "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreic7uly4rvnamsylye7shoznhxog5ropgtwbc57bcjgzd3j2vql3le"
+      "tables": "bafkreibtzkyw4p7o4dptpfaxkidh3su5oshhlfdnk6ihiqi2sshmwpx6qy"
     },
     "tax": {
-      "cid": "baguqeera5k5do7dikqavditc5sbkskegx65bzwbe2vgqf6dxwgfce4jy3bba",
+      "cid": "baguqeerabnjwtv4pwify5cstbnmlahptqf32x2sjvm6dpi5hrzrvuytgho7a",
       "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
-      "tables": "bafkreiabx4qb7jaxelfozibqvg3hm756ivbspx7bfr7adtoqmqadjjaevu"
+      "tables": "bafkreicq64tjc2rmqpbeps6ruez3lxl6ksgv2sd2e7gf7nb5zjdhso5uei"
     }
   }
 }
