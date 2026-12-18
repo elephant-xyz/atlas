@@ -15,6 +15,11 @@
       "tables": "baguqeeraplhk6ntxs6ihekjikcfrilnq5kn6g57juf5fyqilo4runax7iqxq",
       "car": "bafybeihlda3iw3ge7ovxytbl2v2ct3mbpjfzwinxrsnef6r4e4zm5hwkae"
     },
+    "mortgage": {
+      "cid": "baguqeeramz3ceyzwgaee6pbbpzxcq6zrecz6jniojevc3qphyp2lw4mmcita",
+      "schema": "bafkreigtjbcyrotxgkwtkmndvb5sw34g5xfoc5cputwpxp52prv2dsppxi",
+      "tables": "bafkreicimjbeo4kvn5yvaxqlfscwf45bqr5nugcqvitak52iygrwgudek4"
+    },
     "property_improvement": {
       "cid": "baguqeerafxintzv7tvku6fm5mvru2zqqt6kbhtynhbc2sagqp43355izgzxq",
       "schema": "bafkreignhkrlfiddnrre45uwoa2smondcsqny4rk55mk4mnwajwj6o2q24",
