@@ -9,9 +9,14 @@
       "tables": "bafkreiehuo3xnhjjlirbi6bsgzaj25u2n6fprvivggctjsvcdmh3hdqa6u"
     },
     "sales_history": {
-      "cid": "baguqeeraykdsgbow2gdfsfz7kpf6zmawkn3bk6sxon3rnznev2otcssf3qqa",
+      "cid": "baguqeeraazddn2azi7ygzpzsi6wllhu4lr5zklhmspdf2hssk43wyqbyvpga",
       "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreidaifvjoronvc2pthgsbmw3xdlwgbmiulfh7nogkxzifbaakep3yy"
+      "tables": "bafkreicrs3qdk77tvjpi743zcwyqpj3vzjfuwgslnpq5eevtgt3mgg6vqy"
+    },
+    "tax": {
+      "cid": "baguqeeram6fs6gq44o7wzp4m6nu6refrbwswwkzio3hh723zjd5lei7yflha",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreib7ypeoh55k6zycewygyjp4r4on3qaletsdaorxkus6ckhwn6tuem"
     }
   }
 }
