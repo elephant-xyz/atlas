@@ -1,0 +1,13 @@
+{
+  "county": "okeechobee",
+  "state": "FL",
+  "fips": "12093",
+  "groups": {
+    "hoa": {
+      "cid": "baguqeerag5qyxiu7zsteryrtyiw6jemb3g2s54tabsh2jol2cke5i7ucpwfq",
+      "schema": "bafkreiajzizi3xgurkyzlze7nmvw736xfxop2fm4ejfqpiohf2dtimuntm",
+      "tables": "baguqeeraauvzqg6l7emsswnbtaoreg2wwsmxv2343i6tbmvjtk5mpzry7dja",
+      "car": "bafybeigia6tt3apyqg2lw2km323vqtlnemvco23cxtyrtk5krsdrjr7iwm"
+    }
+  }
+}
