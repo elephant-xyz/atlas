@@ -4,14 +4,14 @@
   "fips": "12069",
   "groups": {
     "county": {
-      "cid": "baguqeerawt6b3hdkmdftngm4qy4q3uhm73tsrblt44gp34jdlehkihgismqa",
+      "cid": "baguqeeratw5nkxuqejmyfsbuaazltt3tne37ld2lf44rvqzvulaho7c2dovq",
       "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
-      "tables": "bafkreifqhoysmpwsvygpd7dpnbaljttmcc3h74uwmokezjyr5rdk5ftccu"
+      "tables": "bafkreiccib3daz6y5dm33tnfxbu6t7lcily3mtp3fzggpwxtmem3q5ljfu"
     },
     "mortgage": {
-      "cid": "baguqeeragrkptym2f2kmfwvtmssctl4imgput4fwrtuu5tfgscebkbvr6fqa",
+      "cid": "baguqeerap2eqwc3oomz4xs2lbfwpi4df4kpbfptza5hgjhkgdfezpse2vjxq",
       "schema": "bafkreigtjbcyrotxgkwtkmndvb5sw34g5xfoc5cputwpxp52prv2dsppxi",
-      "tables": "bafkreifnwxqtxwj7ccrgnk6l5wyciarlcghkrgeap4pquw4wa7nq7kx5yy"
+      "tables": "bafkreibttunsiwhrxpdeaxdc7axmiqn4z7rlvdkyz7pkcb56d4bsz2rn4m"
     },
     "property_improvement": {
       "cid": "baguqeerazxzsvfmtpcz4on6jiimtagn6vswe37opywi6wxipb5sep5o6hcja",
