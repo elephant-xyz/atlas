@@ -1,0 +1,13 @@
+{
+  "county": "union",
+  "state": "NC",
+  "fips": "37179",
+  "groups": {
+    "hoa": {
+      "cid": "baguqeerax4nyz2irp4vj4nsfmsn6wqenzmpmbsjx5kjgnl74inq5snihajfa",
+      "schema": "bafkreiajzizi3xgurkyzlze7nmvw736xfxop2fm4ejfqpiohf2dtimuntm",
+      "tables": "baguqeerasbtblpzqtgqj3hmj6ohgv66ggecekw47ohoeaynk4alxaiwq7sxa",
+      "car": "bafybeiezczodicddf3ouxk6kr7j5kcdvdcqjnnpyg3t57pohc6abz5svhy"
+    }
+  }
+}
