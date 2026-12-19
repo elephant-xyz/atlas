@@ -1,0 +1,13 @@
+{
+  "county": "marion",
+  "state": "FL",
+  "fips": "12083",
+  "groups": {
+    "hoa": {
+      "cid": "baguqeerafm53eoqpkd6oiqvud7j6gsgtlvatjlk3bqles66fijwut2an4vea",
+      "schema": "bafkreiajzizi3xgurkyzlze7nmvw736xfxop2fm4ejfqpiohf2dtimuntm",
+      "tables": "baguqeera55eqi3tdwkqd72yixn2ad7oyawizemegk72ww6gp2ckk5hle6nea",
+      "car": "bafybeihb6jeulwns3diephozrecczkzko2h66g6dtt5lwxbjutqyoqlrqa"
+    }
+  }
+}
