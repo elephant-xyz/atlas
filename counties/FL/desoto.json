@@ -1,0 +1,13 @@
+{
+  "county": "desoto",
+  "state": "FL",
+  "fips": "12027",
+  "groups": {
+    "hoa": {
+      "cid": "baguqeerano55rg5554wqkbi2rerlhy4n45w4sd7qegcmrmrxmna2yx7fmvxq",
+      "schema": "bafkreiajzizi3xgurkyzlze7nmvw736xfxop2fm4ejfqpiohf2dtimuntm",
+      "tables": "baguqeerawimfynmrsobvjuszmsvv4uyrgvnctzu4pf3rjfkdvoliajgbuw2q",
+      "car": "bafybeidlmciek4deqwstjdgbk3snhdep6nn5ipksh2wpdhb43s23hax6sy"
+    }
+  }
+}
