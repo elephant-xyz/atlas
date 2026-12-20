@@ -4,10 +4,9 @@
   "fips": "12057",
   "groups": {
     "county": {
-      "cid": "baguqeerajabjbtsnha453l6g3tsgurupu5wi56dnti4yycwfbw56uazcfwba",
-      "schema": "bafkreifq6dk57blxj6ya65b75nbb2nbptjukdt37cdynznyqakhdig63bi",
-      "tables": "baguqeerafxfff4pibo5aqcoktti67awys6tr3t4qk5dr6lhpx4vrfvr6edcq",
-      "car": "bafybeieczalfshsdjyntuyp7wze2gm56smgcyq7z5aihnwtiqsgqasxtse"
+      "cid": "baguqeerar7iiyjsllgkgqnz4fzxjwar4n4hxhel6bxgtood3ugoezgndn3yq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreiapxmltefutuyojp6qr4uzabctc5eibfwtedv37qw4fqm67mqqvsa"
     },
     "hoa": {
       "cid": "baguqeerafwfbtgr5qwaxripb5yf7ukp23v3jyz4qggcxkhgxaehbzcmnfssq",
