@@ -4,9 +4,9 @@
   "fips": "12095",
   "groups": {
     "county": {
-      "cid": "baguqeeraz4l3bflonudz7sxlel4arws7oipwz5nfgyeunfoanlxbz6tbdnla",
+      "cid": "baguqeerane7byx6ldnpw2e6af4efuknr66uehzhkil27m3cynzmjf7fbxg5q",
       "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
-      "tables": "bafkreigw56x2iooz5hxinnilizxbbhvtprq4ejaasopnd4bpry4rhnzb6a"
+      "tables": "bafkreib5yljsh2yj24qyp4nkkkeurd5kt25u5q6kzwwi2vyamawm5smpcu"
     },
     "property_improvement": {
       "cid": "baguqeera7cztdwlyvz3eztn2zotm26ce2x5qefdg27h44n7juuwwbohxetqq",
@@ -15,9 +15,9 @@
       "car": "bafybeihkxiirtidw665nt4rjiudm7ncvrs6r2ynaus54fq5s7muareokiq"
     },
     "sales_history": {
-      "cid": "baguqeerart5yxp2pxopupyna4emspe2qhibse3wi3zokkvfwaut6srbg6icq",
+      "cid": "baguqeera3kj5ejbdp3ptkq5hrlmnobz2ucnn7shxrzemfmzspghggfcau3oq",
       "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreihk4uatbwljpvigr54kprvhlidh4nj6t6gewr37egair5vhdnv564"
+      "tables": "bafkreic3wru4vwhbrflu6eh2jf42k67dtrifukarrrcsl2e6ayyxvnywdy"
     },
     "tax": {
       "cid": "baguqeera5zaihpqzzs7s4px4xe7fzazr2xwuh3f5635ys7fr772x2vyzpozq",
