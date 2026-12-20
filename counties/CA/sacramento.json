@@ -12,6 +12,11 @@
       "cid": "baguqeerat5esridwecw476c6mc3obdkk6iemmfrtjnleg76kfz3f6zv6wtha",
       "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
       "tables": "bafkreifhpoewqgvizrba42otco234drjccaoork7ot65jbeyvgktss4p6q"
+    },
+    "property_improvement": {
+      "cid": "baguqeeraewahgu2q7ysz7lbx2nadiozjeorhfvlrjwshjkp5i4gk6jsqm6qa",
+      "schema": "bafkreievqlax2mtdyeqqyxmgm3zllj6w7oxshfpoenxjvyhr5ujo2fytwa",
+      "tables": "bafkreif3ui5e4d2xtz5olls6kiwuovrlnkwkd3ykcgelczgcqmprsneljm"
     }
   }
 }
