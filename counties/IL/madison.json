@@ -1,0 +1,12 @@
+{
+  "county": "madison",
+  "state": "IL",
+  "fips": "17119",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeralmueyxiok3r6mpkd5eaqxuw7mdp7jjc3x53wq2eppiedkntbebkq",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreie6zznsvqvyn5pqqpe6xg5oqfcgq4iq65yyajps36m3s25uvkgre4"
+    }
+  }
+}
