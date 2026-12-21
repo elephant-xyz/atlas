@@ -1,0 +1,12 @@
+{
+  "county": "howard",
+  "state": "MD",
+  "fips": "24027",
+  "groups": {
+    "property_improvement": {
+      "cid": "baguqeeramq5ixjyffehlcrp5nnqpwy575itnyei4hqknrq52z72ux2sw4oia",
+      "schema": "bafkreievqlax2mtdyeqqyxmgm3zllj6w7oxshfpoenxjvyhr5ujo2fytwa",
+      "tables": "bafkreihz5upf7zy6oewi7sz27viglooimce4vaj552gqm7fwqy374ma2du"
+    }
+  }
+}
