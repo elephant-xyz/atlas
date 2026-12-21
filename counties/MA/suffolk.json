@@ -1,0 +1,12 @@
+{
+  "county": "suffolk",
+  "state": "MA",
+  "fips": "25025",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeerare7sgpn4n33cfkexlverdiutdzgyowzgtmd5ih3jlef2n4tobvga",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreidhtj7ueltgie5rfc5nt3sn5xtkbgcg2vvdxb4xtm2monnfitv4s4"
+    }
+  }
+}
