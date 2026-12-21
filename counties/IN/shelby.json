@@ -1,0 +1,12 @@
+{
+  "county": "shelby",
+  "state": "IN",
+  "fips": "18145",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeera5kqwfapexwbwrq5h655y6z3ygzvf4g4hfkqfnfv64ve4ie2d252q",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreiatwvgraroxppxinp73djdzpzjdhuinakzjmmtgrjc33k2njfqxxu"
+    }
+  }
+}
