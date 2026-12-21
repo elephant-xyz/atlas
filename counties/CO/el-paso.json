@@ -4,9 +4,9 @@
   "fips": "08041",
   "groups": {
     "county": {
-      "cid": "baguqeerata4aarehe2mxy62iaoxjt3qbrht5yu2c2isylrqh3rfkvviyf6ra",
+      "cid": "baguqeerabta5qzujofcz4kobzp462tfnjoo52bnzxza7hglxl3uo2zenk2wq",
       "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
-      "tables": "bafkreihx3fgk3rqkfe3gopelcpzbjfidu4spkzfmmswk7zaiw2popg5u7m"
+      "tables": "bafkreibyvcl4m7huhy4bzsufhmqo4q5zrdgcxkjjryrgpqqan7qfymdtre"
     },
     "property_improvement": {
       "cid": "baguqeeraw4arz3dhxigob25uwfefggwt3q5cxzpvfsxl6ol3l3yr2wk3ha4q",
@@ -14,14 +14,14 @@
       "tables": "bafkreib3di4w744zaenelsyyrzbtiamqsyz7zbwintyr5s7idiswbc2oxe"
     },
     "sales_history": {
-      "cid": "baguqeerahidkalfmpvom3n66pz7cy2wr6p2gqlcxfladfra5242jtstfvirq",
+      "cid": "baguqeeramwnho5btbrytj5bk4cr2iabuzopsloxmqii4iv64a3zctxhanohq",
       "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreifuf74dig26se7mr5jwifah4dpafpvcrozdtf2l47g7hvudc7fwnm"
+      "tables": "bafkreicldsoyreokmmuhicdl4y5dlkqj43vgv7pfb2sdsmvi4pwteenzxq"
     },
     "tax": {
-      "cid": "baguqeeracpzaqnzyyac3qmnpne7mjhyfpr76zxc5z5zsip2g3e23adiwir7a",
+      "cid": "baguqeeraxktzhguddpmkgwevmhbkxsyacbvxkcyi6uoqpzvi2hm3pwveof2q",
       "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
-      "tables": "bafkreida43sa4rutmajxeokrtgyzvvvsr7o7sgjqphjavinlsxxaryfvlq"
+      "tables": "bafkreifraxjdaxidshqjcjazxgfo7c7jrmjpoiscqf6om7rswy6kmltlna"
     }
   }
 }
