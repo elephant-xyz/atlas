@@ -25,6 +25,11 @@
       "schema": "bafkreicyzywzwhmguojpi2otgrwsyi37le3u4lnavljbxu76cnrudxaxfu",
       "tables": "baguqeeraocwix4ukvvdvtt52qo3x3u3sfini7tmpqcyiywp76dl3b334lpga",
       "car": "bafybeib23b2lwf7nnh2scponwhpupzub3mvt2s5ixp4inqnwt6tkokt6pq"
+    },
+    "tax": {
+      "cid": "baguqeeratufztwlhwfbowwam4qxj2h57hnlqffezfizuestn5uhiggbmmeqq",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreibzqp4etj4ykr553osrtgplc237dmepnrdcxwrjpr3hjryd7qdeoe"
     }
   }
 }
