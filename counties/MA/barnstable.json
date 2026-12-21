@@ -1,0 +1,12 @@
+{
+  "county": "barnstable",
+  "state": "MA",
+  "fips": "25001",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraqciuovikexjugd6qzxj6ejcwrku3bumr55dzaoy3zo5rd2jo5u7q",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreicrqntbkdwwo4prklhyxk6vaouap6kk5xzqly5psalf257mfg5tgi"
+    }
+  }
+}
