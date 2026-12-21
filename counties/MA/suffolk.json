@@ -1,0 +1,12 @@
+{
+  "county": "suffolk",
+  "state": "MA",
+  "fips": "25025",
+  "groups": {
+    "county": {
+      "cid": "baguqeerahcjjafaw5tczk73wiv4qha6iq6dx2otwe33g6ox22sciolljuejq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreigijigcdtpo32p3nmenycfwfahw624rfy5o3nvv6j7dzr4q75rnru"
+    }
+  }
+}
