@@ -1,0 +1,12 @@
+{
+  "county": "lake",
+  "state": "OH",
+  "fips": "39085",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraujun4ksble4ybkw232bz3vjgnjuuh3noqvqn6emb5oepf3fgyhma",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreifyrkqarphv7siy5xyzhpwoyaje3m6hd2sy7s3ofmbsxgo4novdxm"
+    }
+  }
+}
