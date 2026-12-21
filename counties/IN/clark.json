@@ -1,0 +1,12 @@
+{
+  "county": "clark",
+  "state": "IN",
+  "fips": "18019",
+  "groups": {
+    "county": {
+      "cid": "baguqeera7k2xfd4p4qdyiicvywuu5n6ke2aid7abhvzimw7f3yjtjyjn3rwq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreihh54ml6gwele26pumtw3xxi3qlvpv4wtabstjq476yx3tep3r37i"
+    }
+  }
+}
