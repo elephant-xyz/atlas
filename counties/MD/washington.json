@@ -1,0 +1,12 @@
+{
+  "county": "washington",
+  "state": "MD",
+  "fips": "24043",
+  "groups": {
+    "tax": {
+      "cid": "baguqeera5cxnrbdfv3n3sp2ax46rly2buiqr2z3edzkhyd3mnhb7uos763qq",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreicvsduqfajoc3myh6nagnisxprh7auqtcjlh6t7k6trfynkxsdb6e"
+    }
+  }
+}
