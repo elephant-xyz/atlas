@@ -1,0 +1,12 @@
+{
+  "county": "haralson",
+  "state": "GA",
+  "fips": "13143",
+  "groups": {
+    "county": {
+      "cid": "baguqeera3dnykepifxnvncws7ykalc3mopc7l2kjtd5lvmyw4h3zm3wnau6q",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreidesohqawangj2en4zhaxeegljkcegc6cavfuzdnp3igksfzhwiiq"
+    }
+  }
+}
