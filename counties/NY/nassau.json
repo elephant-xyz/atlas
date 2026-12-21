@@ -4,10 +4,9 @@
   "fips": "36059",
   "groups": {
     "county": {
-      "cid": "baguqeeramzkynqbz5kjf7qq6vcd6zohagcegk44lwpl7drcqrtikpcvry5na",
-      "schema": "bafkreia6tjziby3upxmidymud5iusd32urrztslgrudkwysc7ydmxoekuq",
-      "tables": "baguqeeraj3saodwm7jk2bthn5eazb4ygd4eksiic3ki7txhpxvm2flwmjfrq",
-      "car": "bafybeichiwe72mltw5qrisazq3ho2mduo3zh5bskf7no7svfs7gfem7uni"
+      "cid": "baguqeeragnyux2wmzrqe6qqbjeuaaztocp7e6xb2rwogehw5zmnjwx27hccq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreibpf2cevjh3swmozlconmjwzrx7fvb5gqq2cffgaigu6xuvzcfhyi"
     }
   }
 }
