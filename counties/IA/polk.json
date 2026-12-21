@@ -1,0 +1,12 @@
+{
+  "county": "polk",
+  "state": "IA",
+  "fips": "19153",
+  "groups": {
+    "county": {
+      "cid": "baguqeera5sce4qbkrktwvhp5skyppba3kbdk2uub3fkptxmju2ibulbeq6kq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreif2z6ir4afjvhiidomnsmz7tovtescap2jeajmxi7pvtblmioiasi"
+    }
+  }
+}
