@@ -1,0 +1,12 @@
+{
+  "county": "oconee",
+  "state": "GA",
+  "fips": "13219",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraw4vewmwnab5yikw7x27pradyak5crgcht66wtkeydkxndkakr2zq",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreiafq4cfd3t4xwgmhrqka7kauzrwl7ocsf2pgnnq3yacg6hbjughnq"
+    }
+  }
+}
