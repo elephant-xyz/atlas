@@ -1,0 +1,12 @@
+{
+  "county": "bristol",
+  "state": "MA",
+  "fips": "25005",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeragqy3m3wmcjajj3r3gympkj5xwoe6rgfmwsde4arsadajttmncaga",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreigte6sniknhos2jwtlrczukayapu3dyqo4xpgj33zhgs2sg7kbpye"
+    }
+  }
+}
