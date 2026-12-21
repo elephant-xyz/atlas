@@ -1,0 +1,12 @@
+{
+  "county": "barnstable",
+  "state": "MA",
+  "fips": "25001",
+  "groups": {
+    "tax": {
+      "cid": "baguqeera4ocmdnj4kwnepe25mc4sf2opm6jax3rbp4ih2zmo6kb3pjqqmopa",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreibkfrwz24hphdbtsan6gvpinc2bc4dtg2rt3xbxbw6tc33bbupu5i"
+    }
+  }
+}
