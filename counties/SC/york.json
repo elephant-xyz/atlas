@@ -1,0 +1,12 @@
+{
+  "county": "york",
+  "state": "SC",
+  "fips": "45091",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraelsz4kbzlmsh7i4m7xdn2ajzyjtuybil2agerkxlnfto7tepx6lq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreic4szn2xyisyyfjsvr2xdfep4ijqtjndumcl7jhuq5us3l3ik4xgq"
+    }
+  }
+}
