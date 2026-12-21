@@ -1,0 +1,12 @@
+{
+  "county": "pike",
+  "state": "GA",
+  "fips": "13231",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeerarudak7kxkc3naexxxrgswe7cfs2u6r6x4somm6zqy3toecheuvjq",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreigwq4ze3rqu6uelmg4lpxkl2ld5hdeup2msydn4iu7jzb2egbp4g4"
+    }
+  }
+}
