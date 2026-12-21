@@ -1,0 +1,12 @@
+{
+  "county": "morgan",
+  "state": "IN",
+  "fips": "18109",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraf24f2z37ykgysfyujovds5dchrjvqbwnvtl3d4y5xbobx6mm4gvq",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreib2cenpfocqr4hafjyo4vgjafzqkxwi3jxyk3kxmcgj6hdcambtby"
+    }
+  }
+}
