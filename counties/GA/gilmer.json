@@ -1,0 +1,12 @@
+{
+  "county": "gilmer",
+  "state": "GA",
+  "fips": "13123",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraeaz3ruz42lm5mxnm6anoivvyxvvvywm3owx2tnjfwymtpgzwac4a",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreicp4454xxmyu6u7lgumxomwjxuho5pbqgtul5jqedwfjwqoupp4yy"
+    }
+  }
+}
