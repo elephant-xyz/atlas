@@ -1,0 +1,12 @@
+{
+  "county": "morgan",
+  "state": "IN",
+  "fips": "18109",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraeu3zi2idjacccg3xolvjpt5sh3gt3y45ffz5zflyxtjc6nltf43q",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreie2zzmavzcqegd7itmaetdil3a35p3737wlayhenpy436tpul7bxm"
+    }
+  }
+}
