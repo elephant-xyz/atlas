@@ -1,0 +1,12 @@
+{
+  "county": "richmond",
+  "state": "GA",
+  "fips": "13245",
+  "groups": {
+    "county": {
+      "cid": "baguqeeralhluxk5zevmqvcen2n5cvqczuphtfiwehxcmuey3erudusffb5qq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreicpgjxje6leb7p5jyaoilp2aadgfk2vmzb7fj54simgr4ovjhvhqa"
+    }
+  }
+}
