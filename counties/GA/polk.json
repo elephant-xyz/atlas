@@ -1,0 +1,12 @@
+{
+  "county": "polk",
+  "state": "GA",
+  "fips": "13233",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraj4pf4uzey5storj3a7ozbysjx6imvri4iadxbyttzo2uet77vkdq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreib5ds75afsvdd7jtawdjl7dlsxdors6pn7m277p4x52zvyobxur7m"
+    }
+  }
+}
