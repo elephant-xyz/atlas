@@ -1,0 +1,12 @@
+{
+  "county": "white",
+  "state": "GA",
+  "fips": "13311",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeravyfp4fezfrnjit2tqubibilyi6sid3jhghuyf3d2e43w36olve7q",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreieym5dur45ftpyj4mrrp7fwio66qk7bf2oim2fzywb5b2vs2tvsne"
+    }
+  }
+}
