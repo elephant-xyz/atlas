@@ -1,0 +1,12 @@
+{
+  "county": "allen",
+  "state": "IN",
+  "fips": "18003",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraulr3kgltscqlzphdsr7zt3w3iz3sugmbnqhlwri5z7zw2kldnoua",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreid5yiny2zjpfskznaugxeg7ivvjlip3utsubffwhtf43yiltrj7gi"
+    }
+  }
+}
