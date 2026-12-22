@@ -1,0 +1,12 @@
+{
+  "county": "jefferson",
+  "state": "MO",
+  "fips": "29099",
+  "groups": {
+    "county": {
+      "cid": "baguqeera7bbll7ntk66vgdubrgcog4ap4dyk5p754jdcxg6otlaos6prbb4a",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreigkemvsbkcdzw5kcbkd2iv7m6h4chc72pzhfou4ilblid2pwvtdgi"
+    }
+  }
+}
