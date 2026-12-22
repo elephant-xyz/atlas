@@ -1,0 +1,12 @@
+{
+  "county": "lehigh",
+  "state": "PA",
+  "fips": "42077",
+  "groups": {
+    "property_improvement": {
+      "cid": "baguqeeracmup35q5h7wo7ub6abscytrjm2emlfokkovmm57xdkvnxr2s3tna",
+      "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+      "tables": "bafkreifv4nny5qksksvrx5z7ntigx2nsovca3lvglu6gaqbdyweaw6lvqa"
+    }
+  }
+}
