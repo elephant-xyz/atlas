@@ -1,0 +1,12 @@
+{
+  "county": "fannin",
+  "state": "TX",
+  "fips": "48147",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeerar4ihw2o6j3geoavbonc32hxogsu5xncgnjqgbo2z7eah526e2eia",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreiae7ofd6ws3hpor6z27ay2zdrdkerdtkk7w72chfu3jjgmcht5l3u"
+    }
+  }
+}
