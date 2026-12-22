@@ -1,0 +1,12 @@
+{
+  "county": "madison",
+  "state": "OH",
+  "fips": "39097",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraqskebejzekayhrz636uohxrgbi4ajquojbzqznkhv7mvtieexeaq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreie6p6nhqk7boefgwy3npg3edqgwamo7ea22f2jwn57e3iu6z3ivp4"
+    }
+  }
+}
