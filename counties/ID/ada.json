@@ -1,0 +1,12 @@
+{
+  "county": "ada",
+  "state": "ID",
+  "fips": "16001",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeracqpsqrsewr5u45zzu6p6rp5axgczavalfnsquabjrht5aqhtovka",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreidtck5g4ddlauaiminten7akwff7gxluhihrtdxbrsisnf2scmtqy"
+    }
+  }
+}
