@@ -1,0 +1,12 @@
+{
+  "county": "jefferson",
+  "state": "AL",
+  "fips": "01073",
+  "groups": {
+    "county": {
+      "cid": "baguqeerapqez5wz3hgcyjcec5x2pqbmlhuro24vyaoj6fvc3lgxjvv5iru7q",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreic7yxrpewqtkgwhtgvqahdqofwyp4my3vsr7igjkdhy5igooycijq"
+    }
+  }
+}
