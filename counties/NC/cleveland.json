@@ -1,0 +1,12 @@
+{
+  "county": "cleveland",
+  "state": "NC",
+  "fips": "37045",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraave6ugul6nrbldus2vyotanfvax2wtuqmyghmgn6hj62thgky42a",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreidec3rbgschhwrdptmqxtgoo5blwueezevwx56uesvmekyh6uc63m"
+    }
+  }
+}
