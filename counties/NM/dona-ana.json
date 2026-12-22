@@ -1,0 +1,12 @@
+{
+  "county": "dona-ana",
+  "state": "NM",
+  "fips": "35013",
+  "groups": {
+    "county": {
+      "cid": "baguqeera5dsy72fvnbij7zztlpyaz3zolnipf6yvqtwu6gjfugwg7tcdskzq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreicwqkv6zvcqfjaybhiuipucplcxwavgk4nknphg7zetrjyzipaqky"
+    }
+  }
+}
