@@ -1,0 +1,12 @@
+{
+  "county": "clayton",
+  "state": "GA",
+  "fips": "13063",
+  "groups": {
+    "county": {
+      "cid": "baguqeerawxgxlt4w4g2fkbwblnv4i3nqgfj2h564i3pex5t5flgrdootmrya",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreieyyeeldxqio7jeyb5dz2v6qt5fdy2mhehmdgxdbbgpovwdjskegi"
+    }
+  }
+}
