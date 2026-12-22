@@ -1,0 +1,12 @@
+{
+  "county": "guadalupe",
+  "state": "TX",
+  "fips": "48187",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeragd7a4xt7qlf2kmf4stt664j5uvrhjkeqduq7fziufmahetmrukia",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreie3k3mmarxjbvyebwxlgfplaadnfvpddvziko2e7kyguyirjwzwwe"
+    }
+  }
+}
