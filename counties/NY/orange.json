@@ -1,0 +1,12 @@
+{
+  "county": "orange",
+  "state": "NY",
+  "fips": "36071",
+  "groups": {
+    "county": {
+      "cid": "baguqeerazg3m32tek33pdavguqbz2csxj446nb3klymkcqdic7kdx5fy7zoq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreig55tjnd6qobpioxepxgaeyb6fi4ddhpi7nzoxwu66faehqqiilty"
+    }
+  }
+}
