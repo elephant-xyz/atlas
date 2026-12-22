@@ -3,10 +3,13 @@ name: validate
 on:
   # Every pull request: the ruleset on main requires this check, so a PR that
   # touches only docs or workflows must still report it (the scripts no-op).
+  # Drafts are skipped; marking one ready runs it.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 jobs:
   validate:
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

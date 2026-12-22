@@ -11,28 +11,25 @@ export function candidate(event, authors, get = api) {
   // Check both login and immutable account ID so a recycled name never inherits access.
   const trusted = user => Number.isSafeInteger(user?.id) && authors[user.login] === user.id;
   const run = event.workflow_run;
-  let number = event.pull_request?.number;
-  if (run) {
-    if (!trusted(run.actor) || !run.head_repository || run.path !== '.github/workflows/validate.yml' ||
-        run.event !== 'pull_request' || run.conclusion !== 'success') return;
-    // workflow_run.pull_requests can be empty for forks. Look up the exact source branch.
-    const head = encodeURIComponent(`${run.head_repository.owner.login}:${run.head_branch}`);
-    const matches = get(`pulls?state=open&base=main&head=${head}`).filter(pr =>
-      pr.head.repo?.id === run.head_repository.id && pr.head.sha === run.head_sha);
-    if (matches.length !== 1) return;
-    number = matches[0].number;
-  } else if (event.action !== 'ready_for_review') return;
+  if (!run || !trusted(run.actor) || !run.head_repository || run.path !== '.github/workflows/validate.yml' ||
+      run.event !== 'pull_request' || run.conclusion !== 'success') return;
+  // workflow_run.pull_requests can be empty for forks. Look up the exact source branch.
+  const head = encodeURIComponent(`${run.head_repository.owner.login}:${run.head_branch}`);
+  const matches = get(`pulls?state=open&base=main&head=${head}`).filter(pr =>
+    pr.head.repo?.id === run.head_repository.id && pr.head.sha === run.head_sha);
+  if (matches.length !== 1) return;
+  const { number } = matches[0];
 
   const pr = get(`pulls/${number}`);
   if (pr.state !== 'open' || pr.draft || pr.base.ref !== 'main' || !trusted(pr.user) || !pr.head.repo) return;
   const sha = pr.head.sha;
-  if (sha !== (run?.head_sha ?? event.pull_request.head.sha)) return;
+  if (sha !== run.head_sha) return;
 
-  // Recheck the latest run, including when a validated draft is marked ready.
+  // Recheck the latest run: a newer push may have started another.
   const { workflow_runs: [latest] } = get(`actions/workflows/validate.yml/runs?event=pull_request&head_sha=${sha}&per_page=1`);
   if (!latest || latest.conclusion !== 'success' || latest.head_sha !== sha ||
       latest.head_repository?.id !== pr.head.repo.id || latest.head_branch !== pr.head.ref ||
-      !trusted(latest.actor) || (run && latest.id !== run.id)) return;
+      !trusted(latest.actor) || latest.id !== run.id) return;
 
   const files = get(`pulls/${number}/files?per_page=100`, '--paginate', '--slurp').flat();
   // GitHub caps file listings at 3,000. Reject incomplete lists and renames across the boundary.

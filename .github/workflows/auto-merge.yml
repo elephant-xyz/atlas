@@ -4,31 +4,27 @@ on:
   workflow_run:
     workflows: [validate]
     types: [completed]
-  # A draft can finish validation hours before its author marks it ready.
-  pull_request_target:
-    branches: [main]
-    types: [ready_for_review]
 
 permissions:
   actions: read
   contents: read
   pull-requests: read
 
-concurrency: auto-merge-${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha }}
+concurrency: auto-merge-${{ github.event.workflow_run.head_sha }}
 
 jobs:
   inspect:
     if: >-
       github.repository == 'elephant-xyz/atlas' &&
       vars.AUTO_MERGE_AUTHORS != '' &&
-      (github.event_name == 'pull_request_target' ||
-       (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'))
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     outputs:
       number: ${{ steps.policy.outputs.number }}
       sha: ${{ steps.policy.outputs.sha }}
     steps:
-      # Both triggers are privileged. Only run code from main, never PR code or artifacts.
+      # workflow_run is privileged. Only run code from main, never PR code or artifacts.
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: refs/heads/main

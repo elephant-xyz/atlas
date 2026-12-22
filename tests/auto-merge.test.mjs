@@ -31,12 +31,9 @@ test('matches the validated SHA even when the run has no linked PRs', () => {
   assert.deepEqual(fixture().check(), { number: 9, sha: 'abc' });
 });
 
-test('a ready draft needs successful validation of its current revision', () => {
-  const { pr, latest, check } = fixture();
-  const event = { action: 'ready_for_review', pull_request: pr };
-  assert.deepEqual(check(event), { number: 9, sha: 'abc' });
-  latest.conclusion = null;
-  assert.equal(check(event), undefined);
+test('ignores events without a validate run', () => {
+  const { pr, check } = fixture();
+  assert.equal(check({ action: 'ready_for_review', pull_request: pr }), undefined);
 });
 
 for (const [reason, change] of Object.entries({
