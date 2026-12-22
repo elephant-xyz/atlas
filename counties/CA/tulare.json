@@ -1,0 +1,12 @@
+{
+  "county": "tulare",
+  "state": "CA",
+  "fips": "06107",
+  "groups": {
+    "county": {
+      "cid": "baguqeera225jjbgw4furmhvfcj5rjwozrslbx57xwae5ilwiyb7klhkt7wea",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreido5a5miysc2zbechd33nxv7qc2a6re7panrrq7bcyskzckd3p6im"
+    }
+  }
+}
