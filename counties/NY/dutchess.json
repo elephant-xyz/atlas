@@ -1,0 +1,12 @@
+{
+  "county": "dutchess",
+  "state": "NY",
+  "fips": "36027",
+  "groups": {
+    "county": {
+      "cid": "baguqeerakwcn3nqvzaw7nwcwjq5h6ctqh2bqze2fxctjo7262vu67s3f7wgq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreiabuli7ogwqd2zfq7iyyup2gyada6jrtcnmdqqyryihanhlq5iani"
+    }
+  }
+}
