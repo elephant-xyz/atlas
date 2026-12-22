@@ -1,0 +1,12 @@
+{
+  "county": "williamson",
+  "state": "TN",
+  "fips": "47187",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeera4m4k54qodlmvue26p57pykv3gljuuxmta772vc5qttr2jggkrj7q",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreiej42isacquwapqmb3gst7b5ophophey3r4zljgjoamseqsela35i"
+    }
+  }
+}
