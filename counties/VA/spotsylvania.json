@@ -1,0 +1,12 @@
+{
+  "county": "spotsylvania",
+  "state": "VA",
+  "fips": "51177",
+  "groups": {
+    "county": {
+      "cid": "baguqeerarnwiqavzjs45ovw7xws6coxc4jeu6uywiceplaxviogqivmqtmja",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreicszk5om62v4kjs5fkvt5dz7ckevusnzk7zuzwqgfpvrtj5m2w7iy"
+    }
+  }
+}
