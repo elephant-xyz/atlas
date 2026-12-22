@@ -1,0 +1,12 @@
+{
+  "county": "hays",
+  "state": "TX",
+  "fips": "48209",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeratjncf3cpy2yb77k4ppi6upuytksgtkqwl2gefi74ye7t2zudd6tq",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreicrq2fh4vfwm4znrhm4izbwv5ucoiyvf2b7x5zzl2emtg3fd6rkq4"
+    }
+  }
+}
