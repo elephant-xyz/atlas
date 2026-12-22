@@ -1,0 +1,12 @@
+{
+  "county": "mchenry",
+  "state": "IL",
+  "fips": "17111",
+  "groups": {
+    "county": {
+      "cid": "baguqeerazaaxwtivbwqnsyhz7taypoetdnyw5lytj25gqkzeokixgxttvvuq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreihtvm2qkevucttljhah6qoeovyytr7plm5hgqd534azjrn7wiqmim"
+    }
+  }
+}
