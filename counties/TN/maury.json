@@ -1,0 +1,12 @@
+{
+  "county": "maury",
+  "state": "TN",
+  "fips": "47119",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeerajimavd3lvikrnxzsvv2f4wetgyvy2b4delsroej2q3zphp3us57q",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreic76as6dilu2svgwaxtzbawkilujfb5ncvibcebdk6mfuonegmsrq"
+    }
+  }
+}
