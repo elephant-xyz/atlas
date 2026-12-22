@@ -1,0 +1,12 @@
+{
+  "county": "brazos",
+  "state": "TX",
+  "fips": "48041",
+  "groups": {
+    "county": {
+      "cid": "baguqeeras2xabs7rnlarlu237xsovn47f3ijt5vco53je734k65y4ulhzfzq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreia5fy6pz7ylsdxfpsak4dyw543f3gnkj5pf76lrgh42tmrtuxnt4y"
+    }
+  }
+}
