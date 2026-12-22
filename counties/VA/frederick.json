@@ -1,0 +1,12 @@
+{
+  "county": "frederick",
+  "state": "VA",
+  "fips": "51069",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraddebvjrs54of3sy542o3edmz2vrxpkogjvk6apfprgcq22h6oxqa",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreidtj25fap6vrc7dm2ud2fcgepbmfp7h3zki2tuqznpx44swbf7s3m"
+    }
+  }
+}
