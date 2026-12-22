@@ -1,0 +1,12 @@
+{
+  "county": "beaver",
+  "state": "PA",
+  "fips": "42007",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraewm44zlefrva73uyokqov2f3k3aao5n4mtptepzaklwr5suuzlpq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreierfn7qxtswnubiw6rzwtqr75c6my4e5dv3vozrxyhk3jyhlbbsxu"
+    }
+  }
+}
