@@ -1,0 +1,12 @@
+{
+  "county": "sampson",
+  "state": "NC",
+  "fips": "37163",
+  "groups": {
+    "county": {
+      "cid": "baguqeerazerdol5loqnolzsv5dwtoj457cypcoweygzhn4mt2cdxhm3eczaq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreigz3fgo72nwgtxnlgmutyirbbzuuxvqdxtistbe5tdgzvjs6nqaz4"
+    }
+  }
+}
