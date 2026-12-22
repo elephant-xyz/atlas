@@ -1,0 +1,12 @@
+{
+  "county": "dutchess",
+  "state": "NY",
+  "fips": "36027",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeracklhbdjsfp76vhydjov762wkeovenkn3a5cps46xswittk6kfhea",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreiazpbnyt55d4apvone3yai4xde4veqz2uooi7yyvpazen6iczo6oq"
+    }
+  }
+}
