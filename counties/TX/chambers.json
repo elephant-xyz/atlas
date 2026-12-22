@@ -1,0 +1,12 @@
+{
+  "county": "chambers",
+  "state": "TX",
+  "fips": "48071",
+  "groups": {
+    "county": {
+      "cid": "baguqeera3guxlcfqwv7utd32zbkkumhpxxabmalsn4afofgshqfdmnxyy34a",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreibllypoa4cdbpoedza4uxk3xfmqksbx2k6ma4iyqgao3dxcr5l6ta"
+    }
+  }
+}
