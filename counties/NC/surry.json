@@ -1,0 +1,12 @@
+{
+  "county": "surry",
+  "state": "NC",
+  "fips": "37171",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerakdmegxreyomcj4snvi4fxfhrdyigarifnhqvrxqg6b7a3v6c5dnq",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreicoutxh4lbczvifwubmy4ii2uevbzflqwagbyukl6p7dj6k6loiqa"
+    }
+  }
+}
