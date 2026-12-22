@@ -1,0 +1,12 @@
+{
+  "county": "valencia",
+  "state": "NM",
+  "fips": "35061",
+  "groups": {
+    "county": {
+      "cid": "baguqeeradpyxh7a3hqj42bcofehbj7d5ju2xlfaqkydvacuogqusfdmxxgma",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreia6wm7no7uzm4eb2zxwqlqugk32dny7urpkbygmyrdafr2pyovdui"
+    }
+  }
+}
