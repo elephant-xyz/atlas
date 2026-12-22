@@ -1,0 +1,12 @@
+{
+  "county": "waller",
+  "state": "TX",
+  "fips": "48473",
+  "groups": {
+    "county": {
+      "cid": "baguqeera6qfsibzgoxhxbckn3cqnq5alesrefu42fc66czhxvwbq2mb35dsq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreibsbjwt7mw23gjp2u2sx36cobkpmgxo6jlwzspfnpoxazs5lhkinm"
+    }
+  }
+}
