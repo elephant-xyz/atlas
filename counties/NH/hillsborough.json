@@ -1,0 +1,12 @@
+{
+  "county": "hillsborough",
+  "state": "NH",
+  "fips": "33011",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeraqm5juvgmzmq26z3y4bcwohsqrrvjk5v4sy76aaytlfkafiqqqziq",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreidn6qktnkhsmk5vivanqtnxtns3cljojj2b5eq7nymoaqvnd27tte"
+    }
+  }
+}
