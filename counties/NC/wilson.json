@@ -1,0 +1,12 @@
+{
+  "county": "wilson",
+  "state": "NC",
+  "fips": "37195",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraggjwxb2z5jzavw3qbh3djghnjwclgavcu3ytykkl7v2wfne4ldhq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreibvrfj3hxdxnrla56w4hy7d5hi6x4v4skjxwaeeqssglg3sjqj4oq"
+    }
+  }
+}
