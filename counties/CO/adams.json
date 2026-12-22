@@ -1,0 +1,12 @@
+{
+  "county": "adams",
+  "state": "CO",
+  "fips": "08001",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraajhen3p2rxeo3iingvcncd4rtwr572bopsmuhsmu2rg2ztquewha",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreibgtsammxmdckcvd7epsbzzrsxcqzch63orzuwkwwxdx5rttcr5ya"
+    }
+  }
+}
