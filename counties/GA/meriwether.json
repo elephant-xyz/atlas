@@ -1,0 +1,12 @@
+{
+  "county": "meriwether",
+  "state": "GA",
+  "fips": "13199",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerao5q7zgjxdapnwwpmvxvewjaos5msmvic3vqygembaljpg3mycoxa",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreictxa7urrw3dpcp5qa5myebgw4nsdduacms2eyo6al7mbnequmfh4"
+    }
+  }
+}
