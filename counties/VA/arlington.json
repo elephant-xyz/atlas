@@ -1,0 +1,12 @@
+{
+  "county": "arlington",
+  "state": "VA",
+  "fips": "51013",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraopt2plw7frr3msdnevq6derurbxkeezfivhs6cf2qhss3grzr3fa",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreibxuwtvni7yf5zi625ypwkzmfjfr2ryykat5xy325fahnsfx72jqq"
+    }
+  }
+}
