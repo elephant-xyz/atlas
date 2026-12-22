@@ -1,0 +1,12 @@
+{
+  "county": "licking",
+  "state": "OH",
+  "fips": "39089",
+  "groups": {
+    "county": {
+      "cid": "baguqeera4jfcdgjudcxj7gk3t2qwm7qu2vz6h2hxrianr6a7flz4vmu25dqa",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreib46dcdmiirxwkocbcgflnymcica7eohjnju466pnqttdhpilryci"
+    }
+  }
+}
