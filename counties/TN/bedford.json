@@ -1,0 +1,12 @@
+{
+  "county": "bedford",
+  "state": "TN",
+  "fips": "47003",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeranevgi5m7ctldwqtc4s76fuukbc2d36la77eyj5tx27gzqj7uz5aa",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreihxhgaftsfvebo2obq4spcwxjbrxb3yeygkk2si2vpshttddo7q3q"
+    }
+  }
+}
