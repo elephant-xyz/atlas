@@ -1,0 +1,12 @@
+{
+  "county": "christian",
+  "state": "KY",
+  "fips": "21047",
+  "groups": {
+    "tax": {
+      "cid": "baguqeera4p7sldq4qqjx52gx4237oi2bp2yo537ug3lzvgvt3c2za23rqwra",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreig66keauceqxbwtwcjkij7qmgcyl2ptgkiqyyhpgsfsj77dgmj75y"
+    }
+  }
+}
