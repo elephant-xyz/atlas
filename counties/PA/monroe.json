@@ -1,0 +1,12 @@
+{
+  "county": "monroe",
+  "state": "PA",
+  "fips": "42089",
+  "groups": {
+    "county": {
+      "cid": "baguqeerajfliiu2sqytg6jvaethi4yvkrg6fuci4aq2qfkw5n3puq5brelka",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreic4roi6bjriomcro24w4q4e7uy5aqzkbf62pmnzv3fh55ai6ythja"
+    }
+  }
+}
