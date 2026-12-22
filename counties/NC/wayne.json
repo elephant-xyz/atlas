@@ -1,0 +1,12 @@
+{
+  "county": "wayne",
+  "state": "NC",
+  "fips": "37191",
+  "groups": {
+    "county": {
+      "cid": "baguqeerak5i4f2dtg6f64eo433upnce7r4ofqpeom5eq3fmpdnf4elwgmdpa",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreic2qr66izthz2j7yspgss7dyr6n7rkxcfxifizrynzcrm4p64lt4m"
+    }
+  }
+}
