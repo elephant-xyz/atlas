@@ -1,0 +1,12 @@
+{
+  "county": "richmond-city",
+  "state": "VA",
+  "fips": "51760",
+  "groups": {
+    "county": {
+      "cid": "baguqeerasmxdqackp6dwobyqxp4uwircblty5arq4vrssi67zu7vb5ycc7xa",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreiek5j5kysax7lbj6qhkq3min3dkduk7zchymumyd2qltizwxkmnxi"
+    }
+  }
+}
