@@ -1,0 +1,12 @@
+{
+  "county": "medina",
+  "state": "OH",
+  "fips": "39103",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraoav23mxzmdzions7whwomyq4tbpyr7qsjhxyq767va6d6oxzdj5q",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreiftkh6c7wb56kreozrjjpdbvyowgngfxbwmbshy5yk6vq6ftikjnm"
+    }
+  }
+}
