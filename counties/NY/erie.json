@@ -1,0 +1,12 @@
+{
+  "county": "erie",
+  "state": "NY",
+  "fips": "36029",
+  "groups": {
+    "property_improvement": {
+      "cid": "baguqeeraxabqjnb7zzqi2gz5ckwqg7u7v3ulthwdrymxw7thyynxhtnamjvq",
+      "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+      "tables": "bafkreihudjepycdwuwkm6fksc6odhjiyiari5guxcjkig3nqdauvnb4ha4"
+    }
+  }
+}
