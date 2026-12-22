@@ -1,0 +1,12 @@
+{
+  "county": "livingston",
+  "state": "LA",
+  "fips": "22063",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeranvogfgg326etslas6j7l4zrsellvayrjdjomvmje3lieze5d4doa",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreih33ukas2fwt3ejztmff4apb6sarfgj567ripyksmw66yloqtonz4"
+    }
+  }
+}
