@@ -1,0 +1,12 @@
+{
+  "county": "new-hanover",
+  "state": "NC",
+  "fips": "37129",
+  "groups": {
+    "county": {
+      "cid": "baguqeerapple7lii2734zs3xpyuhbdvtxf34foy2xwc7iwdfcrbmi4njlf7q",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreihonspfykhf35o33hum2u2i36dacut3jarrmeg6ubphyg3l2uxqny"
+    }
+  }
+}
