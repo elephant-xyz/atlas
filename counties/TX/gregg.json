@@ -1,0 +1,12 @@
+{
+  "county": "gregg",
+  "state": "TX",
+  "fips": "48183",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeraaslhct2vk6ci53b7co4qy367ysolu2aed65bzsu4vd6wjqwn333a",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreiauo63bscuy4nxn65am3f5nvx7chaxzjakhtb76it6zepvxrvo33q"
+    }
+  }
+}
