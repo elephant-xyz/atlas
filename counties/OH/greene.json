@@ -1,0 +1,12 @@
+{
+  "county": "greene",
+  "state": "OH",
+  "fips": "39057",
+  "groups": {
+    "county": {
+      "cid": "baguqeerawdnzb3gtoxhxy5t4vg27pplpvga22t7xk7uyweebmgzkovhryheq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreid56yuwgfd64kfhoe357luk4vesphn5cmfb5kokx7wr44wkqtquiq"
+    }
+  }
+}
