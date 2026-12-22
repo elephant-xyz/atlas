@@ -1,0 +1,12 @@
+{
+  "county": "kitsap",
+  "state": "WA",
+  "fips": "53035",
+  "groups": {
+    "county": {
+      "cid": "baguqeerah5t65jok6qy6bbuveahr2ts3t6dlckhxjn66kuzgxxpt2carm7la",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreiad6v2sgaprm647qvl72ikojbhseix6ssp3zfu2labqqvwr4jivv4"
+    }
+  }
+}
