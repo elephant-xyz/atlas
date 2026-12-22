@@ -1,0 +1,12 @@
+{
+  "county": "porter",
+  "state": "IN",
+  "fips": "18127",
+  "groups": {
+    "county": {
+      "cid": "baguqeerae5pbhqtzyjfusex7awkyakqhrx6j5x6hux6jc7grntmireljiffa",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreidb5d3a7mfs57n7jhon6ge7yprkfmpg5ylyyfjl47yoipdqk3b45u"
+    }
+  }
+}
