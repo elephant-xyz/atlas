@@ -1,0 +1,12 @@
+{
+  "county": "weber",
+  "state": "UT",
+  "fips": "49057",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeracxeb5pb7qqkjzehle7fcg6qneyxyagv6qkcyvlk335gd7lyry75a",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreictpihygyaffndr7kyfyvukyiefov5jx246pta5dbk75aah4dmipy"
+    }
+  }
+}
