@@ -1,0 +1,12 @@
+{
+  "county": "troup",
+  "state": "GA",
+  "fips": "13285",
+  "groups": {
+    "county": {
+      "cid": "baguqeera35j5j5fm5kjrog5kxezu2nn7buqs2efcghurcnnkjoagzvfrsbba",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreif7nrfbk7iu6vwziwzzun6vqf4y66znoqw4grcgjx323j5expf5da"
+    }
+  }
+}
