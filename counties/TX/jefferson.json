@@ -1,0 +1,12 @@
+{
+  "county": "jefferson",
+  "state": "TX",
+  "fips": "48245",
+  "groups": {
+    "county": {
+      "cid": "baguqeerahhmcqoqzolgdorhahwmftj4dehiytfmyz7r3zae7ir3ie7sifmmq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreihze7ak5uiefe4io3ft2ymcny45awn5im5n4z5ahusx4anyzgbovu"
+    }
+  }
+}
