@@ -1,0 +1,12 @@
+{
+  "county": "monroe",
+  "state": "GA",
+  "fips": "13207",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeraoak3nvgyykhudbyq25i2zx2qlylliqsmvggwdyjckifzhivoa3ua",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreid3tb6cr4ji5br3hc7qnto6zw7mmsjhneum3uosgtufbng45snboe"
+    }
+  }
+}
