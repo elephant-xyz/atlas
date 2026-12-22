@@ -1,0 +1,12 @@
+{
+  "county": "thurston",
+  "state": "WA",
+  "fips": "53067",
+  "groups": {
+    "county": {
+      "cid": "baguqeerawbwllsxltheoclic5vo2bjhnkn3btuodetozshvswubevcckxjta",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreih3zpa6t4zrlvuwbfxbfumgjlj6hf6bfam6wsfhfjdodwevh7d7ou"
+    }
+  }
+}
