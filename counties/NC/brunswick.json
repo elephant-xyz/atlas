@@ -1,0 +1,12 @@
+{
+  "county": "brunswick",
+  "state": "NC",
+  "fips": "37019",
+  "groups": {
+    "county": {
+      "cid": "baguqeeransc4b7grpd7dtjq5ikxfukn4amb3zhxj7yf3zxq3f35t747ljrzq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreiabyzsngbybuqomlarjoaskdlmqqeno2tpi6rngvdii367owqkoyy"
+    }
+  }
+}
