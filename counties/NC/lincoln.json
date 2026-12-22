@@ -1,0 +1,12 @@
+{
+  "county": "lincoln",
+  "state": "NC",
+  "fips": "37109",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeera6hilzk7f4e3gnskhzjdriayraf66ft4ubizopnv4spcyrzbfmnla",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreify5tjugvfviswtiagb7rd7sy4og7mnm45wlkdnx6ax6clesiwacq"
+    }
+  }
+}
