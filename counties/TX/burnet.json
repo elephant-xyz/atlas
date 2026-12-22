@@ -1,0 +1,12 @@
+{
+  "county": "burnet",
+  "state": "TX",
+  "fips": "48053",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeraw5igbklmshku7brokv2mtg4w4m532g57kn67qgic76z57pdokija",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreibqmtbhmjfldcgrupz74j4xeylp7kyvgfht6i7tquiaezc5qerf2q"
+    }
+  }
+}
