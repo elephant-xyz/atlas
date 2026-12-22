@@ -1,0 +1,12 @@
+{
+  "county": "edgecombe",
+  "state": "NC",
+  "fips": "37065",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraxuksme4edpk7nwmobtcxdehpwcjy3jnjoa2moalhzu6hpkjwhfaq",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreickmcbncoqb5wpq4mvqcogfhcvpxi2imgxuzf3gjzv6vfhxmtrhfm"
+    }
+  }
+}
