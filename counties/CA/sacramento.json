@@ -8,15 +8,15 @@
       "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
       "tables": "bafkreie7r3j5ar4rhuz7umdku6bnk62wywfav5xbty46cog5be25sa673e"
     },
-    "sales_history": {
-      "cid": "baguqeeraqdomqemndovwa2ycfezwpdcewn7d5cp4tfnvfobaf65tfkrp5vta",
-      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
-      "tables": "bafkreiewo2y3rud2za5g7xqoxyka4oacp6gky7remzsvnxjo6nfulluvgm"
-    },
     "property_improvement": {
       "cid": "baguqeera5qsqzutmsxr5eus4b6r4ra23zuswvro7c7zn6pu6vo26ag7oesba",
       "schema": "bafkreievqlax2mtdyeqqyxmgm3zllj6w7oxshfpoenxjvyhr5ujo2fytwa",
       "tables": "bafkreicvjfkno7gmdxwbl3aarhmalj7jqark5d32vbv2zp77jbubvjmltu"
+    },
+    "sales_history": {
+      "cid": "baguqeeragfn5pfvbcvdyp3krn5jdd2unl2ef5ivh6lcwhsenuoc72wlb73xa",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreifqubr6klcwzf47cji2xq4vtizhn7txgvfgor5qewciurmczwnnk4"
     },
     "tax": {
       "cid": "baguqeerafbv6oqwnbfm6kn3kqvizbge4wiblemdaxsxrlu6ganzfq55krzka",
