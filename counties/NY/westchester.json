@@ -1,0 +1,12 @@
+{
+  "county": "westchester",
+  "state": "NY",
+  "fips": "36119",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerag6vxdzvax3jkpamdb5fbstptst4pxczrkzuc7ud7t6enjxsm5s3a",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreigw3mfm6jicxermpj5ml6rgc3rlugjbjrf77x47rre52wr7gumivm"
+    }
+  }
+}
