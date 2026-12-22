@@ -1,0 +1,12 @@
+{
+  "county": "sedgwick",
+  "state": "KS",
+  "fips": "20173",
+  "groups": {
+    "county": {
+      "cid": "baguqeera6256ynl2fcnjtyirxidohr4iqtww36owvnrndzjgeu57x3ds36za",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreihqfzh7x2auccorpwarbkmuvwa343p3agdrok7otm4xdtqjm524k4"
+    }
+  }
+}
