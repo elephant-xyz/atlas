@@ -1,0 +1,12 @@
+{
+  "county": "granville",
+  "state": "NC",
+  "fips": "37077",
+  "groups": {
+    "county": {
+      "cid": "baguqeeranqfjjo6gzooxbm4rlr3ypzx4l2cmryfmaco7xlnokkpshqra656q",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreidxsmgx4hrjwdxm5qu5hqxt6otwylre6zmjzvmlmtbdvmjwnzsyou"
+    }
+  }
+}
