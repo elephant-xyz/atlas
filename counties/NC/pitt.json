@@ -1,0 +1,12 @@
+{
+  "county": "pitt",
+  "state": "NC",
+  "fips": "37147",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeerajktmrva4j7gazgoaqaww3mgd3xqtktq4cfshx2xoycfm76ufoozq",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreibvlq23dj43l5xwbmubliw4eniwdrs6c26mqxgvrsdibt6ve4osfu"
+    }
+  }
+}
