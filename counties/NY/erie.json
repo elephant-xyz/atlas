@@ -1,0 +1,12 @@
+{
+  "county": "erie",
+  "state": "NY",
+  "fips": "36029",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeralgudplkq2u7l3iryfvt3i2c4o4bs6e7k5btb2ddtgjjadmjxyc7q",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreifsnoblflnuburaiimzxfc3orxhrq2aobb64n3uvbyskibjfano5y"
+    }
+  }
+}
