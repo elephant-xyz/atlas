@@ -1,0 +1,12 @@
+{
+  "county": "person",
+  "state": "NC",
+  "fips": "37145",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraoju4bxh7q6vyntbebh5wz5co2st25fmakvitrx77cclnbsxbcx5q",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreifnmoz3fnnvxk3ssgqxvnhhsnvszmx5xnrg6i6pjh72ibxxtwzsw4"
+    }
+  }
+}
