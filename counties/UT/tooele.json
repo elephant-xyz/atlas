@@ -1,0 +1,12 @@
+{
+  "county": "tooele",
+  "state": "UT",
+  "fips": "49045",
+  "groups": {
+    "county": {
+      "cid": "baguqeerawzuds4xytrb2ywc6cbl32rl6wqia2rkgjdojltigu55ektrzdjsa",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreicd3fxxlggqqlybsfzk62vaqlrwhfjzuw3emeet4nom3kim7eztey"
+    }
+  }
+}
