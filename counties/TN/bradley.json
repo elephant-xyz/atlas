@@ -1,0 +1,12 @@
+{
+  "county": "bradley",
+  "state": "TN",
+  "fips": "47011",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeera6urprdufk45uqykfjrlgey6czqyrrsqcqmwtouclyx4vmhcklbxa",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreigq6djsour74o23mfze4npbrzf6xmsy6xvav75i4eqmmejw4sss4q"
+    }
+  }
+}
