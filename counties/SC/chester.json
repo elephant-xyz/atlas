@@ -1,0 +1,12 @@
+{
+  "county": "chester",
+  "state": "SC",
+  "fips": "45023",
+  "groups": {
+    "county": {
+      "cid": "baguqeeracag5frbbzahnlj7g4fwtiic53qnvcv6nw6i56cveecozxtckwn2q",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreibes3vf5lpojk66gilt6keugyqqm5kxitjy3c2g27y542xzbkhctm"
+    }
+  }
+}
