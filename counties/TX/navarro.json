@@ -1,0 +1,12 @@
+{
+  "county": "navarro",
+  "state": "TX",
+  "fips": "48349",
+  "groups": {
+    "county": {
+      "cid": "baguqeera6j2msq3367ywi3ohjxybflk6mu4uatflidtu3cwe7okbyktidjwq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreigz4v7nehj437yy6bx63iz6t3iflryjg2s6hfdlpvvvu6sbnjll6e"
+    }
+  }
+}
