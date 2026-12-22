@@ -1,0 +1,12 @@
+{
+  "county": "rockingham",
+  "state": "NH",
+  "fips": "33015",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeravumpxzpf2cwup5bflmpqhpsthbuyd5fzew7nswjlqgtzsapm4uaa",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreie4m4isf7mzi4n2zun44zgl27sodnvyucngzgjr4z7kx7s4xkccs4"
+    }
+  }
+}
