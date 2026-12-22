@@ -1,0 +1,12 @@
+{
+  "county": "williamson",
+  "state": "TN",
+  "fips": "47187",
+  "groups": {
+    "county": {
+      "cid": "baguqeera3fv36ugw6xvjvu7tzekite7oujbc2detoh7sbr7wu3wkzg24itqa",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreidv67qhtjhcgbbtzqyoabsmqxcxj5towuwt3vrttquuqcmcsjvdea"
+    }
+  }
+}
