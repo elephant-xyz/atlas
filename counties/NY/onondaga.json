@@ -1,0 +1,12 @@
+{
+  "county": "onondaga",
+  "state": "NY",
+  "fips": "36067",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraldcwdetvwtersmijcfhacas6zs4btb267y6goeu7ms4lz6ozyzoq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreidtwb4asrezz5vckohp54slsqvbcfvh5tflnjyvuoobdu3w6a4iam"
+    }
+  }
+}
