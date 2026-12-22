@@ -1,0 +1,12 @@
+{
+  "county": "brazoria",
+  "state": "TX",
+  "fips": "48039",
+  "groups": {
+    "tax": {
+      "cid": "baguqeera3eqebufma53tgfzhzdoxrxpucq43uqw4z4gm7sxdo4ldaah7wseq",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreieswiipzkoq2h6qnfqfxly4hc3lwrug2ysbgtdul4y2liwqffbrhu"
+    }
+  }
+}
