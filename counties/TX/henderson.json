@@ -1,0 +1,12 @@
+{
+  "county": "henderson",
+  "state": "TX",
+  "fips": "48213",
+  "groups": {
+    "county": {
+      "cid": "baguqeerazdnvyk2zcldwa7dzlwnmkhjdr2rryqeb536hu5nzhhltxewdh5na",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreicm6lwxkj5xkc62ug477kpg7cs7kh6zyvxywteyi5s34ylksx4zr4"
+    }
+  }
+}
