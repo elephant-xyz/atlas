@@ -1,0 +1,12 @@
+{
+  "county": "portage",
+  "state": "OH",
+  "fips": "39133",
+  "groups": {
+    "county": {
+      "cid": "baguqeerap2ygwsvbwbw7swwk52o5ie2fudcu4k6xg2uyp76gy4wpvtaqqnbq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreiacb5t2eqdv53mcbol5aon2uqlsvktmbofea32loqub64exnhts44"
+    }
+  }
+}
