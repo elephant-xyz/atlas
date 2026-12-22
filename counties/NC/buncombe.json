@@ -1,0 +1,12 @@
+{
+  "county": "buncombe",
+  "state": "NC",
+  "fips": "37021",
+  "groups": {
+    "county": {
+      "cid": "baguqeerazntjuspm2ntsijisnfib77uxrn2byv2dubt3v5ifa23nheyap33a",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreigrym2ramihnkaonfhve5qhuhu77j7vqnm4arw646jhokq556zb6q"
+    }
+  }
+}
