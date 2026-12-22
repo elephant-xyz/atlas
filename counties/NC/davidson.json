@@ -1,0 +1,12 @@
+{
+  "county": "davidson",
+  "state": "NC",
+  "fips": "37057",
+  "groups": {
+    "county": {
+      "cid": "baguqeerathzcugxktc26q44xp7csxzexnelr74hnv7pucebasrtsspqklr6q",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreidc5napbdhyot4ibu6f2nezh2wqwgvfk7kzqozk724bysj7o4otm4"
+    }
+  }
+}
