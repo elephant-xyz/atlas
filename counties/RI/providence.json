@@ -1,0 +1,12 @@
+{
+  "county": "providence",
+  "state": "RI",
+  "fips": "44007",
+  "groups": {
+    "property_improvement": {
+      "cid": "baguqeeraaxppf34jic5i6zg4xkhw6ehq2nwy72dm5y5wgjr6ma2reqztwntq",
+      "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+      "tables": "bafkreiakt5bpeep4k2jpv4u5siuwnvudhsiawjlox5awcqr43zbca6lzsi"
+    }
+  }
+}
