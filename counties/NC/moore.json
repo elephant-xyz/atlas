@@ -1,0 +1,12 @@
+{
+  "county": "moore",
+  "state": "NC",
+  "fips": "37125",
+  "groups": {
+    "county": {
+      "cid": "baguqeerar2mzcymg7fevjat4iwpldwuz2udc3sv6qrtsjfty5iqyia6ryqiq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreigwalqbl4fk5q6bco7gqky64cdwnz4hueanqww2fhq4kncj4gjf6m"
+    }
+  }
+}
