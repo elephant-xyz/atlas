@@ -1,0 +1,12 @@
+{
+  "county": "leavenworth",
+  "state": "KS",
+  "fips": "20103",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraadxl62eaqknspt6zjhlojdou2cp43rbggsmcvw2mjz7q5frn7d7a",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreiehx3kavp2vgpthqvnk5xoksyfqc7cd6x26bx2c6db6tchzw3wg6m"
+    }
+  }
+}
