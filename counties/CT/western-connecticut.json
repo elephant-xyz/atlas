@@ -1,0 +1,12 @@
+{
+  "county": "western-connecticut",
+  "state": "CT",
+  "fips": "09190",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeerag5tujwufi4slkv2esqdlrsson4qzxc4nasfhqqsqvyifrzpnbk3a",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreicneh4shbhgfl3bkfa3twsj7egtripkzeho2kxv3ibsfxyej4iewy"
+    }
+  }
+}
