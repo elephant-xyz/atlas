@@ -1,0 +1,12 @@
+{
+  "county": "henderson",
+  "state": "NC",
+  "fips": "37089",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerapll5nnih3ylatsmq76j4xgo4tjl7nnjhhwh4kpewiomutxkhftla",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreidcg75cuokkhbsepexxhzy23xhcizd7byzunpa55pciqkyn4ooh2m"
+    }
+  }
+}
