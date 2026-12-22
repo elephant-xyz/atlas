@@ -1,0 +1,12 @@
+{
+  "county": "guadalupe",
+  "state": "TX",
+  "fips": "48187",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerats6a4m2nvujy3wu6r73e6s3kioq6x6sf3wa2nnx5goululqjlvna",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreid72t6zv3qtiu6ve2o7wnxkpvrkh43djxdusgqqgjqyjevgu4wvnq"
+    }
+  }
+}
