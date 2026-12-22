@@ -1,0 +1,12 @@
+{
+  "county": "washtenaw",
+  "state": "MI",
+  "fips": "26161",
+  "groups": {
+    "tax": {
+      "cid": "baguqeera5zdgeh4jyrahbz4mocxj7fdsekc2dkjssnml2duexdmbybytu4qa",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreig75vy3pyvsqaopbwmejsjype4qvyn654zhjecl26on6dnjhlt53m"
+    }
+  }
+}
