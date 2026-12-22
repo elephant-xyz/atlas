@@ -1,0 +1,12 @@
+{
+  "county": "pierce",
+  "state": "WA",
+  "fips": "53053",
+  "groups": {
+    "county": {
+      "cid": "baguqeerac35q7czlv4bagh7zhntwkkrf3ymmu5am6mjtq5kbaqzrus4jal6a",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreibwgw5r2g3yyymhzixszasqsyu5brtuuqbe7t6qvanfh2zmooigba"
+    }
+  }
+}
