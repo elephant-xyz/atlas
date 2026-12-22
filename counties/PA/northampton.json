@@ -1,0 +1,12 @@
+{
+  "county": "northampton",
+  "state": "PA",
+  "fips": "42095",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeratg2dwpwd5fv7lzbrvfcznvbdeqq4rlz4pnujzdcdpnggztuzc6za",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreida3mj3sipitgi4nw5n4acgmkuuuxikhjcfkqhy6ie6yyl3ycpmgm"
+    }
+  }
+}
