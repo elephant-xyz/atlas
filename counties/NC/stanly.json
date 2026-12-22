@@ -1,0 +1,12 @@
+{
+  "county": "stanly",
+  "state": "NC",
+  "fips": "37167",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraj4hm5dkehzrnqrdhslpg74kf3prjw5ti5izkqsf6yt6ulk7rxqia",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreiblv6uyz26ieu7h4mal7hwtho5bk7nowzpgdzanjcgcqz3orwlkr4"
+    }
+  }
+}
