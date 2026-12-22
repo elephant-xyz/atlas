@@ -1,0 +1,12 @@
+{
+  "county": "atascosa",
+  "state": "TX",
+  "fips": "48013",
+  "groups": {
+    "county": {
+      "cid": "baguqeerauqqchchoozour5bmldfwq6shmtaptgemocvg3nyfrltkc4oi3oya",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreiafwazi6x3dtb756hv3xaetduy6zercszpjl6qvcyejwtizk6yhpy"
+    }
+  }
+}
