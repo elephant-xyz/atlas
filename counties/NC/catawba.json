@@ -1,0 +1,12 @@
+{
+  "county": "catawba",
+  "state": "NC",
+  "fips": "37035",
+  "groups": {
+    "county": {
+      "cid": "baguqeeram4uq4224jasiwqaw3fkgnm24dqlkt352fxe6lr6reynh6ge4rj5q",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreib22c7ozhkzpt437qc3amkmac6jymm24pkup2qvwpta5pvf5pnmoy"
+    }
+  }
+}
