@@ -1,0 +1,12 @@
+{
+  "county": "brazoria",
+  "state": "TX",
+  "fips": "48039",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeera2enoodmwy5adizsb325mlarzoiq3f6hsiex27dr2q72ub3dislka",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreihjmwlcbhcq6anrzbuedgg2nztxopuuaiotwfjsawy2knecxdckpy"
+    }
+  }
+}
