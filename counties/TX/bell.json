@@ -1,0 +1,12 @@
+{
+  "county": "bell",
+  "state": "TX",
+  "fips": "48027",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeraarylltlicfoap6hp4g7ejlztp6vple4bs3gkpzf6kde2csnhylua",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreig7pzzs5jlgjgzel4n7fygwnd3c4i4uvanmz4ne4i3rnu5vvwxbaq"
+    }
+  }
+}
