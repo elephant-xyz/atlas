@@ -1,0 +1,12 @@
+{
+  "county": "desoto",
+  "state": "MS",
+  "fips": "28033",
+  "groups": {
+    "county": {
+      "cid": "baguqeera4y4lyedvn3ivo7afxhvfocmzxvfjng7buqnxoyrc2fedfgb6usdq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreid4olaljrkef7jnaxoqdzthf2bye3vc7rmuwlbrzvhz6jri4qpzry"
+    }
+  }
+}
