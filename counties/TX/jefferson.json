@@ -1,0 +1,12 @@
+{
+  "county": "jefferson",
+  "state": "TX",
+  "fips": "48245",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraq3ytcn6qawntlzfvbhbcrtthfpjarbht7tpi2ldkg5p4yxogif7a",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreihoaaaxalvgntnbpzq2y7gwcbq3ocmacprgp27s5iflnk24ktgegu"
+    }
+  }
+}
