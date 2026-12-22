@@ -1,0 +1,12 @@
+{
+  "county": "snohomish",
+  "state": "WA",
+  "fips": "53061",
+  "groups": {
+    "county": {
+      "cid": "baguqeera4svjpyrdtqq56sj2r6nafq36pnmmpv7alusos5m47z4k32yu5twa",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreiervhj3zr64gwkllfit2rbte2ip7z2g3qk2p7abmpxusm6lwjtq4y"
+    }
+  }
+}
