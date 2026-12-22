@@ -1,0 +1,12 @@
+{
+  "county": "medina",
+  "state": "TX",
+  "fips": "48325",
+  "groups": {
+    "county": {
+      "cid": "baguqeeragqkhdxw3b4l5zmvlohssaa7j4hxfrnnjqqlodtdjbr5xcddixpzq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreihjytnjbroe63ctqo6e6bf2olrkw5wi6of4ktanrbi4ek4pytsyd4"
+    }
+  }
+}
