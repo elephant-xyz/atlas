@@ -1,0 +1,12 @@
+{
+  "county": "chatham",
+  "state": "NC",
+  "fips": "37037",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraxfbkynt4y6yvuls6ulmbg3slrxv6d4rgmubvrtaxx7ueepc47fwa",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreih5olgazzykibage7dyzw2rwtxudzfabor5kvg3pd4swke55speyi"
+    }
+  }
+}
