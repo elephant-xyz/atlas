@@ -1,0 +1,12 @@
+{
+  "county": "hillsborough",
+  "state": "NH",
+  "fips": "33011",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraff5etjmg7en7blbt66s2ozjlx2usoxnds2yhdx4qdgmtgo4vjidq",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreiaq4gkpmuatshmvanztwhwqtanotuhmj7jh5vanv64u4ocdmk7hya"
+    }
+  }
+}
