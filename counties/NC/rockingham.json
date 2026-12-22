@@ -1,0 +1,12 @@
+{
+  "county": "rockingham",
+  "state": "NC",
+  "fips": "37157",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeerakhxpylwlqvayroscpwo5yvrqtw2jpmt4ukskihs3jijc7iqxj4wa",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreicdhlc63ur53w5hkgexmd5polffzpvfpqwbooprcjxbeywxgi7s6y"
+    }
+  }
+}
