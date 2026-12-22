@@ -1,0 +1,12 @@
+{
+  "county": "cameron",
+  "state": "TX",
+  "fips": "48061",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeerajgyks65hhccfdcqvz4zcn44z35voxljbgarrmo7o5mqnbkzfmf7a",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreibwhoop4gdtbrkms5rv4rx3lchrhxrvs6dkvy5gzj7s7oszcngdcu"
+    }
+  }
+}
