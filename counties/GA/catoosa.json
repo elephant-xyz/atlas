@@ -1,0 +1,12 @@
+{
+  "county": "catoosa",
+  "state": "GA",
+  "fips": "13047",
+  "groups": {
+    "county": {
+      "cid": "baguqeera6waeurdvaippgyun76smwwbv6szti4xri34wefuocyrdeyxqt3ma",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreibu4wm6vobeiwqizs2iahq557pvmeegjmnsvu2uqfkb66vdo36xne"
+    }
+  }
+}
