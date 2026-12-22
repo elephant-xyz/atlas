@@ -1,0 +1,12 @@
+{
+  "county": "johnston",
+  "state": "NC",
+  "fips": "37101",
+  "groups": {
+    "county": {
+      "cid": "baguqeera7a77k36bxn777hlq7mbzqipv4pyn65daaycdjoypul4hjrsiv2xq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreictfyk7zsoal2ezxab2txucykgi6y72vx7t7ejwrhfx4gt5pqxe7q"
+    }
+  }
+}
