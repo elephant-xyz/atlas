@@ -1,0 +1,12 @@
+{
+  "county": "henderson",
+  "state": "NC",
+  "fips": "37089",
+  "groups": {
+    "county": {
+      "cid": "baguqeera4lyrghja443vp2r5z7oynvusem56mblwtprh66462djsjcdthwya",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreibm7ohtwqxocnj4kjg5b7erjk3cha3aghqm7fzazkn5mxwbrlwlcy"
+    }
+  }
+}
