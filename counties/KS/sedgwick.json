@@ -1,0 +1,12 @@
+{
+  "county": "sedgwick",
+  "state": "KS",
+  "fips": "20173",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeracw5vrxptq5z4p2adjxc7kfrjbfzbegsgv7ltctiacedrialdcxfq",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreif35hymxbk4ptggceitqel67cy3gea2z5zvlkirx6n4tg473chd2a"
+    }
+  }
+}
