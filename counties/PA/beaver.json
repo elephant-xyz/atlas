@@ -1,0 +1,12 @@
+{
+  "county": "beaver",
+  "state": "PA",
+  "fips": "42007",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerawedh6p4pypcxiiowzyvprjcm2sf6vtjveyyno2ex6yjjq3lxhgiq",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreib5axjjttebhpdml7ntipklheaguyefyyq6safiy33z76de3nw32m"
+    }
+  }
+}
