@@ -1,0 +1,12 @@
+{
+  "county": "comal",
+  "state": "TX",
+  "fips": "48091",
+  "groups": {
+    "county": {
+      "cid": "baguqeera7m3attdhdpdhxia3hy6ihycqg47cltv2jr7tscfidverafjzgvca",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreic2hnegm47ad55gixizcmfpauwryidbkc74albx7ttshbguuqwjby"
+    }
+  }
+}
