@@ -1,0 +1,12 @@
+{
+  "county": "macomb",
+  "state": "MI",
+  "fips": "26099",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraongs7grl32g3msfsw56nkhlyblyrkfdhrgbe525cjjv4zmuh2l6a",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreif64yhngapbhh4k7rl6ctfsam6s54mkh7d3jsbdn3p5xv6dgy56iu"
+    }
+  }
+}
