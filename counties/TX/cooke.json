@@ -1,0 +1,12 @@
+{
+  "county": "cooke",
+  "state": "TX",
+  "fips": "48097",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraep2bvku5gpjshcsznzpxeleciwpwtprw26slvkwtudu6o6jpax5a",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreicg33vpxm5knux2rowmj5omkmb6wvctbxeat3yckd44fd3pvrow2a"
+    }
+  }
+}
