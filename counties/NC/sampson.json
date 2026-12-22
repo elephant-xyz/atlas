@@ -1,0 +1,12 @@
+{
+  "county": "sampson",
+  "state": "NC",
+  "fips": "37163",
+  "groups": {
+    "tax": {
+      "cid": "baguqeera3h2glgscerlf3czv2ntxgxqmtdf7tpolygj5bmmtiio3kd2ohjrq",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreifriej7k3mjhse3nuxvaw63hugqxduirep5zajcg4cc4a3ea45sxy"
+    }
+  }
+}
