@@ -1,0 +1,12 @@
+{
+  "county": "aransas",
+  "state": "TX",
+  "fips": "48007",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerab2n7oansw6fiajt5vf6mlxv3wojqv5nyaerzjmsvylm5irupac4a",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreidutc2tingketo3v4omfqiuyanzfb5kszcpqnqztb5nek22dscu6q"
+    }
+  }
+}
