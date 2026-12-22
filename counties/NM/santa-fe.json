@@ -1,0 +1,12 @@
+{
+  "county": "santa-fe",
+  "state": "NM",
+  "fips": "35049",
+  "groups": {
+    "county": {
+      "cid": "baguqeerapcav3vlizhak24juxu67uwxqnmlcamiv5ghzean7skygabhqqbcq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreihkqildglqkxfhp2djjf7ejy4h55nnycns7j3krwemewklcmnkp2m"
+    }
+  }
+}
