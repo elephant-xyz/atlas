@@ -1,0 +1,12 @@
+{
+  "county": "oconee",
+  "state": "SC",
+  "fips": "45073",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraq4brmzsvdc7mncvvt4sb4bqjloei7jdan7tqfzvv3ujfn3l5rwqq",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreiexk4m7ysxezqrdyhns3s73ryrjzth4kvfuu6lt4yixx72zs7qur4"
+    }
+  }
+}
