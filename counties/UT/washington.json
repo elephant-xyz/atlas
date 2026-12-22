@@ -1,0 +1,12 @@
+{
+  "county": "washington",
+  "state": "UT",
+  "fips": "49053",
+  "groups": {
+    "county": {
+      "cid": "baguqeerak73mlp46z5dq7zr4newuctdforwy67v7i326vggg2vhbx62cvdsq",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreibothfb5hprp22djtzuwnnw6xsxrxsaksujbt7pinrnmwoeyj7wpe"
+    }
+  }
+}
