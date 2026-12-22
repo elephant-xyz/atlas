@@ -1,0 +1,12 @@
+{
+  "county": "vance",
+  "state": "NC",
+  "fips": "37181",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraohyg4hzhi6txqfdqpcitwab2jtzn677egh4jw3rzpqxwbfpw6cea",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreihx7zqk5wy43gqgyg5xlrqktlpq76mzzprfkbumvxkiqawwdhrj5y"
+    }
+  }
+}
