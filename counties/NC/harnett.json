@@ -1,0 +1,12 @@
+{
+  "county": "harnett",
+  "state": "NC",
+  "fips": "37085",
+  "groups": {
+    "county": {
+      "cid": "baguqeerafohhjetgxr27t4g63oovysw2pgysp2b7cptttn7qlla6lqa2ndua",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreifuzhfw2wko4gdo5czhcykiqrob62zqogsursondt7747ee5ujcki"
+    }
+  }
+}
