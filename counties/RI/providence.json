@@ -1,0 +1,12 @@
+{
+  "county": "providence",
+  "state": "RI",
+  "fips": "44007",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraemnldmrgpmxdbmkqic65shu4frg772fijft647gpbulc73nrtcyq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreie6nfjspxlmss5ygwf4qh7srrrvh2c6y2k3zsfbnd5uz7wtpo5uv4"
+    }
+  }
+}
