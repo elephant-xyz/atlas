@@ -1,0 +1,12 @@
+{
+  "county": "hood",
+  "state": "TX",
+  "fips": "48221",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeraxahck7mttlj5igosqa7onhjshj4irp6xjglcxy4vathv5p7pyvua",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreicdhtborazuvy2iqhbk35ms2tpt2digovwx47bplc7hjwcquweo24"
+    }
+  }
+}
