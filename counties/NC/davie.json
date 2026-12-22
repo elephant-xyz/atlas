@@ -1,0 +1,12 @@
+{
+  "county": "davie",
+  "state": "NC",
+  "fips": "37059",
+  "groups": {
+    "county": {
+      "cid": "baguqeeragahrng25oftwwi2vh4z4y2l27xjgl5xomakr2kpmricbooqemh7q",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreia2ibkcwmb2ptqemdg4uynwafy2t6dimoco34o7axo35hbvzm27l4"
+    }
+  }
+}
