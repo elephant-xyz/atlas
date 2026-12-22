@@ -1,0 +1,12 @@
+{
+  "county": "dane",
+  "state": "WI",
+  "fips": "55025",
+  "groups": {
+    "property_improvement": {
+      "cid": "baguqeerad3br3e65cjdyidzbw4lqqcohmfa3tofauqing63q5bbxyfectz7q",
+      "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+      "tables": "bafkreiariappajsgenitg5tlseu3igo4zgcgx4jiqdtmbjbcoa722ayo7y"
+    }
+  }
+}
