@@ -1,0 +1,12 @@
+{
+  "county": "florence",
+  "state": "SC",
+  "fips": "45041",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeerapj4hsdusqx7l5rs5tdit6yruosdd7ql24kejhp3tpcqbxlvnq5ka",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreihzfazmysnfrnpg5bpajnhemsxyijmomgoptqlskbbvxhxtintlre"
+    }
+  }
+}
