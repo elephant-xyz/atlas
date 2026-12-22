@@ -1,0 +1,12 @@
+{
+  "county": "newport-news",
+  "state": "VA",
+  "fips": "51700",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraz7bxtyzng64hohu4mhqduiiq4voug2lslsbvklx3bed5clxbhvgq",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreib4753zu7gkr4ihxvhukuxqqyg37czv5iqi5u6d5gwoifybdquatu"
+    }
+  }
+}
