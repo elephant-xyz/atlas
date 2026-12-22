@@ -1,0 +1,12 @@
+{
+  "county": "livingston",
+  "state": "MI",
+  "fips": "26093",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeralrshtjxnhrhmf32y6szworovynbaazbk6yschol7vshegk2gwdzq",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreiax6oivarpgxafou4wzfrqr7hzywn36ku35rx6frwbsdaxc2y5ts4"
+    }
+  }
+}
