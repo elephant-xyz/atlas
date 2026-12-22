@@ -1,0 +1,12 @@
+{
+  "county": "nueces",
+  "state": "TX",
+  "fips": "48355",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeradokfajidakl6m3y5smkmncwuqgpyb6mn6tsrivbgqaopaptban3q",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreiezpgu673q7xn4h2qybfipsy3fh3gupbrh3lwtopxazh3joofk5ei"
+    }
+  }
+}
