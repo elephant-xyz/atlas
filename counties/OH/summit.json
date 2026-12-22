@@ -1,0 +1,12 @@
+{
+  "county": "summit",
+  "state": "OH",
+  "fips": "39153",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraohfa2bh2gs7lukki3l4de64oqynnf42avamwmfflda6fjy26hhda",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreiakcn3we2cljh4lwqnhxedja57vtrsaykw5owclru646x4zrihin4"
+    }
+  }
+}
