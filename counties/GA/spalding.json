@@ -1,0 +1,12 @@
+{
+  "county": "spalding",
+  "state": "GA",
+  "fips": "13255",
+  "groups": {
+    "county": {
+      "cid": "baguqeerausduve3bydrcc4znriyff5a6vtqd4pgs2v2w7nkhebm64zsmpx4a",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreicilecdr3tsull7uv5xxl6xz5rji2goopoxyoc77di4bnmmody7fy"
+    }
+  }
+}
