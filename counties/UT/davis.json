@@ -1,0 +1,12 @@
+{
+  "county": "davis",
+  "state": "UT",
+  "fips": "49011",
+  "groups": {
+    "county": {
+      "cid": "baguqeeratec6perps6fadffdbqpnkgwt7j2c3ux7af6f7rwz474rvftjdzlq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreihivl5qikaps4qbqk554jrrjxbt3tcjwdo4cb53oj6bk7nbkpkayu"
+    }
+  }
+}
