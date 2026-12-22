@@ -1,0 +1,12 @@
+{
+  "county": "whitfield",
+  "state": "GA",
+  "fips": "13313",
+  "groups": {
+    "county": {
+      "cid": "baguqeerayob5irffbfoygh6htymszmuilq4zsbrxoarstzgektyhk3l5sw4a",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreiajnokvqfciphzrvyvcmyz75b6zmirt46ol75rnh3xinvd272ogoq"
+    }
+  }
+}
