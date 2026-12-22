@@ -1,0 +1,12 @@
+{
+  "county": "new-hanover",
+  "state": "NC",
+  "fips": "37129",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraysdpqoqdfcd7555y7lkfxcrf3cipom3dur5mdf6anoxy4s2ah3zq",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreicpxspaqpbob65unyrzntfod5psz7v4meunmygf53m4fg3x2qgfwe"
+    }
+  }
+}
