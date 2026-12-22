@@ -1,0 +1,12 @@
+{
+  "county": "rockland",
+  "state": "NY",
+  "fips": "36087",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeradmw4jd5zqddmwafpxhghclc47zasp2gaj62xw3jceqjl7kviyeya",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreiewfuuehtthztybskp5tb37ofekpuqeeycx35bbx5i25mm3erlkzi"
+    }
+  }
+}
