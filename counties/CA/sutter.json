@@ -1,0 +1,12 @@
+{
+  "county": "sutter",
+  "state": "CA",
+  "fips": "06101",
+  "groups": {
+    "county": {
+      "cid": "baguqeera3uibib5iaxixkpj4eqepy7343srd6pyf54xyrourb22q6dy3lp4q",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreid4f2iw6g2jhhxtapztn3csfz3c5ukk7myhxwowxb54suyln7ce3q"
+    }
+  }
+}
