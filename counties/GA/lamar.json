@@ -1,0 +1,12 @@
+{
+  "county": "lamar",
+  "state": "GA",
+  "fips": "13171",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeradbbqt5by26soizn7uitxpoprkuciccouffrtwmg6xl2rxmt7qjoq",
+      "schema": "bafkreifg43a3kn56c2j6zhkccxdqctizrcrrh4hkfjgiiekfbsg3boznie",
+      "tables": "bafkreia4trjkoxcwmamt6rgo34riaaibwgu344bpselaswtc7lkaru24hm"
+    }
+  }
+}
