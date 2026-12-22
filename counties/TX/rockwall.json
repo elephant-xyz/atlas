@@ -1,0 +1,12 @@
+{
+  "county": "rockwall",
+  "state": "TX",
+  "fips": "48397",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerabfuzcch45d7hphpfn7m66f76hmnuyhoxrnunntr6g5rprfasz4na",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreiaxao75xfvi6k55lje7sc3zk7kpjakshpmueokr7vp4nebx4rbfri"
+    }
+  }
+}
