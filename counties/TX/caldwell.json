@@ -1,0 +1,12 @@
+{
+  "county": "caldwell",
+  "state": "TX",
+  "fips": "48055",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeratokkf7easdb365ufhqfovwww3gxad2gl5ay6jcfegkasrpxhidfq",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreiebdpeza7bbciz3awmvzs4mwpcokde6vekloln2vc3wlu5uwlvt2q"
+    }
+  }
+}
