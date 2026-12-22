@@ -1,0 +1,12 @@
+{
+  "county": "clay",
+  "state": "MO",
+  "fips": "29047",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraxak2j3whfpbhtd5htwg534shglza5kkh6sltgqdge2lsfag2x56a",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreih2oocn6l44clsw423xcakqgwllw4qczriw3bej5vxlz57oewmvvu"
+    }
+  }
+}
