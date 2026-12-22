@@ -1,0 +1,12 @@
+{
+  "county": "livingston",
+  "state": "LA",
+  "fips": "22063",
+  "groups": {
+    "county": {
+      "cid": "baguqeerasoyo7itkijoi47gnrv36c43xldxgf7vgfjsat4skgex7sivkmiya",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreicoxkjkkdn646qmvghhqxr5yz6jssjyx5ybw4n5acxyegbu735dzi"
+    }
+  }
+}
