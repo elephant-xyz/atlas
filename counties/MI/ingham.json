@@ -1,0 +1,12 @@
+{
+  "county": "ingham",
+  "state": "MI",
+  "fips": "26065",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerawmdpfpc4a7sr2thhaulpemkddwwnz57yc5dsgofe2iw3llbbc3ka",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreicwyfw7zg3ytblpnwbwxbl4xusuuc6kkbvkglkveqrmki7a4pe5di"
+    }
+  }
+}
