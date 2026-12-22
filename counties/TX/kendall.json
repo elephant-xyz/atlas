@@ -1,0 +1,12 @@
+{
+  "county": "kendall",
+  "state": "TX",
+  "fips": "48259",
+  "groups": {
+    "tax": {
+      "cid": "baguqeera73vmzasi7vysn6csb6a5bz6u6dflr5lxzkbzhd32mdzsim67l3nq",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreibllkpq4qk4lxb4ll4bo2jrpxld4pq6gfjfif2c7hvia5ljbspeua"
+    }
+  }
+}
