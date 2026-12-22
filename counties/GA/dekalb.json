@@ -1,0 +1,12 @@
+{
+  "county": "dekalb",
+  "state": "GA",
+  "fips": "13089",
+  "groups": {
+    "property_improvement": {
+      "cid": "baguqeerahgpebfkqcqf6rjwmey36ej4pqrvwtnrwzpshd7w4qr3ffshfsu6a",
+      "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+      "tables": "bafkreiajcx6r6ahvfjk7ee7cxk7o67kpn72lczsb43tnbka3rytm3iruky"
+    }
+  }
+}
