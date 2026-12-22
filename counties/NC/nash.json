@@ -1,0 +1,12 @@
+{
+  "county": "nash",
+  "state": "NC",
+  "fips": "37127",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraulyr6dw7ytcch7rjhv5trhl7q2nnwmv5yieo7hcegrdwpdckcqfa",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreih4re2ky4dduuscb4bqjqkbizzvcvshqnjjhxewrtz5nct75ta2wi"
+    }
+  }
+}
