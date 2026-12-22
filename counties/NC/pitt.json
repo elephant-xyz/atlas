@@ -1,0 +1,12 @@
+{
+  "county": "pitt",
+  "state": "NC",
+  "fips": "37147",
+  "groups": {
+    "tax": {
+      "cid": "baguqeera4ngfas4kd6gsud3qh4c2zpkwr3cloynyq53v2qdeb7sig3yazu6a",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreicxnrapotaf2l5txcw3t6cb2mknhahdifoskancupamsqw54u6rli"
+    }
+  }
+}
