@@ -1,0 +1,12 @@
+{
+  "county": "el-paso",
+  "state": "TX",
+  "fips": "48141",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraok42mtdb5jtnl6mrfnm33vleucrh7ae2ci335kcnlhholiae7vrq",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreibssbsvxpjad5nxqtakzob4hgasuqzzwyedwfmhqm55nhftgrizzi"
+    }
+  }
+}
