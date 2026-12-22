@@ -1,0 +1,12 @@
+{
+  "county": "lafayette",
+  "state": "LA",
+  "fips": "22055",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeratozn4ldwb3kvim3fp5hsp2ydkuczk6j5ftk6kt6fnxj6b5yfkuzq",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreid6la63zupupy7epxxa6rpxtusdbxz4t63g2sky55on4k34rkqpwq"
+    }
+  }
+}
