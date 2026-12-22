@@ -1,0 +1,12 @@
+{
+  "county": "trumbull",
+  "state": "OH",
+  "fips": "39155",
+  "groups": {
+    "county": {
+      "cid": "baguqeera5pltdsipdq367oi7jahgaxygj35pxmhvw5meuzkbtc67ang54ila",
+      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
+      "tables": "bafkreihxdshcg2pby66v5w442pli4trjnugzuohyn57eblsy42ibcesuzy"
+    }
+  }
+}
