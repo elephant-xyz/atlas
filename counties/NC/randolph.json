@@ -1,0 +1,12 @@
+{
+  "county": "randolph",
+  "state": "NC",
+  "fips": "37151",
+  "groups": {
+    "county": {
+      "cid": "baguqeerajzxejop32fbnlgedoakrodaxlltjdncmvhguegpgmqbaizmrp5hq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreigvzekue6dpe63maveooxcaatk2r67cpltvufpkoleauqd6arpjp4"
+    }
+  }
+}
