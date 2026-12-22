@@ -1,0 +1,12 @@
+{
+  "county": "camden",
+  "state": "GA",
+  "fips": "13039",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraxopuy7dm5vxpsjillzn4c3qo7pa7ycxhxl7cevmlng6b34nddufa",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreifptz7pvlhanu4q37lyak5ecl2gm3ssbbplznkfb53jt44ehxjv2e"
+    }
+  }
+}
