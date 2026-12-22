@@ -1,0 +1,12 @@
+{
+  "county": "rowan",
+  "state": "NC",
+  "fips": "37159",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraehai7ijpolndbq4okqncbsqbujuqqryrwhioixbymvoprpha6lfq",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreihs342ntiba53mumkhya7qykr7b6it2wvnalqdqknrsiv3ivoplci"
+    }
+  }
+}
