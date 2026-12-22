@@ -1,0 +1,12 @@
+{
+  "county": "capitol",
+  "state": "CT",
+  "fips": "09110",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeravzixw7c5kb6skpeua2qquks6m6qipq67w3o6qqqssbs2xuhayt6a",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreifct7iooq4kcamr6onisk7jixndbfbytfd2wsf7v6gsg5pjbp7qbe"
+    }
+  }
+}
