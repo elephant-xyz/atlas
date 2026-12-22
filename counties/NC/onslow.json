@@ -1,0 +1,12 @@
+{
+  "county": "onslow",
+  "state": "NC",
+  "fips": "37133",
+  "groups": {
+    "county": {
+      "cid": "baguqeeral6ksan3cmh7ewvduz66cx5u5wead6fsnjddv3q2gdvmps3xfe7aq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreibqmea7y3ej4q4vlpziddz2rypz5yqmatcqlqpeuuy3ggzzbmiudq"
+    }
+  }
+}
