@@ -1,0 +1,12 @@
+{
+  "county": "cameron",
+  "state": "TX",
+  "fips": "48061",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerarxjillbpntl7vbwe75j56y5y3thlevxwwfozkkvmii4vuefjrwra",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreieufbgusqu6m3irjhqcxavzdajffagplwz23hz72hozkydlmykme4"
+    }
+  }
+}
