@@ -1,0 +1,12 @@
+{
+  "county": "union",
+  "state": "OH",
+  "fips": "39159",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeerahurkuai4uyxpjpuqmcs6ij3xd3y5emm6jktilszibdhtpzsu3h2a",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreihcunx255cxe6e3oddydx6m5lre5bgxmlvc6pvyqieiun6qtdjn54"
+    }
+  }
+}
