@@ -1,0 +1,12 @@
+{
+  "county": "onslow",
+  "state": "NC",
+  "fips": "37133",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeraw2qs7ucu3cwojetb3ctppuzs4qwhkuhyt3jaxyegjfyezjbtygha",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreia4ugh7yhmkxfal3sgxo376ojhyfohix3tqvy7f5k2yon4gonyacu"
+    }
+  }
+}
