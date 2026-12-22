@@ -1,0 +1,12 @@
+{
+  "county": "lumpkin",
+  "state": "GA",
+  "fips": "13187",
+  "groups": {
+    "county": {
+      "cid": "baguqeerab5iikga5qixke2pujivezw3nkmnxi2ompybpa6svbf5iwfbysnsq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreidppdt26am5vv7b54x3jahj4y2j2lksh4zboma5zrefdcetltkapi"
+    }
+  }
+}
