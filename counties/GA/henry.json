@@ -1,0 +1,12 @@
+{
+  "county": "henry",
+  "state": "GA",
+  "fips": "13151",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraamokp6gzue4lell4u3xghj5fblpdzw2vr2khcrl34cfjwoyw6dwq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreihq6pfter4yxawfejjzdphv4bz2g4ly5pk4w2yahova6uzip2wqd4"
+    }
+  }
+}
