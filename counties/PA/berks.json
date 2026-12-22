@@ -1,0 +1,12 @@
+{
+  "county": "berks",
+  "state": "PA",
+  "fips": "42011",
+  "groups": {
+    "county": {
+      "cid": "baguqeerargvrh27r3y6g3j6yt5ovfyctosnxrl2n7y2oludxnsuuv6fc5vgq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreigglcli7kzh6sqyzhdxdkggwufyx2tev26p7xg7qaifa4625kotx4"
+    }
+  }
+}
