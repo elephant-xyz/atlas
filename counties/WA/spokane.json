@@ -1,0 +1,12 @@
+{
+  "county": "spokane",
+  "state": "WA",
+  "fips": "53063",
+  "groups": {
+    "county": {
+      "cid": "baguqeerafmj5pegycwavaokfk32hoid42mcqircorrjwi4x3k5zu2lxp3pga",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreigex2nkm3ykycswxrs324rzsazgc6g4gofengqo2azvtkckz54a4u"
+    }
+  }
+}
