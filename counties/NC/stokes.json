@@ -1,0 +1,12 @@
+{
+  "county": "stokes",
+  "state": "NC",
+  "fips": "37169",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeratdqe6xmx6fklb7mpqvmrtlnwms555lxl3x7konrazhn5sqrhyaxq",
+      "schema": "bafkreibkkcl65ki5lj2hpacug27vxyu6j6rklop5usgpjuwobshluuq5t4",
+      "tables": "bafkreiamzbowhqjcmjy6umgnqxj7pcpajvqh7p75pjly34g32bxaz7fbb4"
+    }
+  }
+}
