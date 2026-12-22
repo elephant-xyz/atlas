@@ -1,0 +1,12 @@
+{
+  "county": "clark",
+  "state": "WA",
+  "fips": "53011",
+  "groups": {
+    "county": {
+      "cid": "baguqeeraoyfkty66hv6ijarzbw7lfahyqoh7majt4zvqexuefmlkyckyn63a",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreigqkivkdlb2s7svb4b75ykv7uagizouika2esp3aqh76z2s2iuaum"
+    }
+  }
+}
