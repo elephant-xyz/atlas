@@ -1,0 +1,12 @@
+{
+  "county": "hinds",
+  "state": "MS",
+  "fips": "28049",
+  "groups": {
+    "county": {
+      "cid": "baguqeeran2zmibgqtrmig6547wzerfcnzl57bul7ph74zloifijdj3f2hjca",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreiavqgcw5s4nwcngwd4dleanokarylyzvojqjxmbx6fchosxcryysm"
+    }
+  }
+}
