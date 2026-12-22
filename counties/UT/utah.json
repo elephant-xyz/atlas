@@ -1,0 +1,12 @@
+{
+  "county": "utah",
+  "state": "UT",
+  "fips": "49049",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeraoscca3znkz6w54mmkhazozkvp7n2wsjdt5eevfq3il5ww56x5uwa",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreiea4dc7o7jyqj5n7d7nce6mlgagfeb654itdi6d6a6haz5krcgkve"
+    }
+  }
+}
