@@ -1,0 +1,12 @@
+{
+  "county": "wilson",
+  "state": "TX",
+  "fips": "48493",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerashupe7hmky2kugrz4b6e52oikhwua6mngfgpbrkizzo7oaigxvqa",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreihfo2oemc7yjbraourn6e4ttgvc23s2gbot672fvok4f56pqjhfyq"
+    }
+  }
+}
