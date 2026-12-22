@@ -1,0 +1,12 @@
+{
+  "county": "gaston",
+  "state": "NC",
+  "fips": "37071",
+  "groups": {
+    "property_improvement": {
+      "cid": "baguqeeraxyf4zp6mp36mxu5remtg4slxggaozhsel2oe3lgj4ksodsebbd4a",
+      "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+      "tables": "bafkreiauubrrlo4iaa34np4buz6eanp63gsh4pqdv66lmqrecqrvgxhw5e"
+    }
+  }
+}
