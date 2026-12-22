@@ -1,0 +1,12 @@
+{
+  "county": "valencia",
+  "state": "NM",
+  "fips": "35061",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerapczopdijmb5toe4id5gcw4tniuwx72bcjbzqlk4wysbhhclkt5xq",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreicuikwtvcsjlwvvay2gefzzsn7tn2kf3pxfu6b3ikzf4wp5mvfviq"
+    }
+  }
+}
