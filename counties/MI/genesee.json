@@ -1,0 +1,12 @@
+{
+  "county": "genesee",
+  "state": "MI",
+  "fips": "26049",
+  "groups": {
+    "tax": {
+      "cid": "baguqeera57sb7vvdyknucp3yplvu4imis7eqakaqf7ghh6p64i46psoey6cq",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreif47sajdmckf42cvff2ftdgi47ibd7mzv4xa5x5nyuh4jwa2rdzcu"
+    }
+  }
+}
