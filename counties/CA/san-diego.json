@@ -4,9 +4,9 @@
   "fips": "06073",
   "groups": {
     "county": {
-      "cid": "baguqeera5adnnfreykqjw57kjuvfupqhh6o4kmhtq2rdmlfzzqp7h2eq64qa",
-      "schema": "bafkreia2wflsvhxbz55aqzk6o6bz224376jpafrhajofjrhh5capx5neim",
-      "tables": "bafkreidn7ziovof3vpk6koo77pinuyj2ada7i67decza763zzfw7exskim"
+      "cid": "baguqeeraenkr5qudkbphylqwdjq5nmsfylp4fqhgduepqew5n5xa4uasoyba",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreieungjly5u4tdqjwm33sxwk5k3bn2ouigl7tyqkzvj3wuufkw2ysq"
     },
     "property_improvement": {
       "cid": "baguqeera4nvdhfsv7guagrextwuirdnw5neazd76c62phdutbydk44kvnauq",
