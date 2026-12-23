@@ -1,0 +1,12 @@
+{
+  "county": "davidson",
+  "state": "TN",
+  "fips": "47037",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeerap6k27kfrguxwwbkf3gnc4pqa3hpgroydv3la5gxbmyf24mvql3mq",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreiccaa2wmeazy5mu5wwirggobzgs7ppg5ugux3zvvzedoqujs2bo4m"
+    }
+  }
+}
