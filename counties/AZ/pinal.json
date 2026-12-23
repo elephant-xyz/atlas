@@ -4,9 +4,9 @@
   "fips": "04021",
   "groups": {
     "county": {
-      "cid": "baguqeeraldrrsueqmuyspxzh6ihafljm7hwcbkdc6x5rfdfgqmtwedrxslaq",
+      "cid": "baguqeeratpf4lpv343r6hz2k5luvrc3pejedthhiznwszbr5l37xwrjbkufq",
       "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
-      "tables": "bafkreicgbsths7npormb65sigocnuci5dklxekf3rxdgy2d6okejkynxky"
+      "tables": "bafkreibww4nbgasuywcjhvn3blpo2rwezpcru7hr7qyusrbwntcbwiifky"
     },
     "sales_history": {
       "cid": "baguqeerasq2rszmykhbnlsnat2imosppmqgcopy5kppgsi7kzkgcucx5ufeq",
