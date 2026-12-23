@@ -3,6 +3,11 @@
   "state": "TN",
   "fips": "47037",
   "groups": {
+    "property_improvement": {
+      "cid": "baguqeeramnj65skkmvhjdlzn7iw2gig5vrpvghptw6ltbpubzmkzrskok46a",
+      "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+      "tables": "bafkreieusgjerplc32bxgcl4j3wpxl4tbq343bjpe3usqr2ixi5ta2jcgq"
+    },
     "sales_history": {
       "cid": "baguqeerap6k27kfrguxwwbkf3gnc4pqa3hpgroydv3la5gxbmyf24mvql3mq",
       "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
