@@ -1,0 +1,27 @@
+{
+  "county": "gaston",
+  "state": "NC",
+  "fips": "37071",
+  "groups": {
+    "county": {
+      "cid": "baguqeerayabvrxj355fdrngzs6jz37a5agikqv7k5naykunsnvo53wse55wq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreiff76zsocpyosqlcuiooudsdyhwc3f2gnw7jobn4gtirjtg43mwsq"
+    },
+    "property_improvement": {
+      "cid": "baguqeeraxyf4zp6mp36mxu5remtg4slxggaozhsel2oe3lgj4ksodsebbd4a",
+      "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+      "tables": "bafkreiauubrrlo4iaa34np4buz6eanp63gsh4pqdv66lmqrecqrvgxhw5e"
+    },
+    "sales_history": {
+      "cid": "baguqeera4x5ms2alomfimrionpvu6uabvgm5jnx24wgvcswqtc3ilzqt4iyq",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreihx5ef7qrjqczatvhb2s6u6naxcc3wcxueuye366bpx3rpyamdduu"
+    },
+    "tax": {
+      "cid": "baguqeerap57suimbjrshqxxm74xcdcjz3uyrmc3txvdaf6gihx6inip6tmla",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreicazdfpuyxf4dk5nxhzvlt2jdbcbmxkoiu4ethz4wa3g76qhpnana"
+    }
+  }
+}
