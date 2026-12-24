@@ -27,8 +27,9 @@
 //      file in one request instead: its roots must include the cid and the root block must hash to
 //      it, and the CLI checks every block and that the DAG is complete, so the file is trusted no
 //      more than a gateway export.
-// Gateways: first that answers wins, a 429 puts a gateway on cooldown, the gateway that served
-// the CAR is preferred afterwards, one deadline (ATLAS_GATEWAY_DEADLINE_MINUTES) per group.
+// Gateways: first that answers wins, a 429 puts a gateway on cooldown, the gateway that answered
+// last is tried first. One deadline (ATLAS_GATEWAY_DEADLINE_MINUTES) for the archive (per shard
+// when it is fetched by shard) and another for the schema and tables.
 // The CAR is deleted after the checks. The CLI comes from ELEPHANT_CLI (default: elephant-cli).
 import { spawnSync } from 'node:child_process';
 import { createReadStream, createWriteStream, statSync } from 'node:fs';
@@ -52,6 +53,9 @@ const CSV = process.env.ATLAS_VALIDATION_CSV ?? 'validation-errors.csv';
 const DEADLINE_MS = Number(process.env.ATLAS_GATEWAY_DEADLINE_MINUTES ?? 20) * 60_000;
 const PARALLEL = Number(process.env.ATLAS_FETCH_PARALLEL ?? 32);
 const ROOT_PROBE_MS = 2 * 60_000;
+// Filebase can take 55 s to find a block only the author's node has, and hours to export a large shard.
+const BLOCK_REQUEST_MS = 90_000;
+const CAR_REQUEST_MS = 180 * 60_000;
 const MANIFEST_URL = process.env.ELEPHANT_SCHEMA_MANIFEST_URL || 'https://lexicon.elephant.xyz/api/manifest';
 const MANIFEST_ATTEMPTS = 4;
 const MAX_RETRY_AFTER_MS = 60_000;
@@ -219,7 +223,7 @@ async function downloadCar(gw, cid, file, d, path) {
   let resumeFrom = 0; // bytes of `path` already on disk from a dropped download
   for (;;) {
     const headers = path ? (resumeFrom ? { range: `bytes=${resumeFrom}-` } : {}) : { accept: 'application/vnd.ipld.car' };
-    const { res, url } = await gw.get(path ?? `${cid}?format=car`, { headers, requestMs: 60 * 60_000 });
+    const { res, url } = await gw.get(path ?? `${cid}?format=car`, { headers, requestMs: CAR_REQUEST_MS });
     const resumed = resumeFrom > 0 && res.status === 206 && Number(/^bytes (\d+)-/.exec(res.headers.get('content-range') ?? '')?.[1]) === resumeFrom;
     if (resumeFrom && !resumed) {
       d.log(`${url}: range request from byte ${resumeFrom} answered with HTTP ${res.status}${res.status === 206 ? ` (content-range ${res.headers.get('content-range')})` : ''}; downloading from byte 0`);
@@ -275,7 +279,7 @@ async function downloadCar(gw, cid, file, d, path) {
 async function rootIndex(cid, d) {
   try {
     const probe = gatewayClient({ gateways: d.gateways, fetch: d.fetch, deadlineMs: Math.min(d.deadlineMs, ROOT_PROBE_MS), sleep: d.sleep, now: d.now, log: d.log });
-    const { res, url } = await probe.get(`${cid}?format=raw`, { headers: { accept: 'application/vnd.ipld.raw' } });
+    const { res, url } = await probe.get(`${cid}?format=raw`, { headers: { accept: 'application/vnd.ipld.raw' }, requestMs: BLOCK_REQUEST_MS });
     const bytes = await verified(url, new Uint8Array(await res.arrayBuffer()), cid);
     return { bytes, node: decode(bytes) };
   } catch {
@@ -342,7 +346,7 @@ async function carNode(reader, cid, what) {
 
 /** A raw block by CID from the gateways, hashed. */
 async function fetchBlock(gw, cid) {
-  const { res, url } = await gw.get(`${cid}?format=raw`, { headers: { accept: 'application/vnd.ipld.raw' } });
+  const { res, url } = await gw.get(`${cid}?format=raw`, { headers: { accept: 'application/vnd.ipld.raw' }, requestMs: BLOCK_REQUEST_MS });
   return { url, bytes: await verified(url, new Uint8Array(await res.arrayBuffer()), cid) };
 }
 
@@ -479,8 +483,9 @@ export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) 
     }
   }
 
-  const gw = gatewayClient({ gateways: d.gateways, fetch: d.fetch, deadlineMs: d.deadlineMs, sleep: d.sleep, now: d.now, log: d.log });
-  d.shardClient ??= () => gatewayClient({ gateways: d.gateways, fetch: d.fetch, deadlineMs: d.deadlineMs, sleep: d.sleep, now: d.now, log: d.log });
+  const newClient = () => gatewayClient({ gateways: d.gateways, fetch: d.fetch, deadlineMs: d.deadlineMs, sleep: d.sleep, now: d.now, log: d.log });
+  const gw = newClient();
+  d.shardClient ??= newClient;
 
   // 1. The whole archive by root, then the CLI.
   const dir = await mkdtemp(join(tmpdir(), 'atlas-verify-'));
@@ -597,8 +602,9 @@ export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) 
     await rm(dir, { recursive: true, force: true });
   }
 
-  // 3. The schema, by CID.
-  const schemaBlock = await fetchBlock(gw, schema);
+  // 3. The schema, by CID. A new client: the archive may have used up the deadline of the first.
+  const blocks = newClient();
+  const schemaBlock = await fetchBlock(blocks, schema);
   let schemaDoc;
   try {
     schemaDoc = JSON.parse(Buffer.from(schemaBlock.bytes).toString('utf8'));
@@ -609,7 +615,7 @@ export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) 
   d.log(`fetched ${schemaBlock.url} (${schemaBlock.bytes.length} bytes): data-group schema`);
 
   // 4. The tables root and every part, by CID.
-  const tablesBlock = await fetchBlock(gw, tables);
+  const tablesBlock = await fetchBlock(blocks, tables);
   const tablesNode = asNode(tablesBlock.url, tablesBlock.bytes);
   let parts;
   try {
@@ -623,7 +629,7 @@ export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) 
   for (const { path, cid: partCid } of parts) {
     try {
       // Public gateways may refuse a plain file request but serve its hashed root block.
-      await fetchBlock(gw, partCid);
+      await fetchBlock(blocks, partCid);
       checked++;
     } catch (e) {
       missing.push(`${path} ${partCid}`);

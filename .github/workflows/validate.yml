@@ -58,8 +58,9 @@ jobs:
           # ELEPHANT_IPFS_GATEWAYS would replace those defaults with a gateway that refuses it.
           ATLAS_GATEWAYS: ${{ secrets.ATLAS_GATEWAYS }}
           ATLAS_GATEWAY_TOKEN: ${{ secrets.ATLAS_GATEWAY_TOKEN }}
-          # Same as publish.yml: the per-request retry window, from the repository variable.
-          ATLAS_GATEWAY_DEADLINE_MINUTES: ${{ vars.ATLAS_GATEWAY_DEADLINE_MINUTES || '20' }}
+          # The per-request retry window, from the repository variable. Pull requests from forks get
+          # no repository variables, so the fallback is what they run with.
+          ATLAS_GATEWAY_DEADLINE_MINUTES: ${{ vars.ATLAS_GATEWAY_DEADLINE_MINUTES || '120' }}
           # Live lexicon manifest used to verify every changed group (and any legacy Seed)
           # uses the latest published schemas.
           ELEPHANT_SCHEMA_MANIFEST_URL: ${{ vars.ELEPHANT_SCHEMA_MANIFEST_URL || 'https://lexicon.elephant.xyz/api/manifest' }}

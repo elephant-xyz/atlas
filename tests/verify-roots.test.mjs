@@ -163,6 +163,20 @@ test('a missing part is reported by its CID after every part was tried', async (
   assert.ok(w.log.includes('checked 1 part(s) by CID, 1 unavailable'), w.log.join('\n'));
 });
 
+test('a slow archive does not use up the retries of the tables parts', async () => {
+  const w = await world();
+  const serve = w.routes[`${w.partB.cid}?format=raw`];
+  let tries = 0;
+  w.routes[`${w.partB.cid}?format=raw`] = () => (++tries < 3 ? new Response('no', { status: 504 }) : serve());
+  const validateCar = () => {
+    w.deps.sleep(w.deps.deadlineMs - 1_000); // the archive took all but a second of its deadline
+    return { ok: true, report: '' };
+  };
+  await verifyGroup(w.group, { ...w.deps, validateCar });
+  assert.equal(tries, 3);
+  assert.ok(w.log.includes('checked 2 part(s) by CID'), w.log.join('\n'));
+});
+
 test('gatewayClient: a 429 puts the gateway on cooldown and is not an attempt; the gateway that answered is preferred next', async () => {
   let t = 0;
   const seen = [];
