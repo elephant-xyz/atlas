@@ -3,6 +3,11 @@
   "state": "AL",
   "fips": "01073",
   "groups": {
+    "mortgage": {
+      "cid": "baguqeerano2m26c4njiuesa5ko5k62ws2uy6e3cakc5fdiyxkj2llnhwz65a",
+      "schema": "bafkreiagjree55dusd7z73cr6nznlrczlh3vefzeejamcsokwxinwozjui",
+      "tables": "bafkreiejy5q3pdqzc2pu6f5mxhhgxjnknmhd25i2oixazwvbk3u6r2kb74"
+    },
     "property_improvement": {
       "cid": "baguqeera3pulgfjl5yfk6bqkwlr5ed4e4cto2gqe5pqeydfhbf25exovalaq",
       "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",

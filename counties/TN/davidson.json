@@ -1,0 +1,27 @@
+{
+  "county": "davidson",
+  "state": "TN",
+  "fips": "47037",
+  "groups": {
+    "county": {
+      "cid": "baguqeeracfgn663s7daegajd5flipqgjp5qfotdqfnbr5j476cwapx3qmu5q",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreicraxmoz5elezauhwvunpzs5t56qlaoibkvzwtfjwcx7sgyfbwuji"
+    },
+    "property_improvement": {
+      "cid": "baguqeeramnj65skkmvhjdlzn7iw2gig5vrpvghptw6ltbpubzmkzrskok46a",
+      "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+      "tables": "bafkreieusgjerplc32bxgcl4j3wpxl4tbq343bjpe3usqr2ixi5ta2jcgq"
+    },
+    "sales_history": {
+      "cid": "baguqeerap6k27kfrguxwwbkf3gnc4pqa3hpgroydv3la5gxbmyf24mvql3mq",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreiccaa2wmeazy5mu5wwirggobzgs7ppg5ugux3zvvzedoqujs2bo4m"
+    },
+    "tax": {
+      "cid": "baguqeeraudinosau6s4gryj5rq3lxadyvqnlxnqu5r2fxgl5ox3pvmwqj2hq",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreigfort65xgpv4gjydu6r3t56q73dxur35om7mplupccqb4drpdo3q"
+    }
+  }
+}
