@@ -142,3 +142,19 @@ test('reportPull publishes failing check run and posts one deduplicated comment 
   assert.equal(second.commented, false);
   assert.equal(createdComments.length, 1);
 });
+
+test('reportPull with postCheckRun=false performs read-only check without write API calls', () => {
+  const { pr, api, latest, createdChecks, createdComments } = makeFixture({
+    headPage: {
+      groups: {
+        mortgage: { cid: 'cid-m-new', schema: 'bafkrei-mortgage-outdated', tables: 't-m-new' },
+      },
+    },
+    checkRuns: [{ name: 'validate', conclusion: 'success' }],
+  });
+  const res = reportPull(pr, latest, api, { postCheckRun: false });
+  assert.equal(res.ok, false);
+  assert.equal(res.commented, false);
+  assert.equal(createdChecks.length, 0);
+  assert.equal(createdComments.length, 0);
+});
