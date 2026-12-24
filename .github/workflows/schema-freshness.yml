@@ -1,0 +1,45 @@
+name: Lexicon schema freshness
+
+on:
+  # Runs against code from main so fork PRs get a live check run without executing PR code.
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  # Re-check all open PRs hourly so a lexicon schema update immediately invalidates older green PRs.
+  schedule:
+    - cron: '15 * * * *'
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Optional single PR number to check (empty checks all open PRs)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+concurrency:
+  group: schema-freshness-${{ github.event.pull_request.number || 'all' }}
+  cancel-in-progress: true
+
+jobs:
+  check-schema-freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+          sparse-checkout: scripts/schema-freshness.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check open PRs against live lexicon manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.pr_number || '' }}
+          ELEPHANT_SCHEMA_MANIFEST_URL: ${{ vars.ELEPHANT_SCHEMA_MANIFEST_URL || 'https://lexicon.elephant.xyz/api/manifest' }}
+        run: node scripts/schema-freshness.mjs

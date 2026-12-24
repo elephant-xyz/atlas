@@ -1,0 +1,45 @@
+name: Close stale pull requests
+
+on:
+  schedule:
+    - cron: '30 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Close open PRs older than this many days'
+        required: false
+        default: '3'
+        type: string
+      dry_run:
+        description: 'Log matching PRs without closing them'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: close-stale-prs
+  cancel-in-progress: false
+
+jobs:
+  close-stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+          sparse-checkout: scripts/close-stale-prs.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Close unmerged PRs older than 3 days
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STALE_PR_DAYS: ${{ inputs.days || vars.STALE_PR_DAYS || '3' }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+        run: node scripts/close-stale-prs.mjs

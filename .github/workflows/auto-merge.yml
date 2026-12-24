@@ -7,8 +7,9 @@ on:
 
 permissions:
   actions: read
+  checks: write
   contents: read
-  pull-requests: read
+  pull-requests: write
 
 concurrency: auto-merge-${{ github.event.workflow_run.head_sha }}
 
@@ -29,13 +30,23 @@ jobs:
         with:
           ref: refs/heads/main
           persist-credentials: false
-          sparse-checkout: scripts/auto-merge.mjs
+          sparse-checkout: |
+            scripts/auto-merge.mjs
+            scripts/schema-freshness.mjs
           sparse-checkout-cone-mode: false
       - id: policy
         env:
           GH_TOKEN: ${{ github.token }}
           AUTO_MERGE_AUTHORS: ${{ vars.AUTO_MERGE_AUTHORS }}
         run: node scripts/auto-merge.mjs
+      - name: Re-verify live lexicon schema before merge
+        if: steps.policy.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.policy.outputs.number }}
+          FAIL_ON_MISMATCH: 'true'
+          ELEPHANT_SCHEMA_MANIFEST_URL: ${{ vars.ELEPHANT_SCHEMA_MANIFEST_URL || 'https://lexicon.elephant.xyz/api/manifest' }}
+        run: node scripts/schema-freshness.mjs
 
   merge:
     needs: inspect
