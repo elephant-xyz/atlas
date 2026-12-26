@@ -1,0 +1,12 @@
+{
+  "county": "cherokee",
+  "state": "GA",
+  "fips": "13057",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeera2iaosv6gxcwzxfhhhuk55jovczps2fozy34spisj77t7q5lx4keq",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreifjm255olzipvlz6y5acdtcqqqi7cvaolkpod6xnjqpspqq4xpsai"
+    }
+  }
+}
