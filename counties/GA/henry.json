@@ -12,6 +12,11 @@
       "cid": "baguqeerau4nxjzzysrdmhznzrvhvdel4ynkmact5snqpjnizm7ppfqnhrihq",
       "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
       "tables": "bafkreiew5oadxod6lixzj75kwwnoyxwdba65r2a4khmijlgwcv7ingrwq4"
+    },
+    "sales_history": {
+      "cid": "baguqeerah7mhgdwfa5q6dbjpeeurxv2ywybugewykxq3hj6gxisyocg27gia",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreiakm4zj7dhwjj6axsw3r457kwa4jmyjb7jo7yocfkrnowssisxn2q"
     }
   }
 }
