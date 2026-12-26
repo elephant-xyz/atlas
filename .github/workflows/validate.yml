@@ -61,6 +61,8 @@ jobs:
           # The per-request retry window, from the repository variable. Pull requests from forks get
           # no repository variables, so the fallback is what they run with.
           ATLAS_GATEWAY_DEADLINE_MINUTES: ${{ vars.ATLAS_GATEWAY_DEADLINE_MINUTES || '120' }}
+          # Records downloaded at once for a group of packed records.
+          ATLAS_RECORD_PARALLEL: ${{ vars.ATLAS_RECORD_PARALLEL || '128' }}
           # Live lexicon manifest used to verify every changed group (and any legacy Seed)
           # uses the latest published schemas.
           ELEPHANT_SCHEMA_MANIFEST_URL: ${{ vars.ELEPHANT_SCHEMA_MANIFEST_URL || 'https://lexicon.elephant.xyz/api/manifest' }}

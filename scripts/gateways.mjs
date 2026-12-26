@@ -69,9 +69,10 @@ export const dropBackoffMs = (attempt) => Math.min(5_000 * 2 ** (attempt - 1), 6
  * 30 s) and is not counted as an attempt; any other failure moves to the next gateway; the
  * whole list is retried with backoff until the deadline, then an Error lists the last failures.
  */
-export function gatewayClient({ gateways = gatewayList(), fetch = globalThis.fetch, deadlineMs = 20 * 60_000, sleep = wait, now = Date.now, log = () => {} } = {}) {
+export function gatewayClient({ gateways = gatewayList(), fetch = globalThis.fetch, deadlineMs = 20 * 60_000, sleep = wait, now = Date.now, log = () => {}, limited = new Map() } = {}) {
   const started = now();
-  const cooldown = new Map(); // gateway -> time it may be tried again
+  const cooldown = new Map(); // gateway -> time it may be tried again; `limited` holds the 429s, which clients can share
+  const until = (gateway) => Math.max(cooldown.get(gateway) ?? 0, limited.get(gateway) ?? 0);
   let preferred;
   return {
     get preferred() {
@@ -96,7 +97,7 @@ export function gatewayClient({ gateways = gatewayList(), fetch = globalThis.fet
         const failures = [];
         const order = preferred ? [preferred, ...gateways.filter((g) => g !== preferred)] : gateways;
         for (const gateway of order) {
-          if ((cooldown.get(gateway) ?? 0) > now()) continue;
+          if (until(gateway) > now()) continue;
           const url = `${gateway}/ipfs/${path}`;
           try {
             const res = await fetch(url, { headers, signal: timeoutSignal(requestMs) });
@@ -106,7 +107,7 @@ export function gatewayClient({ gateways = gatewayList(), fetch = globalThis.fet
             }
             if (res.status === 429) {
               const retry = Number(res.headers.get('retry-after')) || 30;
-              cooldown.set(gateway, now() + retry * 1_000);
+              limited.set(gateway, Math.max(limited.get(gateway) ?? 0, now() + retry * 1_000));
               log(`${url}: HTTP 429, backing off ${retry}s`);
               continue;
             }
@@ -115,7 +116,7 @@ export function gatewayClient({ gateways = gatewayList(), fetch = globalThis.fet
             failures.push(`${url}: ${e.name === 'TimeoutError' ? `timeout after ${requestMs / 1000}s` : e.message}`);
           }
         }
-        const cooling = gateways.map((g) => cooldown.get(g) ?? 0).filter((t) => t > now());
+        const cooling = gateways.map(until).filter((t) => t > now());
         const pause = cooling.length && !failures.length ? Math.max(1_000, Math.min(...cooling) - now()) : wait;
         const remaining = deadlineMs - (now() - started);
         if (pause >= remaining) throw new Error(`/ipfs/${path} not available from any gateway within ${deadlineMs / 60_000} min: ${failures.join('; ') || 'every gateway is rate limiting'}`);

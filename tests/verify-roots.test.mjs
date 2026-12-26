@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { CarReader } from '@ipld/car';
+import { CID } from 'multiformats/cid';
 import * as raw from 'multiformats/codecs/raw';
 import { gatewayClient } from '../scripts/gateways.mjs';
 import {
@@ -244,6 +246,144 @@ test('a multi-shard archive downloads shard by shard in parallel and validates o
   assert.ok(!w.fetched.includes(`${G}/ipfs/${w.index.cid}?format=car`), 'the whole archive is never requested as one stream');
   assert.ok(w.shards.every((s) => w.fetched.includes(`${G}/ipfs/${s.cid}?format=car`)), 'every shard CAR is fetched by its own CID');
   assert.ok(w.log.some((l) => l.startsWith(`archive ${w.index.cid}: CountyIndex, 3 shard(s), 3 property/properties`)), 'shape checks run on the assembled CAR: ' + w.log.join('\n'));
+});
+
+/** A group of three records in two shards, served block by block and record by record. */
+async function recordWorld({ count = 3, label = 'Tax', extra = {} } = {}) {
+  const w = await world();
+  w.records = await Promise.all([1, 2, 3].map((n) => block({ label, relationships: {}, entities: {}, n })));
+  const archive = async (records, sizes) => {
+    const shards = [];
+    for (let i = 0; i < records.length; i += sizes) shards.push(await block({ groups: records.slice(i, i + sizes).map((r) => r.cid) }));
+    const index = await block({ label: 'DataGroupIndex', version: 2, schema: w.group.schema, count: Math.min(count, records.length), shards: shards.map((x) => x.cid), ...extra });
+    for (const b of [index, ...shards]) w.routes[`${b.cid}?format=raw`] = () => new Response(b.bytes);
+    return index;
+  };
+  const index = (w.index = await archive(w.records, 2));
+  w.main = await archive(w.records.slice(0, 2), 2);
+  const tables = await block({ label: 'CountyTables', county_root: index.cid, codec: 'zstd', tables: { address: { rows: 1, parts: [{ cid: w.partA.cid, bytes: 9, rows: 1 }] } } });
+  w.routes[`${tables.cid}?format=raw`] = () => new Response(tables.bytes);
+  for (const r of w.records) {
+    const bytes = await car(r.cid, [r]);
+    w.routes[`${r.cid}?format=car`] = () => new Response(bytes);
+  }
+  w.group = { ...w.group, key: 'tax', cid: String(index.cid), tables: String(tables.cid) };
+  w.cars = [];
+  const validateCar = (file) => (w.cars.push(readFileSync(file)), { ok: true, report: 'ok' });
+  w.deps = { ...w.deps, manifest: { Tax: { ipfsCid: w.group.schema, type: 'dataGroup' } }, parallel: 2, byRecord: true, recordParallel: 2, recordBatch: 2, validateCar };
+  w.carsFetched = () => w.fetched.filter((u) => u.endsWith('?format=car')).map((u) => u.split('/').at(-1).split('?')[0]);
+  return w;
+}
+
+test('a DataGroupIndex is checked in batches of records, each a CAR of its own for the CLI', async () => {
+  const w = await recordWorld();
+  await verifyGroup(w.group, w.deps);
+  const ids = w.records.map((r) => String(r.cid));
+  assert.deepEqual(w.carsFetched().sort(), [...ids].sort(), 'every record once, never a shard or the whole archive');
+  assert.equal(w.cars.length, 2);
+  const seen = [];
+  for (const bytes of w.cars) {
+    const reader = await CarReader.fromBytes(bytes);
+    const [root] = await reader.getRoots();
+    const index = JSON.parse(Buffer.from((await reader.get(root)).bytes));
+    assert.equal(index.schema, w.group.schema);
+    const [{ '/': shard }] = index.shards;
+    const { groups } = JSON.parse(Buffer.from((await reader.get(CID.parse(shard))).bytes));
+    assert.equal(index.count, groups.length);
+    for (const { '/': id } of groups) assert.ok(await reader.has(CID.parse(id)));
+    seen.push(...groups.map((g) => g['/']));
+  }
+  assert.deepEqual(seen, ids);
+  assert.ok(w.log.includes('checked 3/3 records'), w.log.join('\n'));
+});
+
+test('records that main holds under the same schema are not downloaded again', async () => {
+  const w = await recordWorld();
+  const base = { cid: String(w.main.cid), schema: w.group.schema };
+  await verifyGroup({ ...w.group, base }, w.deps);
+  assert.deepEqual(w.carsFetched(), [String(w.records[2].cid)]);
+
+  const other = await recordWorld();
+  await verifyGroup({ ...other.group, base: { ...base, schema: String(other.seedSchema.cid) } }, other.deps);
+  assert.equal(other.carsFetched().length, 3, 'another schema: every record is checked');
+
+  const gone = await recordWorld();
+  delete gone.routes[`${gone.main.cid}?format=raw`];
+  await verifyGroup({ ...gone.group, base }, gone.deps);
+  assert.equal(gone.carsFetched().length, 3, 'nothing to compare with: every record is checked');
+});
+
+test('a bad DataGroupIndex fails: more records than its count, a CLI failure in a batch, a record of another group', async () => {
+  const w = await recordWorld({ count: 2 });
+  await assert.rejects(verifyGroup(w.group, w.deps), /more records than the count 2/);
+  assert.deepEqual(w.carsFetched(), []);
+  const extra = await recordWorld({ extra: { note: 1 } });
+  await assert.rejects(verifyGroup(extra.group, extra.deps), /with only label, version, schema, count and shards/);
+  for (const [from, to] of [['"count":3', '"count":3.0'], ['"version":2', '"version":2e0'], ['"count":3', '"count": 3']]) {
+    const odd = await recordWorld();
+    const bytes = new TextEncoder().encode(Buffer.from(odd.index.bytes).toString().replace(from, to));
+    const cid = String((await block(bytes, raw)).cid.toV1());
+    const root = CID.createV1(0x0129, CID.parse(cid).multihash).toString();
+    odd.routes[`${root}?format=raw`] = () => new Response(bytes);
+    await assert.rejects(verifyGroup({ ...odd.group, cid: root }, odd.deps), /not canonical dag-json/);
+  }
+  const bad = await recordWorld();
+  let runs = 0;
+  await assert.rejects(verifyGroup(bad.group, { ...bad.deps, validateCar: () => ({ ok: ++runs < 2, report: '' }) }), /elephant-cli validate failed/);
+  const label = await recordWorld({ label: 'County' });
+  await assert.rejects(verifyGroup(label.group, label.deps), /embedded root label is "County", expected "tax"/);
+});
+
+test('a record export that is dropped or lacks its root is asked for again, first from the same gateway', async () => {
+  const w = await recordWorld();
+  const id = String(w.records[1].cid);
+  const other = await car(w.records[0].cid, [w.records[0]]);
+  const bad = [new Response(new ReadableStream({ pull: (c) => c.error(new Error('terminated')) })), new Response(other)];
+  const asked = [];
+  const fetch = async (url, init) => {
+    if (url.endsWith(`${id}?format=car`)) {
+      asked.push(url.split('/ipfs/')[0]);
+      if (bad.length) return bad.shift();
+    }
+    return w.fetch(url.replace(G2, G), init);
+  };
+  await verifyGroup(w.group, { ...w.deps, fetch, gateways: [G, G2] });
+  assert.deepEqual(asked, [G, G, G2]);
+});
+
+test('a wrong root block comes from the next gateway, so the archive still downloads in parts', async () => {
+  const w = await shardedWorld();
+  const fetch = async (url, init) => (url === `${G}/ipfs/${w.index.cid}?format=raw` ? new Response('wrong') : w.fetch(url.replace(G2, G), init));
+  await verifyGroup(w.group, { ...w.deps, fetch, gateways: [G, G2], parallel: 3 });
+});
+
+test('clients share a 429 for its longest time, but not an unusable body', async () => {
+  const limited = new Map();
+  const answers = ['900', '30'];
+  const fetch = async () => (answers.length ? new Response('', { status: 429, headers: { 'retry-after': answers.shift() } }) : new Response('ok'));
+  const make = () => gatewayClient({ limited, gateways: [G], fetch, now: () => 0, sleep: async () => { throw new Error('waits'); } });
+  await Promise.allSettled([make().get('p'), make().get('p')]);
+  assert.equal(limited.get(G), 900_000);
+  limited.clear();
+  make().reject(`${G}/ipfs/p`);
+  assert.equal((await make().get('p')).res.status, 200);
+});
+
+test('a block with wrong bytes comes from the next gateway', async () => {
+  const w = await world();
+  const fetch = async (url, init) => (url === `${G}/ipfs/${w.schema.cid}?format=raw` ? new Response('wrong') : w.fetch(url.replace(G2, G), init));
+  await verifyGroup(w.group, { ...w.deps, fetch, gateways: [G, G2] });
+});
+
+test('parallel downloads share the cooldown of a rate-limited gateway', async () => {
+  const w = await shardedWorld();
+  let limited = 0;
+  const fetch = async (url, init) => {
+    if (url.startsWith(`${G}/`) && url.endsWith('?format=car')) return limited++, new Response('', { status: 429, headers: { 'retry-after': '900' } });
+    return w.fetch(url.replace(G2, G), init);
+  };
+  await verifyGroup(w.group, { ...w.deps, fetch, gateways: [G, G2], parallel: 2 });
+  assert.equal(limited, 2, 'only the two requests that were already on their way');
 });
 
 test('a shard CAR with the wrong root moves to the next gateway', async () => {
@@ -518,8 +658,8 @@ test('a property missing Seed in data_groups or whose Seed target disagrees with
 });
 
 test('a Seedless Mortgage entry keyed by group_cid passes: one Mortgage group equal to group_cid, no Seed', async () => {
-  const seedless = (edit = () => {}) =>
-    world(async (w) => {
+  const seedless = async (edit = () => {}) => {
+    const made = await world(async (w) => {
       w.schema = await block(new TextEncoder().encode(JSON.stringify({ ...SCHEMA_DOC, title: 'Mortgage' })), raw);
       w.groupRoot = await block({ label: 'Mortgage', relationships: {} });
       w.manifest = {
@@ -529,6 +669,9 @@ test('a Seedless Mortgage entry keyed by group_cid passes: one Mortgage group eq
       w.entry = { group_cid: w.groupRoot.cid, data_groups: { [w.schema.cid.toString()]: w.groupRoot.cid } };
       await edit(w);
     });
+    made.routes[`${made.index.cid}?format=raw`] = () => new Response(made.index.bytes);
+    return made;
+  };
   const w = await seedless();
   await verifyGroup({ ...w.group, key: 'mortgage' }, w.deps);
   await verifyGroup({ ...w.group, key: 'mortgage' }, { ...w.deps, requireLatest: false });

@@ -27,6 +27,14 @@
 //      file in one request instead: its roots must include the cid and the root block must hash to
 //      it, and the CLI checks every block and that the DAG is complete, so the file is trusted no
 //      more than a gateway export.
+//      A gateway walks a DAG block by block, about 5 a
+//      second, so a shard of 5,000 records takes 35 to 60 minutes whatever its size, and a
+//      dropped export starts over. With a private gateway, which takes any number of requests, a
+//      DataGroupIndex is checked record by record instead: the root
+//      and shard blocks by CID, then every record by its own CID, ATLAS_RECORD_PARALLEL at a time
+//      (default 128), in batches, each a CAR with an index of its own that the CLI checks like any
+//      other. Records the group on main already holds under the same schema passed this gate
+//      before and are not downloaded again.
 // Gateways: first that answers wins, a 429 puts a gateway on cooldown, the gateway that answered
 // last is tried first. One deadline (ATLAS_GATEWAY_DEADLINE_MINUTES) for the archive (per shard
 // when it is fetched by shard) and another for the schema and tables.
@@ -40,22 +48,26 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { CarBlockIterator, CarWriter } from '@ipld/car';
-import { decode } from '@ipld/dag-json';
+import { code as DAG_JSON, decode, encode } from '@ipld/dag-json';
 import { CID } from 'multiformats/cid';
 import { sha256 } from 'multiformats/hashes/sha2';
 import { tableParts } from './tables.mjs';
-import { openCar } from './car-file.mjs';
-import { DOWNLOAD_ATTEMPTS, dropBackoffMs, gatewayClient, gatewayList, withGatewayToken } from './gateways.mjs';
-import { baseRef, changedGroups, git, indexAt, pagesAt, readPages, refExists, sleep } from './lib.mjs';
+import { createCarFile, openCar } from './car-file.mjs';
+import { DOWNLOAD_ATTEMPTS, dropBackoffMs, gatewayClient, gatewayList, privateGateways, withGatewayToken } from './gateways.mjs';
+import { baseRef, changedGroups, git, indexAt, pagesAt, pool, readPages, refExists, sleep } from './lib.mjs';
 
 const CLI = process.env.ELEPHANT_CLI ?? 'elephant-cli';
 const CSV = process.env.ATLAS_VALIDATION_CSV ?? 'validation-errors.csv';
 const DEADLINE_MS = Number(process.env.ATLAS_GATEWAY_DEADLINE_MINUTES ?? 20) * 60_000;
 const PARALLEL = Number(process.env.ATLAS_FETCH_PARALLEL ?? 32);
+const RECORD_PARALLEL = Number(process.env.ATLAS_RECORD_PARALLEL ?? 128);
+// ponytail: batches by count, not bytes: a record is about 2 MB with scanned documents, else some kilobytes.
+const recordBatch = (key) => (normalizeGroupName(key) === 'mortgage' ? 1_000 : 25_000);
 const ROOT_PROBE_MS = 2 * 60_000;
 // Filebase can take 55 s to find a block only the author's node has, and hours to export a large shard.
 const BLOCK_REQUEST_MS = 90_000;
 const CAR_REQUEST_MS = 180 * 60_000;
+const RECORD_REQUEST_MS = 5 * 60_000;
 const MANIFEST_URL = process.env.ELEPHANT_SCHEMA_MANIFEST_URL || 'https://lexicon.elephant.xyz/api/manifest';
 const MANIFEST_ATTEMPTS = 4;
 const MAX_RETRY_AFTER_MS = 60_000;
@@ -279,8 +291,7 @@ async function downloadCar(gw, cid, file, d, path) {
 async function rootIndex(cid, d) {
   try {
     const probe = gatewayClient({ gateways: d.gateways, fetch: d.fetch, deadlineMs: Math.min(d.deadlineMs, ROOT_PROBE_MS), sleep: d.sleep, now: d.now, log: d.log });
-    const { res, url } = await probe.get(`${cid}?format=raw`, { headers: { accept: 'application/vnd.ipld.raw' }, requestMs: BLOCK_REQUEST_MS });
-    const bytes = await verified(url, new Uint8Array(await res.arrayBuffer()), cid);
+    const { bytes } = await fetchBlock(probe, cid);
     return { bytes, node: decode(bytes) };
   } catch {
     return undefined;
@@ -304,7 +315,7 @@ async function downloadByShard(gw, cid, index, file, d) {
       if (i >= shards.length) return;
       parts[i] = join(dir, `shard-${i}.car`);
       // Each shard gets its own gateway client, so the retry deadline bounds one shard, not the whole archive.
-      await downloadCar(d.shardClient ? d.shardClient() : gw, shards[i], parts[i], d);
+      await downloadCar(d.newClient(), shards[i], parts[i], d);
       if (++done % 25 === 0 || done === shards.length) d.log(`downloaded ${done}/${shards.length} shard CARs`);
     }
   };
@@ -337,6 +348,66 @@ async function downloadArchive(gw, cid, file, d, car) {
   return downloadCar(gw, cid, file, d);
 }
 
+const isLink = (l) => CID.asCID(l)?.code === DAG_JSON;
+
+/** A hashed dag-json block by CID, in its only valid encoding: the CLI, which rejects any other, sees the index of a batch only. */
+async function indexNode(gw, cid, what) {
+  const { bytes } = await fetchBlock(gw, cid);
+  const node = asNode(what, bytes);
+  require_(node?.label === 'CountyIndex' || Buffer.compare(encode(node), bytes) === 0, what, 'not canonical dag-json');
+  return { node, bytes };
+}
+
+/** The record CIDs that `index`, the root of the DataGroupIndex `cid`, lists in its shard blocks. As strict as the CLI. */
+async function recordsOf(gw, cid, schema, index, d) {
+  require_(index.version === 2 && Object.keys(index).length === 5 && isLink(CID.parse(cid)), `archive ${cid}`, 'expected a DAG-JSON DataGroupIndex version 2 with only label, version, schema, count and shards');
+  require_(index.schema === schema, `archive ${cid}`, `schema ${index.schema} disagrees with page schema ${schema}`);
+  require_(Array.isArray(index.shards) && index.shards.length > 0 && index.shards.every(isLink), `archive ${cid}`, 'expected a nonempty array of shard links');
+  const shards = new Array(index.shards.length);
+  let count = 0;
+  await pool(index.shards.map((link, s) => async () => {
+    const where = `archive ${cid} shard ${s}`;
+    const { node: shard, bytes } = await indexNode(gw, String(link), where);
+    require_(Array.isArray(shard.groups) && shard.groups.length > 0 && Object.keys(shard).length === 1 && shard.groups.every(isLink), where, 'expected only a nonempty array of group links');
+    require_((count += shard.groups.length) <= index.count, where, `more records than the count ${index.count}`);
+    // The strings of the JSON itself: String(cid) builds a rope of about 1 KB, too much for millions (see car-file.mjs).
+    shards[s] = JSON.parse(Buffer.from(bytes).toString()).groups.map((l) => l['/']);
+  }), d.parallel);
+  require_(index.count === count, `archive ${cid}`, `count ${index.count} disagrees with ${count} records`);
+  return shards.flat();
+}
+
+/** The records of the group on main. They only save work, so they get as long as a root probe; undefined when they cannot be read. */
+async function publishedRecords(cid, schema, d) {
+  try {
+    const gw = d.newClient(ROOT_PROBE_MS);
+    return await recordsOf(gw, cid, schema, (await indexNode(gw, cid, `archive ${cid}`)).node, d);
+  } catch (e) {
+    d.log(`cannot compare with main: ${e.message}`);
+    return undefined;
+  }
+}
+
+/** Download `records` by CID, `d.recordParallel` at a time, into one CAR with a DataGroupIndex of only them. */
+async function downloadRecords(records, schema, file, d) {
+  const dagJson = async (node) => {
+    const bytes = encode(node);
+    return { cid: CID.createV1(DAG_JSON, await sha256.digest(bytes)), bytes };
+  };
+  const shard = await dagJson({ groups: records.map((c) => CID.parse(c)) });
+  const root = await dagJson({ label: 'DataGroupIndex', version: 2, schema, count: records.length, shards: [shard.cid] });
+  const car = createCarFile(file, root.cid);
+  try {
+    for (const { cid, bytes } of [root, shard]) car.put(cid, bytes);
+    await pool(records.map((cid) => async () => {
+      for (const blk of await fetchRecord(d.newClient(), cid, d)) car.put(blk.cid, blk.bytes);
+    }), d.recordParallel);
+  } finally {
+    car.close();
+  }
+  return { cid: String(root.cid), url: `${records.length} records by CID`, size: statSync(file).size };
+}
+
 /** A hashed, decoded block out of the local CAR. */
 async function carNode(reader, cid, what) {
   const block = await reader.get(CID.parse(cid));
@@ -344,10 +415,41 @@ async function carNode(reader, cid, what) {
   return asNode(what, await verified(what, block.bytes, cid));
 }
 
-/** A raw block by CID from the gateways, hashed. */
+/** A raw block by CID from the gateways, hashed. A dropped body or wrong bytes count as that gateway failing. */
 async function fetchBlock(gw, cid) {
-  const { res, url } = await gw.get(`${cid}?format=raw`, { headers: { accept: 'application/vnd.ipld.raw' }, requestMs: BLOCK_REQUEST_MS });
-  return { url, bytes: await verified(url, new Uint8Array(await res.arrayBuffer()), cid) };
+  for (let attempt = 1; ; attempt++) {
+    const { res, url } = await gw.get(`${cid}?format=raw`, { headers: { accept: 'application/vnd.ipld.raw' }, requestMs: BLOCK_REQUEST_MS });
+    try {
+      return { url, bytes: await verified(url, new Uint8Array(await res.arrayBuffer()), cid) };
+    } catch (e) {
+      if (attempt >= DOWNLOAD_ATTEMPTS) throw e;
+      gw.reject(url);
+    }
+  }
+}
+
+/**
+ * The blocks of one record, exported by its CID; the CLI hashes them. A dropped or unusable body is
+ * asked for again: all exports drop together when the private gateway restarts, and the public ones
+ * allow only some requests a minute, so it gets a pause and a second chance before they are tried.
+ */
+async function fetchRecord(gw, cid, d) {
+  for (let attempt = 1; ; attempt++) {
+    const { res, url } = await gw.get(`${cid}?format=car`, { headers: { accept: 'application/vnd.ipld.car' }, requestMs: RECORD_REQUEST_MS });
+    try {
+      const blocks = [];
+      for await (const blk of await CarBlockIterator.fromBytes(new Uint8Array(await res.arrayBuffer()))) blocks.push(blk);
+      const root = blocks.find((blk) => blk.cid.equals(CID.parse(cid)));
+      require_(root, url, 'root block missing from the CAR');
+      await verified(url, root.bytes, cid);
+      return blocks;
+    } catch (e) {
+      if (attempt >= DOWNLOAD_ATTEMPTS) throw e;
+      d.log(`${url}: ${e.message}; retry ${attempt}/${DOWNLOAD_ATTEMPTS - 1}`);
+      if (attempt > 1) gw.reject(url);
+      await (d.sleep ?? sleep)(dropBackoffMs(attempt));
+    }
+  }
 }
 
 /**
@@ -448,50 +550,13 @@ async function checkEmbeddedLabels(reader, where, prop, expectedLabelByCid, veri
   }
 }
 
-export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) {
-  const d = {
-    fetch: withGatewayToken(),
-    gateways: gatewayList(),
-    deadlineMs: DEADLINE_MS,
-    validateCar: (file) => validateCar(file, CSV),
-    csv: CSV,
-    log: console.log,
-    sleep: undefined,
-    now: undefined,
-    parallel: PARALLEL,
-    requireLatest: true,
-    ...deps,
-  };
-
-  let latest = null;
-  let expectedGroupName = null;
-  if (d.requireLatest) {
-    const manifest = d.manifest ?? (await fetchSchemaManifest(MANIFEST_URL, { fetchFn: d.fetch, sleepFn: d.sleep, now: d.now }));
-    latest = latestDataGroups(manifest);
-    require_(typeof key === 'string' && key.trim().length > 0, `schema ${schema}`, 'group key is required for latest-schema validation');
-    const normalizedKey = normalizeGroupName(key);
-    require_(normalizedKey !== 'seed', `group ${key}`, 'Seed cannot be registered as a top-level group');
-    const expected = latest.byName.get(normalizedKey);
-    require_(expected, `group ${key}`, 'no matching dataGroup in latest lexicon manifest');
-    expectedGroupName = normalizedKey;
-    if (schema !== expected.cid) {
-      const otherNames = latest.byCid.get(schema);
-      const detail = otherNames
-        ? `schema ${schema} belongs to ${otherNames.join('/')} rather than ${expected.name} (${expected.cid})`
-        : `schema ${schema} is outdated; latest lexicon manifest requires ${expected.cid} (${expected.name})`;
-      throw new Error(`group ${key}: ${detail}`);
-    }
-  }
-
-  const newClient = () => gatewayClient({ gateways: d.gateways, fetch: d.fetch, deadlineMs: d.deadlineMs, sleep: d.sleep, now: d.now, log: d.log });
-  const gw = newClient();
-  d.shardClient ??= newClient;
-
-  // 1. The whole archive by root, then the CLI.
+/** Check the archive that `download` writes into a file: { cid, url, size }. */
+async function verifyArchive(download, schema, d, latest, expectedGroupName) {
+  // 1. The archive, then the CLI.
   const dir = await mkdtemp(join(tmpdir(), 'atlas-verify-'));
-  const file = join(dir, `${cid}.car`);
+  const file = join(dir, 'archive.car');
   try {
-    const { url, size } = await downloadArchive(gw, cid, file, d, car);
+    const { cid, url, size } = await download(file);
     d.log(`downloaded ${url} (${size} bytes, root block verified)`);
     const { ok, report } = d.validateCar(file);
     d.log(report);
@@ -601,6 +666,67 @@ export async function verifyGroup({ cid, schema, tables, car, key }, deps = {}) 
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+}
+
+/** `base` is the same group as main publishes it, if it does. */
+export async function verifyGroup({ cid, schema, tables, car, key, base }, deps = {}) {
+  const d = {
+    fetch: withGatewayToken(),
+    gateways: gatewayList(),
+    deadlineMs: DEADLINE_MS,
+    validateCar: (file) => validateCar(file, CSV),
+    csv: CSV,
+    log: console.log,
+    sleep: undefined,
+    now: undefined,
+    parallel: PARALLEL,
+    byRecord: privateGateways().length > 0,
+    recordParallel: RECORD_PARALLEL,
+    recordBatch: recordBatch(key),
+    requireLatest: true,
+    ...deps,
+  };
+
+  let latest = null;
+  let expectedGroupName = null;
+  if (d.requireLatest) {
+    const manifest = d.manifest ?? (await fetchSchemaManifest(MANIFEST_URL, { fetchFn: d.fetch, sleepFn: d.sleep, now: d.now }));
+    latest = latestDataGroups(manifest);
+    require_(typeof key === 'string' && key.trim().length > 0, `schema ${schema}`, 'group key is required for latest-schema validation');
+    const normalizedKey = normalizeGroupName(key);
+    require_(normalizedKey !== 'seed', `group ${key}`, 'Seed cannot be registered as a top-level group');
+    const expected = latest.byName.get(normalizedKey);
+    require_(expected, `group ${key}`, 'no matching dataGroup in latest lexicon manifest');
+    expectedGroupName = normalizedKey;
+    if (schema !== expected.cid) {
+      const otherNames = latest.byCid.get(schema);
+      const detail = otherNames
+        ? `schema ${schema} belongs to ${otherNames.join('/')} rather than ${expected.name} (${expected.cid})`
+        : `schema ${schema} is outdated; latest lexicon manifest requires ${expected.cid} (${expected.name})`;
+      throw new Error(`group ${key}: ${detail}`);
+    }
+  }
+
+  const limited = new Map(); // one client's 429 holds for every parallel download
+  const newClient = (deadlineMs = d.deadlineMs) => gatewayClient({ limited, gateways: d.gateways, fetch: d.fetch, deadlineMs, sleep: d.sleep, now: d.now, log: d.log });
+  const gw = newClient();
+  d.newClient = newClient;
+
+  // 1 + 2. The archive: with a private gateway a DataGroupIndex in batches of its new records, any other as a whole.
+  const check = (download) => verifyArchive(download, schema, d, latest, expectedGroupName);
+  const index = d.byRecord && !car ? (await indexNode(gw, cid, `archive ${cid}`)).node : undefined;
+  if (index?.label === 'DataGroupIndex') {
+    const records = await recordsOf(gw, cid, schema, index, d);
+    const known = new Set(base?.schema === schema ? await publishedRecords(base.cid, schema, d) : undefined);
+    const fresh = [...new Set(records)].filter((c) => !known.has(c));
+    d.log(`archive ${cid}: ${records.length} records, ${fresh.length} of them not on main`);
+    for (let i = 0; i < fresh.length; i += d.recordBatch) {
+      await check((file) => downloadRecords(fresh.slice(i, i + d.recordBatch), schema, file, d));
+      d.log(`checked ${Math.min(i + d.recordBatch, fresh.length)}/${fresh.length} records`);
+    }
+  } else {
+    await check(async (file) => ({ cid, ...(await downloadArchive(gw, cid, file, d, car)) }));
+  }
 
   // 3. The schema, by CID. A new client: the archive may have used up the deadline of the first.
   const blocks = newClient();
@@ -679,7 +805,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const requireLatest = requiresLatestSchema(t, basePages, { all, root, base: publishBase });
     console.log(`verifying ${t.path} group ${t.key} cid ${t.cid} schema ${t.schema} tables ${t.tables}${t.car ? ` car ${t.car}` : ''}${requireLatest ? '' : ' (backfill/rollback/all: latest-schema check skipped)'}`);
     try {
-      await verifyGroup(t, { manifest, requireLatest });
+      const base = basePages?.find((p) => p.path === t.path)?.page.groups?.[t.key];
+      await verifyGroup({ ...t, base }, { manifest, requireLatest });
       console.log(`ok ${t.path} group ${t.key}`);
     } catch (e) {
       failed++;
