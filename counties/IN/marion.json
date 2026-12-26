@@ -3,6 +3,11 @@
   "state": "IN",
   "fips": "18097",
   "groups": {
+    "county": {
+      "cid": "baguqeeraxgvrbvn5hpwlwpnd6sdchmiws3jqg2s27tug6vb6dde3tynq6zxq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreifiei6ffxhbpngxofv47yogzxdznpwje34k3olo47rmmydqqixdiu"
+    },
     "property_improvement": {
       "cid": "baguqeera3i5cc4s37mpfah7qyi6ehvfrrsxd7uaogbg6yarpmvqfy2vgffhq",
       "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
