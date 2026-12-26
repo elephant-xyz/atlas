@@ -1,0 +1,12 @@
+{
+  "county": "marion",
+  "state": "IN",
+  "fips": "18097",
+  "groups": {
+    "property_improvement": {
+      "cid": "baguqeera3i5cc4s37mpfah7qyi6ehvfrrsxd7uaogbg6yarpmvqfy2vgffhq",
+      "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+      "tables": "bafkreibst2uj4ze3ljxcv57lr2e727wcijwdsye6nnviwmuwemwohkypd4"
+    }
+  }
+}
