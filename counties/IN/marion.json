@@ -17,6 +17,11 @@
       "cid": "baguqeeraw6oqlufyw33af2bu4po6k2p74ekmcfbgqo7cxogqemfzs5ylh5pa",
       "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
       "tables": "bafkreial6a2evydfishux34iceepjpvadto3bd3ldd53awhebhcsiot2cq"
+    },
+    "tax": {
+      "cid": "baguqeeraarm665i4ms44qr3cm37a3blc5qnjvoywiaodmcx5qxpgadayftoa",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreic4odebt5dxt63savpqxalolwqwu5kfdtq37fpylljlmqsln3ndny"
     }
   }
 }
