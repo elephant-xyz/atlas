@@ -1,0 +1,12 @@
+{
+  "county": "richland",
+  "state": "SC",
+  "fips": "45079",
+  "groups": {
+    "property_improvement": {
+      "cid": "baguqeerahgesclut7ynorai7hbnl6g3dyraatm5g6wtfzp7wtdxwj4hlxiyq",
+      "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+      "tables": "bafkreif3qe5ynrsc4ehlvnu5wrhd64gyv2e6itvngamgysqdd2osn2qog4"
+    }
+  }
+}
