@@ -13,6 +13,11 @@
       "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
       "tables": "bafkreib6pbhvkutwqdroywr7gd4cyxwmqofisdsv4fkruyneyybdj4lanm"
     },
+    "sales_history": {
+      "cid": "baguqeerasmcywmf54p4jw33rnl3ukpjhrzv6ej2cj72hd66b6itrd3jlssla",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreicay7edmshamsybgdo7yzrpu5eznff4wxpz2wfzeoz263pwo2nfp4"
+    },
     "tax": {
       "cid": "baguqeeraoqz4ikhr37b3j5th2g6hnl2gcgkph76shy3ejvhnbvazq5uxseka",
       "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
