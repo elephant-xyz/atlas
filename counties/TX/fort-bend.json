@@ -1,0 +1,12 @@
+{
+  "county": "fort-bend",
+  "state": "TX",
+  "fips": "48157",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeera6khv3cchl5q4ha4f2tcqmnwp47auxjb7i2ti5kvmk7fvptob345a",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreihrscwts4iz5sdr3dy2ge4mtdpryyuaqqrwgwsusjlubiuuu34rqi"
+    }
+  }
+}
