@@ -1,0 +1,12 @@
+{
+  "county": "guilford",
+  "state": "NC",
+  "fips": "37081",
+  "groups": {
+    "county": {
+      "cid": "baguqeerakar4rvvnwclcojtdh6h7yttrj5agmhvdghqj4ahiypkc3lkjr3na",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreiddsrxmibmqapctlk5qnkcjjxrliwwig42zxsz2qz4ay5k5jkee3u"
+    }
+  }
+}
