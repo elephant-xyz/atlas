@@ -3,6 +3,11 @@
   "state": "TX",
   "fips": "48491",
   "groups": {
+    "county": {
+      "cid": "baguqeerajvbsdq56gunpct3oporwwryspfioa226jxijjdwkta6piucoyhja",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreigof2hyjafsguifv2qflfyhibk27pxrmoxa7glml2xf75sfv2pon4"
+    },
     "property_improvement": {
       "cid": "baguqeeraxeas7qwlhovad6mmq5afgvfailfjmutciwe3rld32etbu5e2hrwa",
       "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
