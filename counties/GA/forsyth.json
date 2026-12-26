@@ -1,0 +1,12 @@
+{
+  "county": "forsyth",
+  "state": "GA",
+  "fips": "13117",
+  "groups": {
+    "county": {
+      "cid": "baguqeerat25bknp2xwzxqwk7gblpxx4st34ictcu6o3rwgfsrsnpzrlwlygq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreidbksrxhsy6x5tzt5mxantnjjkc72gadyinjbznsyzjnxmv7hlkiq"
+    }
+  }
+}
