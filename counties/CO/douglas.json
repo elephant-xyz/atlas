@@ -3,6 +3,11 @@
   "state": "CO",
   "fips": "08035",
   "groups": {
+    "county": {
+      "cid": "baguqeeradd3ubylzs6ln43vqs2f4ock6fsjad6ythww64k4ahd7jekv5urba",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreifdm43ytnupftaet6vonylqkkdotpvpxeoe7ftccnblvu2lmtrw5i"
+    },
     "property_improvement": {
       "cid": "baguqeeraintjjuizm4ask56dt64dka6refrrcpf2fynwb7vfofpu2o47aaia",
       "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
