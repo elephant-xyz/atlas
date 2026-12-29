@@ -1,0 +1,12 @@
+{
+  "county": "jefferson",
+  "state": "CO",
+  "fips": "08059",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeravmbdz5pplkcpl7qjbpyczgcjsrfbs5n63hvlta6xlpiwysvzd2dq",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreidgbmpfwlku6ggsj4nwq7t7cexatsne66ia24bhu2ulcv6ecinmi4"
+    }
+  }
+}
