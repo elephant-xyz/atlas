@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_from": "0dddcec8fe99d2cce796f4d2fc7e26c3229b874e",
+  "generated_from": "365e91a4484a999e34271cfc1c6a285c38adfef4",
   "counties": [
     {
       "county": "jefferson",
@@ -297,6 +297,31 @@
           "schema": "bafkreia6tjziby3upxmidymud5iusd32urrztslgrudkwysc7ydmxoekuq",
           "tables": "baguqeeraceyahyqrne7l2mo4iw5hqdi3lfsenazrewmvjboqhlqjmetfcdoa",
           "published_at": "2026-11-12T20:32:31.000Z"
+        }
+      }
+    },
+    {
+      "county": "denver",
+      "state": "CO",
+      "fips": "08031",
+      "groups": {
+        "county": {
+          "cid": "baguqeerajtfc6wiuyzwh5x77w3pya5uji4ij2u2qmujt5aziudvbean75kta",
+          "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+          "tables": "bafkreid23xeq5guanwpqdbprx6y4ge52s7w6tdrdppz55bhzbemk4oiqny",
+          "published_at": "2026-12-28T23:04:40.000Z"
+        },
+        "property_improvement": {
+          "cid": "baguqeerahbh3mdyqteetpsrepximu34uo6ltzlqruxsbn2ijqpcdahho6lzq",
+          "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+          "tables": "bafkreifsxhzso4sxhty3xubz7roszawoco7t6epkpci4y4zoh5mfc637wa",
+          "published_at": "2026-12-28T23:21:05.000Z"
+        },
+        "tax": {
+          "cid": "baguqeeraoed6tjkk6srd4r3xnueu5slxnxq6cmqmunsplgvejor5no6qlueq",
+          "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+          "tables": "bafkreihpknkupsmjfrxagcbmkqwpwvyxsfgzofaxe6337rerpzwanghkqu",
+          "published_at": "2026-12-28T23:08:30.000Z"
         }
       }
     },
@@ -1646,10 +1671,10 @@
       "fips": "47037",
       "groups": {
         "county": {
-          "cid": "baguqeeraqpthjf4rfe5lhldfsctycky3rqdkg5cg2zzvcoy3a3mvduogglea",
+          "cid": "baguqeeraf6sjkfvuaz5yvtaht6l3o2fyx6jcivz4f3jsjf2qqjdjqbcchsna",
           "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
-          "tables": "bafkreiabjyk5trmve4gfioo6xa6qvz4m2ht3doosodx52jeux75dida4xq",
-          "published_at": "2026-12-28T21:47:58.000Z"
+          "tables": "bafkreifbr36ijek67prwefp3w7y57y5rsyieoht2xo3gi4jm6utqwakzwm",
+          "published_at": "2026-12-28T22:43:07.000Z"
         },
         "property_improvement": {
           "cid": "baguqeerafs6lzk7l6zojofpvvjzocj2jjvmrp6oanenflmcvonzlmp2xoc3a",
