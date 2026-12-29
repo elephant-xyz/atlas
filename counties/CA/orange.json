@@ -1,0 +1,12 @@
+{
+  "county": "orange",
+  "state": "CA",
+  "fips": "06059",
+  "groups": {
+    "tax": {
+      "cid": "baguqeeragn3ejuff6r7sd52ycbi2ectb2m6bsna2jery3y7jgtznx575zl7a",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreianynyrmdprej3mfylbeqr6nedubhmtdhgn6at3jce3y7piwmwgi4"
+    }
+  }
+}
