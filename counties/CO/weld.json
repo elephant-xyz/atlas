@@ -1,0 +1,12 @@
+{
+  "county": "weld",
+  "state": "CO",
+  "fips": "08123",
+  "groups": {
+    "sales_history": {
+      "cid": "baguqeeradk3av4irq4jbnrchonb4cscpwx7hbsqmwtsie52hkoh6ynfsv6iq",
+      "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
+      "tables": "bafkreib4zjqyvuyyc3qxxz7m2bz7ksqlklk7ykxopvohcb3wk24ttxhpoi"
+    }
+  }
+}
