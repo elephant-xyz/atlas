@@ -51,6 +51,7 @@ import { CarBlockIterator, CarWriter } from '@ipld/car';
 import { code as DAG_JSON, decode, encode } from '@ipld/dag-json';
 import { CID } from 'multiformats/cid';
 import { sha256 } from 'multiformats/hashes/sha2';
+import { isPackageList, packagesOf } from './packages.mjs';
 import { tableParts } from './tables.mjs';
 import { createCarFile, openCar } from './car-file.mjs';
 import { DOWNLOAD_ATTEMPTS, dropBackoffMs, gatewayClient, gatewayList, privateGateways, withGatewayToken } from './gateways.mjs';
@@ -377,10 +378,33 @@ async function recordsOf(gw, cid, schema, index, d) {
   return shards.flat();
 }
 
+/** The packages of the package list `cid` as [{ name, cid, count, records }]. No record may be in two of them. */
+async function listedPackages(gw, cid, schema, d) {
+  const what = `package list ${cid}`;
+  const node = asNode(what, (await fetchBlock(gw, cid)).bytes);
+  let packages;
+  try {
+    packages = packagesOf(node, schema);
+  } catch (e) {
+    throw new Error(`${what}: ${e.message}`);
+  }
+  const holder = new Map();
+  for (const p of packages) {
+    p.records = await recordsOf(gw, p.cid, schema, (await indexNode(gw, p.cid, `archive ${p.cid}`)).node, d);
+    require_(p.records.length === p.count, what, `package ${p.name} has ${p.records.length} records, listed with ${p.count}`);
+    for (const r of p.records) {
+      require_((holder.get(r) ?? p.name) === p.name, what, `record ${r} is in packages ${holder.get(r)} and ${p.name}`);
+      holder.set(r, p.name);
+    }
+  }
+  return packages;
+}
+
 /** The records of the group on main. They only save work, so they get as long as a root probe; undefined when they cannot be read. */
 async function publishedRecords(cid, schema, d) {
   try {
     const gw = d.newClient(ROOT_PROBE_MS);
+    if (isPackageList(cid)) return (await listedPackages(gw, cid, schema, d)).flatMap((p) => p.records);
     return await recordsOf(gw, cid, schema, (await indexNode(gw, cid, `archive ${cid}`)).node, d);
   } catch (e) {
     d.log(`cannot compare with main: ${e.message}`);
@@ -714,9 +738,12 @@ export async function verifyGroup({ cid, schema, tables, car, key, base }, deps 
 
   // 1 + 2. The archive: with a private gateway a DataGroupIndex in batches of its new records, any other as a whole.
   const check = (download) => verifyArchive(download, schema, d, latest, expectedGroupName);
-  const index = d.byRecord && !car ? (await indexNode(gw, cid, `archive ${cid}`)).node : undefined;
-  if (index?.label === 'DataGroupIndex') {
-    const records = await recordsOf(gw, cid, schema, index, d);
+  const packages = isPackageList(cid) ? await listedPackages(gw, cid, schema, d) : undefined;
+  require_(!(packages && car), `group ${key}`, 'a package list cannot have `car`');
+  if (packages) d.log(`package list ${cid}: ${packages.map((p) => `${p.name} (${p.count})`).join(', ')}`);
+  const index = d.byRecord && !car && !packages ? (await indexNode(gw, cid, `archive ${cid}`)).node : undefined;
+  if (index?.label === 'DataGroupIndex' || (packages && d.byRecord)) {
+    const records = packages ? packages.flatMap((p) => p.records) : await recordsOf(gw, cid, schema, index, d);
     const known = new Set(base?.schema === schema ? await publishedRecords(base.cid, schema, d) : undefined);
     const fresh = [...new Set(records)].filter((c) => !known.has(c));
     d.log(`archive ${cid}: ${records.length} records, ${fresh.length} of them not on main`);
@@ -725,7 +752,7 @@ export async function verifyGroup({ cid, schema, tables, car, key, base }, deps 
       d.log(`checked ${Math.min(i + d.recordBatch, fresh.length)}/${fresh.length} records`);
     }
   } else {
-    await check(async (file) => ({ cid, ...(await downloadArchive(gw, cid, file, d, car)) }));
+    for (const { cid: archive } of packages ?? [{ cid }]) await check(async (file) => ({ cid: archive, ...(await downloadArchive(gw, archive, file, d, car)) }));
   }
 
   // 3. The schema, by CID. A new client: the archive may have used up the deadline of the first.

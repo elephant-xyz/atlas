@@ -18,7 +18,7 @@ A page is the current state of one county, nothing else. History lives in git.
 |---|---|
 | `county`, `state`, `fips` | the county, keyed the same way everywhere (`lee`, `FL`, `12071`) |
 | `groups` | one entry per data group (`county`, `property_improvement`, `hoa`, ...) the county has an archive for; empty means nothing is published |
-| `groups.<key>.cid` | CID of the archive root (`DataGroupIndex` v2 or legacy `CountyIndex` v1) |
+| `groups.<key>.cid` | CID of the archive root (`DataGroupIndex` v2 or legacy `CountyIndex` v1), or of a [package list](#package-lists) |
 | `groups.<key>.schema` | CID of the data-group schema from the lexicon manifest that the archive's properties carry |
 | `groups.<key>.tables` | CID of the `CountyTables` block that roots the archive's Parquet part set |
 | `groups.<key>.car` | optional: CID of the same archive as one CARv1 file (rooted at `cid`), added to IPFS as a file. `validate` and `publish` download it in one request instead of exporting the DAG block by block; every block is still hashed and the DAG checked complete. Not copied into `index.json` |
@@ -26,6 +26,22 @@ A page is the current state of one county, nothing else. History lives in git.
 One archive per county per data group. The seed group rides inside every archive as property
 identity and is never a registry group. Supersede an archive by changing `cid` (and `tables`);
 withdraw it by removing the group key or the page.
+
+### Package lists
+
+A group whose archive is too large to upload again for every new record can be split into
+packages, such as one per recording year. `cid` is then a raw block (`bafkrei...`) that lists them,
+written by `elephant-cli export-tables <directory of CARs>`:
+
+```json
+{"count":3,"label":"DataGroupPackages","packages":{"2025":{"cid":{"/":"bagu..."},"count":2},"2026":{"cid":{"/":"bagu..."},"count":1}},"schema":"bafk...","version":1}
+```
+
+Each package is a `DataGroupIndex` v2 archive of the page's `schema`, and no record may be in two.
+A raw block has no IPFS links: pinning the list pins none of the packages, so a changed package is
+the only one uploaded again. The transfer pins every package on its own, and the index lists the
+group only when Filebase lists the list, every package and every tables part as pinned.
+`tables` stays one `CountyTables` for the whole group, with the list's CID as `county_root`.
 
 ## Index
 
