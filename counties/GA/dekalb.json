@@ -8,6 +8,11 @@
       "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
       "tables": "bafkreihq7vfzprg37arxytcswkakyjatoz6qmw3v7rgnx6tlsgixexz2ze"
     },
+    "mortgage": {
+      "cid": "baguqeera2okm7a247tmyejl7pco7nknd7c4mgtetrea5ivjmczmnyqwmz3pq",
+      "schema": "bafkreiagjree55dusd7z73cr6nznlrczlh3vefzeejamcsokwxinwozjui",
+      "tables": "bafkreib3cxdisghgjykwjucpqhfkdkwwntba5i3ckhzod3nnmqp7sy5n2e"
+    },
     "property_improvement": {
       "cid": "baguqeerahgpebfkqcqf6rjwmey36ej4pqrvwtnrwzpshd7w4qr3ffshfsu6a",
       "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
