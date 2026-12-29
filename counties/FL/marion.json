@@ -3,6 +3,11 @@
   "state": "FL",
   "fips": "12083",
   "groups": {
+    "county": {
+      "cid": "baguqeerayjxtnyeqeeydeo4lt27yai3cg5yejyxurhl3m2n4mrbr7zb33gda",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreidzhnjtmu6saiy2rkgl6opn2gubmqkuxa3yrwsal2hzduh74zbq7m"
+    },
     "property_improvement": {
       "cid": "baguqeerav6ftk5b5ipqcw5tjfkyx26g56iiivtceajninxyptvg7hior6n3a",
       "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
