@@ -1,0 +1,12 @@
+{
+  "county": "douglas",
+  "state": "CO",
+  "fips": "08035",
+  "groups": {
+    "property_improvement": {
+      "cid": "baguqeeraintjjuizm4ask56dt64dka6refrrcpf2fynwb7vfofpu2o47aaia",
+      "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+      "tables": "bafkreibrobvkdl5rha5q6ujkqaj6mhstowp7qd37j6qjzhod7ldztf33ym"
+    }
+  }
+}
