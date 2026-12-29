@@ -1,0 +1,12 @@
+{
+  "county": "douglas",
+  "state": "GA",
+  "fips": "13097",
+  "groups": {
+    "property_improvement": {
+      "cid": "baguqeerafnptuyhunzilbcgitqouotzyu4kvtfki4y364gxh3eyrsbrtpvca",
+      "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
+      "tables": "bafkreihxgoiliuvgpefsxntkkbjxczuxjleg7pcf5tmwjvxs4qmpawqdai"
+    }
+  }
+}
