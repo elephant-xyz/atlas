@@ -3,6 +3,11 @@
   "state": "CA",
   "fips": "06059",
   "groups": {
+    "county": {
+      "cid": "baguqeerandieblslkakb4bdry6kj2wvwx3fj5gsxlx5klzhmfhfm77h6m52a",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreifwtdzctx57b6epspy76g2pdejlx6myq6vsmbx7zvunbjq35qn6ua"
+    },
     "tax": {
       "cid": "baguqeeragn3ejuff6r7sd52ycbi2ectb2m6bsna2jery3y7jgtznx575zl7a",
       "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
