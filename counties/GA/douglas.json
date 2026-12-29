@@ -3,6 +3,11 @@
   "state": "GA",
   "fips": "13097",
   "groups": {
+    "county": {
+      "cid": "baguqeeras6xzp2nnjse6ljwtqpvbwngglmlva65f5gyybpdnrni6hcoygdjq",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreice6qiy24ajihqegucbwxvfngc4yzii6n4pqwmmka6h6b3ga4rf6a"
+    },
     "property_improvement": {
       "cid": "baguqeerafnptuyhunzilbcgitqouotzyu4kvtfki4y364gxh3eyrsbrtpvca",
       "schema": "bafkreieo6k3tgrvceuvrvhsuwg4gkzznoah6ljtwreek3fs6srfy4tm7w4",
