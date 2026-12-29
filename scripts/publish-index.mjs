@@ -22,8 +22,9 @@ import { pinStatus, poll, rpc } from './filebase.mjs';
 import { claimOrder, git, gitPublishedAt, groupsOf, holdBack, holdConflicts, holdOf, indexAt, isOwed, latestPublished, pool, publishedGroup, readPages } from './lib.mjs';
 import { openIssues, pendingIssues } from './withdraw.mjs';
 import { redactGateways } from './gateways.mjs';
+import { isPackageList } from './packages.mjs';
 import { isRawTables } from './tables.mjs';
-import { rawTables } from './transfer-roots.mjs';
+import { rawPackages, rawTables } from './transfer-roots.mjs';
 
 const GATEWAY = (process.env.ATLAS_GATEWAY || 'https://ipfs.filebase.io').replace(/\/$/, '');
 const KEY = process.env.ATLAS_IPNS_KEY ?? 'elephant-atlas';
@@ -32,7 +33,7 @@ const IPNS_DEADLINE_MS = Number(process.env.ATLAS_IPNS_DEADLINE_MS ?? 600_000);
 
 /**
  * What the index may be written from: `pages` with every owed group put back to its published
- * version unless `pinned(cid)` confirms both roots and every part of a raw table list, and likewise
+ * version unless `pinned(cid)` confirms both roots, every part of a raw table list and every package of a package list, and likewise
  * every group that collides with another on a root (see holdConflicts; `claimed` orders them).
  * `left` lists the groups left out, each with the `reason`: they are on main and not published,
  * which the caller must not pass over in silence, least of all when Filebase only failed to
@@ -49,11 +50,14 @@ export async function publishable(pages, index, { pinned, claimed, ...deps }) {
       return status.pinned;
     };
     for (const cid of new Set([g.cid, g.tables])) if (!(await check(cid))) return;
+    let reading = g.cid;
     try {
+      if (isPackageList(g.cid)) for (const { cid } of (await rawPackages(g.cid, g.schema, deps)).packages) if (!(await check(cid))) return;
+      reading = g.tables;
       if (!isRawTables(g.tables)) return;
       for (const cid of (await rawTables(g.tables, g.cid, deps)).parts) if (!(await check(cid))) return;
     } catch (e) {
-      held[i] = holdOf(entry, key, 'deferred', g.tables, e.message);
+      held[i] = holdOf(entry, key, 'deferred', reading, e.message);
     }
   }), 4);
   const left = holdConflicts(pages, index, held.filter(Boolean), { claimed });

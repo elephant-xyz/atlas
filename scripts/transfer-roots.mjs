@@ -92,6 +92,7 @@ import { CID } from 'multiformats/cid';
 import { sha256 } from 'multiformats/hashes/sha2';
 import { createCarFile, openCar } from './car-file.mjs';
 import { pinStatus, rpc as filebaseRpc } from './filebase.mjs';
+import { isPackageList, packagesOf } from './packages.mjs';
 import { isRawTables, tableParts } from './tables.mjs';
 import { S3Error, filebaseS3 } from './s3.mjs';
 import { DOWNLOAD_ATTEMPTS, dropBackoffMs, fetchFromAny, gatewayList, withGatewayToken } from './gateways.mjs';
@@ -111,7 +112,7 @@ function isArchiveIndex(index) {
 
 /** The two roots of a group, archive first: [{ county: 'FL/lee', key: 'county.cid', kind: 'archive', cid, car? }, { ..., key: 'county.tables', kind: 'tables', cid }]. */
 const groupRoots = (county, key, g) => [
-  { county, key: `${key}.cid`, kind: 'archive', cid: g.cid, ...(g.car ? { car: g.car } : {}) },
+  { county, key: `${key}.cid`, kind: 'archive', cid: g.cid, ...(isPackageList(g.cid) ? { schema: g.schema } : {}), ...(g.car ? { car: g.car } : {}) },
   // archiveCar: the group's car file, for a tables CAR that must carry the archive's blocks too (see transferTablesViaS3).
   { county, key: `${key}.tables`, kind: 'tables', cid: g.tables, countyRoot: g.cid, ...(g.car ? { archiveCar: g.car } : {}) },
 ];
@@ -568,7 +569,7 @@ export async function transferArchiveFromCar(root, car, deps = {}) {
  * is `owed` (the index does not list its cid and tables) and whether it is `inScope`, and `held`
  * the groups it will not transfer because they collide on a root (see holdConflicts in lib.mjs;
  * `claimed` gives the order the groups got their roots in). An owed group transfers the roots
- * the index lacks and rechecks independent part pins for raw tables.
+ * the index lacks and rechecks the independent pins of raw tables and of package lists.
  * `all` transfers every root. `only` (ST/name) transfers every root of that
  * county and leaves the others as they are, owed groups included: the run replaces theirs in
  * the queue, so it must publish them, but they are out of scope and a failed transfer never
@@ -586,7 +587,7 @@ export function planTransfers(pages, index, { all = false, only, claimed, group 
       const owed = isOwed(published(path, key), g);
       const roots = groupRoots(county, key, g).map((t) => ({ ...t, path, group: key, owed, inScope }));
       if (all || (only && inScope)) targets.push(...roots);
-      else if (owed) targets.push(...roots.filter((t) => !known.has(t.cid) || (t.kind === 'tables' && isRawTables(t.cid))));
+      else if (owed) targets.push(...roots.filter((t) => !known.has(t.cid) || (t.kind === 'tables' ? isRawTables(t.cid) : isPackageList(t.cid))));
     }
   }
   const held = holdConflicts(pages, index, [], { claimed });
@@ -745,6 +746,17 @@ export async function rawTables(root, countyRoot, deps = {}) {
   }
 }
 
+/** The packages of a raw package list, read and hashed like a raw tables block. */
+export async function rawPackages(root, schema, deps = {}) {
+  const bytes = await rawBlock(root, root, { ...defaults(), ...deps });
+  const node = decodeBlock(root, 'package list', bytes);
+  try {
+    return { bytes, packages: packagesOf(node, schema) };
+  } catch (e) {
+    throw new TransferFailed(root, e.message);
+  }
+}
+
 // Check the complete UnixFS file before importing it. An export can end cleanly but
 // lack a chunk, so try the next gateway with a fresh CAR even in that case.
 async function writePartCar(root, cid, file, d) {
@@ -797,10 +809,31 @@ async function transferRawTables(t, via, d) {
   }
 }
 
+/** Copy every package that is not pinned yet, each as an archive of its own, then the list. */
+async function transferPackages(t, via, deps) {
+  const d = { ...defaults(), ...deps };
+  const { bytes, packages } = await rawPackages(t.cid, t.schema, d);
+  for (const { name, cid } of packages) {
+    d.log(`package ${name} of ${t.cid}`);
+    await transferOne({ county: t.county, group: t.group, key: t.key, kind: 'archive', cid }, { ...deps, via });
+  }
+  if ((await pinStatus(t.cid, { call: d.rpc })).pinned) return;
+  d.tmp ??= await mkdtemp(join(tmpdir(), 'atlas-transfer-'));
+  const file = join(d.tmp, `${t.cid}.car`);
+  try {
+    await writeFile(file, (await singleBlockCar(t.cid, bytes)).stream());
+    if (via === 'rpc') await pinRoot(t.cid, await openAsBlob(file), d);
+    else await importCarViaS3(t.cid, file, carKey(t, '-packages'), d);
+  } finally {
+    await unlink(file).catch(() => {});
+  }
+}
+
 /** Copy one target. Only a recursive DAG pin covers all the target's dependencies. */
 export async function transferOne(t, { via = process.env.ATLAS_PIN_VIA || 's3', ...deps } = {}) {
   if (via !== 'rpc' && via !== 's3') throw new Error(`ATLAS_PIN_VIA must be s3 or rpc, not ${JSON.stringify(via)}`);
   if (t.kind === 'tables' && isRawTables(t.cid)) return transferRawTables(t, via, { ...defaults(), ...deps });
+  if (t.kind === 'archive' && isPackageList(t.cid)) return transferPackages(t, via, deps);
   const pin = await pinStatus(t.cid, { call: deps.rpc });
   if (pin.pinned) return console.log(`already pinned ${t.cid}${pin.bucket ? ` in ${pin.bucket}` : ''}; skipped`);
   if (via === 'rpc') {
