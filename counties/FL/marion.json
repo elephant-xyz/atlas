@@ -1,0 +1,12 @@
+{
+  "county": "marion",
+  "state": "FL",
+  "fips": "12083",
+  "groups": {
+    "tax": {
+      "cid": "baguqeerafuaygznwaj4rryxsnkumpfhtkltbjja7vnegi7vt6wfa6bazuqoa",
+      "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
+      "tables": "bafkreie5oyxqyarstg5ho5g32ajkts6pfhwq2snsm3cwi3pf6bggdsa4j4"
+    }
+  }
+}
