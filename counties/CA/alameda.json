@@ -1,0 +1,12 @@
+{
+  "county": "alameda",
+  "state": "CA",
+  "fips": "06001",
+  "groups": {
+    "county": {
+      "cid": "baguqeerakyov4lnbutenmyxk3rboktx7oy2zn5e5sgfxz7tyxhg7b46oxyia",
+      "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
+      "tables": "bafkreielraonpdxy5ihthqmb4mqqj34efalawem7zxwoeonkpp5digoigy"
+    }
+  }
+}
