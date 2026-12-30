@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_from": "8f3a631dd1e57db6d7a2b0c0bdf2cce2ff16e68c",
+  "generated_from": "9019927d5a88bb2da1cc15dfca9714d2ee2ff23b",
   "counties": [
     {
       "county": "jefferson",
@@ -380,10 +380,10 @@
           "published_at": "2026-12-30T09:01:20.000Z"
         },
         "tax": {
-          "cid": "baguqeeras4reaymzv5ehdp4gj26ddkzaadbkx7drchfudew6xyx7s4yn2ota",
+          "cid": "baguqeerad54p3qs56wynkmyddm43sdmg63onanpne5ravq2neq77spqapela",
           "schema": "bafkreiakkdgwixyilenqtesw6ggrgvbhe5vflyjp6nsyzknfcdhhhgsx5e",
-          "tables": "bafkreifk6sobwjilbuyepr7udwb5dvf3lqk2yhaxvmitzge4lcixm2zeeu",
-          "published_at": "2026-12-30T07:24:45.000Z"
+          "tables": "bafkreihh22qdlvvj7ld7rsvcceoizdvu6st2xt3yiv3c4lomt2ozaer36a",
+          "published_at": "2026-12-30T15:03:55.000Z"
         }
       }
     },
