@@ -8,6 +8,11 @@
       "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
       "tables": "bafkreiggdczy6i3tjlbr5x2z4vmgdvq746duqtnwicgvgnkbtgloouqdte"
     },
+    "hoa": {
+      "cid": "baguqeerarwyrvxtjxgto6qtui4cmyzym6djswbee7iokjy5c3fmttbbqheja",
+      "schema": "bafkreiach25dvlfwfldg6kcokbvuqa4rnnbm4tdzjc35cbxekkctpi44zq",
+      "tables": "bafkreigolqibr67ygyccy2644g53ob42efdaqydjcqbpvwc7bx6qtkjrxy"
+    },
     "mortgage": {
       "cid": "bafkreidkqdqehjpkqnsvfidu4npauziaggdllov66n4ct27nv65b35zs7a",
       "schema": "bafkreiagjree55dusd7z73cr6nznlrczlh3vefzeejamcsokwxinwozjui",
