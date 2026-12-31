@@ -9,6 +9,11 @@
       "tables": "baguqeeraqvuvk7y35jfb262tfadtlyxmggm26gikyeaq2x35tphdj7al3sea",
       "car": "bafybeidb2jwqeg7c6gnzctwzngqxzt6z3qamfnrsby5zzscfmktz5bcfd4"
     },
+    "mortgage": {
+      "cid": "bafkreieobkiciae34w3hzl7sossw7g7fjcocvappxmfc4ny6e4neizzv5u",
+      "schema": "bafkreiagjree55dusd7z73cr6nznlrczlh3vefzeejamcsokwxinwozjui",
+      "tables": "bafkreid2w7yg4hxqine3iil3rnxx4upb7fccvq7wfnzwuwwi7tkovmmvku"
+    },
     "property_management": {
       "cid": "baguqeera5e4achjobt4byqtdg5njquxsgt5lkegu26olx6aq5q46zqil76ra",
       "schema": "bafkreigqszh64fy5ra7lrkjytsaefr5iauv36fta2vkscniom4echf2v4y",
