@@ -8,6 +8,11 @@
       "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
       "tables": "bafkreiht2hlqve3mgt75ik4v5vgf4w7ipiqarjs7qfo6hcfrzpekb5nvuq"
     },
+    "hoa": {
+      "cid": "baguqeeraqpxgcfv75toqci4434nr53u4rbthnoeqql54hu4rzk4iimuiaeoa",
+      "schema": "bafkreiach25dvlfwfldg6kcokbvuqa4rnnbm4tdzjc35cbxekkctpi44zq",
+      "tables": "bafkreiezd7wejmcq32vpbyfncctf3kfmnufl6pu3gksmlfexjc32khhfii"
+    },
     "sales_history": {
       "cid": "baguqeeragwjxjqdwkw5r5dtlzwxtafdbt3v4xgpfwtokvfhdczpep3cyhvba",
       "schema": "bafkreieji2bghifbusmy6vtyhkgjusbnayk32trx2zmvi547qn3pdsqcye",
