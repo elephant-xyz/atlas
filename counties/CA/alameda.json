@@ -4,9 +4,9 @@
   "fips": "06001",
   "groups": {
     "county": {
-      "cid": "baguqeerazjwslqbgqzv23jo434djx423a2zpxytm7qcwzhfqp2p2zmpzvllq",
+      "cid": "baguqeeratinvyuer6rs6if2wlv2kkzmtqp5owyjxhy2tio7xzuhx5gdnujoa",
       "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
-      "tables": "bafkreieoqma37btrdu3k7pymkeo5jqhbqkdavkmv3l4hhr5tqwehncw3xe"
+      "tables": "bafkreihimgrcsnlfuwdh27ueqbcycogk7ocdy2gkkcpucyybx7eeemg64a"
     },
     "property_improvement": {
       "cid": "baguqeerawb5be4koi7cnkazmszbp34vuhnbxmocvhkq27clhiq5oca6zk2mq",
