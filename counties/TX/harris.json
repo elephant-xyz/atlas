@@ -19,6 +19,11 @@
       "schema": "bafkreicyzlp65yrmpe674iijzzpsyzfbo3rluo5ejxhv7yl36x4socq3uy",
       "tables": "baguqeera52ece37wro52gcfvbrccdlqeeifeqzxb4k3tkkcn7p7a2z2mqaya",
       "car": "bafybeicmqbzzjp5dxyf7kygu3ox4hj7g2w4rsorzf3bube7245ber3364y"
+    },
+    "sales_history": {
+      "cid": "baguqeerail5tjgsgdaruzbs3edg3dhwihlnzax4k6vstmoayq7xdv2ny35sq",
+      "schema": "bafkreifsnpz7vzotrqwbwywtpmihrgh67ihu44bp66vao7ods3wqv7z64a",
+      "tables": "bafkreidftubvlloavalx6vk5lzdclguo4vdiyw2epsdcuq5kmhtdkclthq"
     }
   }
 }
