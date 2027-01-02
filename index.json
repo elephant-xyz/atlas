@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_from": "ed8d48df89c9f171843c3b8ce19faa77a4d485d4",
+  "generated_from": "0b32d4542f5c3ed515286e9406f74f7e42c20097",
   "counties": [
     {
       "county": "jefferson",
@@ -138,10 +138,10 @@
       "fips": "06001",
       "groups": {
         "county": {
-          "cid": "baguqeerayxs4lj3qoyjb3atiu262a7o66g7invn6knfrrlocwrjff5mgmsua",
+          "cid": "baguqeerad7yb2lm7ykhayk7x5wes7vd6iw6j3mkcl7uaj67up5ebmctg4ltq",
           "schema": "bafkreihzb2qgqpkhmspfjwb23bp4ggaeg2p4n6ppdqxwazfou2wuvdjroa",
-          "tables": "bafkreidswhvt4rhaosdtiefcvbsdwrywvaj4oqn4wfh3cfrji4ipefitlu",
-          "published_at": "2027-01-02T07:44:18.000Z"
+          "tables": "bafkreibiinrcxb2rpyltnjkdzkqi6paidlkmzkx3fylmccoci4fnz47evi",
+          "published_at": "2027-01-02T08:51:15.000Z"
         },
         "property_improvement": {
           "cid": "baguqeerawb5be4koi7cnkazmszbp34vuhnbxmocvhkq27clhiq5oca6zk2mq",
